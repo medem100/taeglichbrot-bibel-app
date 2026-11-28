@@ -26,8 +26,8 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 - [x] **T30 `:core:model`** Werttypen (`kotlinx-datetime`).
 - [x] **T31 `:core:domain`** alle Regeln R01–R26 aus `docs/05-geschaeftsregeln.md` als reine Funktionen; Tests mit Regel-ID im Namen; Beispiele A–I; Sommer-/Winterzeit; Zeitzonenwechsel. Ziel: 100 % Zeilenabdeckung im Modul (Kover).
-- [ ] **T32 `:core:data`** DataStore `settings`, Room `app.db` (Schema-Export), Repositories, `LockStateHolder`, `AccessibilityStatus`, `DayRolloverScheduler` + Receiver (Boot, Zeit, Zeitzone, Datum).
-- [ ] **T33 Backup-Regeln** (`data_extraction_rules.xml`, `backup_rules.xml`) und Bereinigung nach Restore (F09 Teil 1).
+- [x] **T32 `:core:data`** DataStore `settings`, Room `app.db` (Schema-Export), Repositories, `LockStateHolder`, `AccessibilityStatus`, `DayRolloverScheduler` + Receiver (Boot, Zeit, Zeitzone, Datum).
+- [x] **T33 Backup-Regeln** (`data_extraction_rules.xml`, `backup_rules.xml`) und Bereinigung nach Restore (F09 Teil 1).
 
 ## M4 · Features
 
