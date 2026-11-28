@@ -32,7 +32,4 @@ internal data class VerseEntity(
 )
 
 @Entity(tableName = "meta")
-internal data class MetaEntity(
-    @PrimaryKey val key: String,
-    val value: String,
-)
+internal data class MetaEntity(@PrimaryKey val key: String, val value: String)
