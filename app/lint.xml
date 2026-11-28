@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Original-Logodateien aus brand/ (nicht verändern, siehe brand/README.md). -->
+    <issue id="VectorPath">
+        <ignore regexp="ic_launcher_.*.xml" />
+    </issue>
+</lint>

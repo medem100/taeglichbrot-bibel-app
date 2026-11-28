@@ -1,0 +1,48 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+import com.android.build.api.artifact.SingleArtifact
+
+plugins {
+    alias(libs.plugins.tb.android.application)
+}
+
+// versionName = Git-Tag ohne »v« (SemVer), versionCode = major*10000 + minor*100 + patch (docs/09-release-ci.md).
+val appVersionName: String = providers.gradleProperty("versionName").getOrElse("1.0.0")
+val appVersionCode: Int = appVersionName.split(".").map { it.toInt() }.let { (major, minor, patch) ->
+    major * 10_000 + minor * 100 + patch
+} + providers.gradleProperty("versionCodeOffset").getOrElse("0").toInt()
+
+android {
+    namespace = "dev.soltau.taeglichbrot"
+    defaultConfig {
+        applicationId = "dev.soltau.taeglichbrot"
+        versionCode = appVersionCode
+        versionName = appVersionName
+    }
+}
+
+dependencies {
+    testImplementation(libs.junit4)
+    testImplementation(libs.truth)
+}
+
+// ManifestPermissionsTest (docs/07-qualitaet.md) prüft das gemergte Release-Manifest.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val mergedManifest = variant.artifacts.get(SingleArtifact.MERGED_MANIFEST)
+        val xmlConfigs = rootProject.fileTree(rootProject.layout.projectDirectory) {
+            include("**/src/main/res/xml/*.xml")
+            exclude("**/build/**", ".gradle/**", "build-logic/**", "design-system/**")
+        }
+        tasks.withType<Test>().matching { it.name == "testDebugUnitTest" }.configureEach {
+            inputs.file(mergedManifest).withPathSensitivity(PathSensitivity.NONE)
+            inputs.files(xmlConfigs).withPathSensitivity(PathSensitivity.RELATIVE)
+            jvmArgumentProviders += CommandLineArgumentProvider {
+                listOf(
+                    "-Dtb.mergedManifest=${mergedManifest.get().asFile.absolutePath}",
+                    "-Dtb.xmlConfigs=${xmlConfigs.files.joinToString(File.pathSeparator) { it.absolutePath }}"
+                )
+            }
+        }
+    }
+}
