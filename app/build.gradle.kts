@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.tb.hilt)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.aboutlibraries)
+    alias(libs.plugins.androidx.baselineprofile)
 }
 
 // versionName = Git-Tag ohne »v« (SemVer), versionCode = major*10000 + minor*100 + patch (docs/09-release-ci.md).
@@ -36,6 +37,14 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
+    // T51: Die Varianten des Baseline-Profile-Plugins laufen nur lokal auf Emulator/Gerät und brauchen eine Signatur.
+    buildTypes.configureEach {
+        if (name == "benchmarkRelease" ||
+            name == "nonMinifiedRelease"
+        ) {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 
 // F07: Lizenzliste beim Build, offline. Eigene Einträge für Schriften, Icons und Bibeltext in config/aboutlibraries.
@@ -58,6 +67,8 @@ dependencies {
     implementation(project(":feature:reader"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":benchmark"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.navigation.compose)

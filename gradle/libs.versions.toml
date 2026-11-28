@@ -39,6 +39,10 @@ androidxTestCore = "1.7.0"
 robolectric = "4.18.1"
 roborazzi = "1.79.0"
 aboutlibraries = "15.3.0"
+androidxBenchmark = "1.5.0"
+androidxProfileinstaller = "1.4.1"
+androidxUiautomator = "2.4.1"
+androidxTestExtJunit = "1.3.0"
 kover = "0.9.11"
 
 [libraries]
@@ -73,6 +77,10 @@ sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqliteJdbc" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+androidx-benchmark-macro-junit4 = { module = "androidx.benchmark:benchmark-macro-junit4", version.ref = "androidxBenchmark" }
+androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "androidxProfileinstaller" }
+androidx-test-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "androidxUiautomator" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit-ktx", version.ref = "androidxTestExtJunit" }
 aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutlibraries" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 roborazzi-accessibility-check = { module = "io.github.takahirom.roborazzi:roborazzi-accessibility-check", version.ref = "roborazzi" }
@@ -101,6 +109,7 @@ detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
+androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidxBenchmark" }
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin.android", version.ref = "aboutlibraries" }
 androidx-room = { id = "androidx.room", version.ref = "androidxRoom" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
@@ -109,6 +118,7 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 tb-android-application = { id = "tb.android.application" }
 tb-android-library = { id = "tb.android.library" }
 tb-android-feature = { id = "tb.android.feature" }
+tb-android-test = { id = "tb.android.test" }
 tb-kotlin-jvm = { id = "tb.kotlin.jvm" }
 tb-compose = { id = "tb.compose" }
 tb-hilt = { id = "tb.hilt" }

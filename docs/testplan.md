@@ -21,3 +21,4 @@ Was automatisch geprüft wird, steht in `docs/07-qualitaet.md`. Hier stehen die 
 | F10 | Splash: Ring füllt sich von 0° bis 250° um das stehende Korn; mit »Animationen entfernen« das Endbild | Kaltstart nach `adb shell am force-stop`, ggf. Bildschirmaufnahme |
 | F10 | Kaltstart bis erster Frame < 800 ms (Macrobenchmark `StartupBenchmark`) | Kommt mit T51 |
 | Alle (T50) | Accessibility Scanner auf dem Gerät ohne Befund; TalkBack-Durchlauf; System-Schrift 200 %; Anzeigegröße groß | Auf der JVM prüfen die ATF-Regeln jeden Screen-Screenshot (D50); der Scanner-Durchlauf auf dem Gerät bleibt manuell |
+| T51 | Kaltstart < 800 ms und flüssiges Scrollen auf einem Mittelklasse-Gerät | `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` mit Gerät. Emulator (28.11.2026, API 37): Kaltstart Median 654 ms mit Baseline Profile, 726 ms ohne |
