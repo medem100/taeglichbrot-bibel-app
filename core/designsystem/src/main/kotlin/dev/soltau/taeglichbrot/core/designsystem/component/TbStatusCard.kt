@@ -46,6 +46,9 @@ public enum class TbStatus {
 
     /** Sperre aus. `error-container`, Icon `error`, immer mit Text und Button. */
     Error,
+
+    /** Notfall-Pause läuft (F06). `surface-container-high`, Icon `pause_circle`. Keine Gold-Fläche. */
+    Pause,
 }
 
 private val StatusTitleSize = 22.sp
@@ -70,7 +73,7 @@ public fun TbStatusCard(
     val colors = MaterialTheme.colorScheme
     val container by animateColorAsState(
         targetValue = when (status) {
-            TbStatus.Locked -> colors.surfaceContainerHigh
+            TbStatus.Locked, TbStatus.Pause -> colors.surfaceContainerHigh
             TbStatus.Free -> colors.primaryContainer
             TbStatus.Ok -> colors.surfaceContainerLow
             TbStatus.Error -> colors.errorContainer
@@ -81,7 +84,7 @@ public fun TbStatusCard(
     val content = when (status) {
         TbStatus.Free -> colors.onPrimaryContainer
         TbStatus.Error -> colors.onErrorContainer
-        TbStatus.Locked, TbStatus.Ok -> colors.onSurface
+        TbStatus.Locked, TbStatus.Ok, TbStatus.Pause -> colors.onSurface
     }
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -142,6 +145,7 @@ private fun statusIcon(status: TbStatus): Int = when (status) {
     TbStatus.Free -> TbIcons.lockOpen
     TbStatus.Ok -> TbIcons.checkCircle
     TbStatus.Error -> TbIcons.error
+    TbStatus.Pause -> TbIcons.pauseCircle
 }
 
 @TbPreviews

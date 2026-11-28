@@ -24,6 +24,9 @@ public interface DeviceStateRepository {
 
     /** Notfall-Pause gestartet (R13). */
     public suspend fun startPause(until: Instant, usedOn: LocalDate)
+
+    /** »Geschafft«-Banner weggetippt (F05). */
+    public suspend fun dismissDoneBanner(on: LocalDate)
 }
 
 internal class DataStoreDeviceStateRepository(private val store: DataStore<Preferences>) : DeviceStateRepository {
@@ -35,6 +38,7 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
             serviceWasEnabled = prefs[SERVICE_WAS_ENABLED] ?: false,
             pauseUntil = prefs[PAUSE_UNTIL]?.takeIf { it > 0 }?.let(Instant::fromEpochMilliseconds),
             pauseUsedOn = prefs[PAUSE_USED_ON]?.takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
+            doneBannerDismissedOn = prefs[DONE_BANNER_DISMISSED_ON]?.takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
         )
     }
 
@@ -53,6 +57,10 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
         }
     }
 
+    override suspend fun dismissDoneBanner(on: LocalDate) {
+        store.edit { it[DONE_BANNER_DISMISSED_ON] = on.toString() }
+    }
+
     companion object {
         /** Dateiname `datastore/device_state.preferences_pb`, vom Backup ausgeschlossen (F09). */
         const val NAME = "device_state"
@@ -61,5 +69,6 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
         val SERVICE_WAS_ENABLED = booleanPreferencesKey("service_was_enabled")
         val PAUSE_UNTIL = longPreferencesKey("pause_until_epoch_ms")
         val PAUSE_USED_ON = stringPreferencesKey("pause_used_on")
+        val DONE_BANNER_DISMISSED_ON = stringPreferencesKey("done_banner_dismissed_on")
     }
 }

@@ -2,8 +2,28 @@
 
 plugins {
     alias(libs.plugins.tb.android.feature)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
     namespace = "dev.soltau.taeglichbrot.feature.home"
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+roborazzi {
+    outputDir.set(file("src/test/snapshots"))
+}
+
+dependencies {
+    implementation(project(":core:bible"))
+    implementation(project(":core:data"))
+
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

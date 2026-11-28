@@ -57,4 +57,6 @@ public data class DeviceState(
     val serviceWasEnabled: Boolean = false,
     val pauseUntil: Instant? = null,
     val pauseUsedOn: LocalDate? = null,
+    /** Tag, an dem der »Geschafft«-Banner weggetippt wurde; er kommt an diesem Tag nicht wieder (F05). */
+    val doneBannerDismissedOn: LocalDate? = null,
 )

@@ -8,11 +8,12 @@ naming:
     constantPattern: '[A-Z][A-Za-z0-9_]*'
 complexity:
   TooManyFunctions:
-    ignoreAnnotated: ['Dao', 'Module']
+    ignoreAnnotated: ['Dao', 'Module', 'HiltViewModel']
   LongParameterList:
     functionThreshold: 8
     ignoreDefaultParameters: true
-    ignoreAnnotated: ['Composable']
+    # Hilt-Konstruktoren listen ihre Abhängigkeiten, Composables ihre Parameter.
+    ignoreAnnotated: ['Composable', 'Inject']
   LongMethod:
     ignoreAnnotated: ['Composable']
 style:

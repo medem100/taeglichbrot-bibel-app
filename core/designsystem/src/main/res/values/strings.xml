@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texte, die mehrere Features brauchen (docs/06-texte.md, »Allgemein«). -->
+<resources>
+    <string name="translation_name">Luther 1912</string>
+    <string name="chapter_title">%1$s %2$d</string>
+    <string name="verse_reference">%1$s %2$d,%3$d · Luther 1912</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Schließen</string>
+    <string name="cd_dismiss_banner">Hinweis schließen</string>
+    <string name="reader_choose_title">Buch und Kapitel</string>
+    <string name="testament_ot">Altes Testament</string>
+    <string name="testament_nt">Neues Testament</string>
+</resources>
