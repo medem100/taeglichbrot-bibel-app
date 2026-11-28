@@ -44,3 +44,5 @@ Festgelegt am 28.11.2026 mit dem Product Owner (André). Status »fest« heißt:
 | D38 | Zielgruppe Play | 13 Jahre und älter (13–15, 16–17, 18+) | fest |
 | D39 | Datumsformat | Wochentag mit Punkt: »Mo., 7.12.« | fest |
 | D40 | Repo-URL | `https://github.com/medem100/taeglichbrot-bibel-app`. Wird in F07 unter »Quellcode (MPL-2.0)« angezeigt | fest |
+| D41 | Werkzeuge des Bibel-Imports | `:tools:bible-import` nutzt `org.xerial:sqlite-jdbc` (Apache 2.0) zum Schreiben der SQLite-Datei und kotlinx.serialization zum Lesen des Room-Schemas. Beides nur im Tool, nicht in der App | vorläufig |
+| D42 | Kurznamen der Bücher | Spalte `short_name`: übliche deutsche Abkürzungen (1Mo, 2Mo … Mt, Mk, Lk, Joh … Offb), Liste in `tools/bible-import/…/BookCatalog.kt` | vorläufig |

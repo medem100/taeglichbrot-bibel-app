@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osis xmlns='http://www.bibletechnologies.net/2003/OSIS/namespace'>
+  <osisText osisIDWork='test' xml:lang='de'>
+    <header>
+      <work osisWork='test'>
+        <title>Test</title>
+        <description>Kleine Testbibel</description>
+        <rights>Public Domain</rights>
+      </work>
+    </header>
+    <div type='book' osisID='Gen'>
+      <chapter osisID='Gen.1'>
+        <verse osisID='Gen.1.1'>Am Anfang schuf Gott Himmel und Erde.</verse>
+        <verse osisID='Gen.1.2'>Der Strom heißt Hiddekel<note>Tigris</note> , das fließt.</verse>
+        <verse osisID='Gen.1.3'>Und Gott sprach: "Es werde Licht!</verse>
+        <verse osisID='Gen.1.4'>Und es ward Licht", sprach er. Juda's Stab ist's.</verse>
+        <verse osisID='Gen.1.5'>Ein   Tag,&#160;ein&#160;Abend   .</verse>
+      </chapter>
+    </div>
+    <div type='book' osisID='John'>
+      <chapter osisID='John.3'>
+        <verse osisID='John.3.16'>Also hat Gott die Welt geliebt (sagt er: "so sehr").</verse>
+      </chapter>
+    </div>
+  </osisText>
+</osis>

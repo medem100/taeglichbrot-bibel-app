@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<osis xmlns='http://www.bibletechnologies.net/2003/OSIS/namespace'>
+  <osisText>
+    <div type='book' osisID='Gen'>
+      <chapter osisID='Gen.1'>
+        <verse osisID='Gen.1.1'>Am Anfang <hi type='bold'>schuf</hi> Gott.</verse>
+      </chapter>
+    </div>
+  </osisText>
+</osis>

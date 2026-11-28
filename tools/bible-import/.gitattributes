@@ -1,0 +1,3 @@
+# Quelle und Korrekturen byte-genau halten (SHA-256-Prüfung).
+source/*.xml -text
+*.tsv text eol=lf
