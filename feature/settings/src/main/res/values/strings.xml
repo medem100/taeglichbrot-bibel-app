@@ -4,6 +4,21 @@
     <string name="settings_title">Einstellungen</string>
     <string name="group_lock">Sperre</string>
     <string name="group_reading">Lesen</string>
+    <string name="group_data">Daten</string>
+    <string name="set_export">Daten exportieren</string>
+    <string name="set_export_body">Leseposition, Serie und Einstellungen als Datei sichern.</string>
+    <string name="set_import">Daten importieren</string>
+    <string name="import_confirm_title">Daten importieren?</string>
+    <string name="import_confirm_body">Deine Leseposition und Einstellungen werden ersetzt, gelesene Tage werden zusammengeführt.</string>
+    <string name="import_confirm_cta">Importieren</string>
+    <string name="import_done" tools:ignore="PluralsCandidate">Importiert: %1$d Tage, Serie %2$d.</string>
+    <string name="import_error">Diese Datei kann nicht importiert werden.</string>
+    <string name="import_error_format">Das ist keine Sicherung von Täglich Brot.</string>
+    <string name="import_error_broken">Die Datei ist beschädigt und kann nicht gelesen werden.</string>
+    <string name="import_error_version">Die Sicherung stammt aus einer neueren Version. Aktualisiere zuerst Täglich Brot.</string>
+    <string name="import_error_read">Die Datei konnte nicht geöffnet werden.</string>
+    <string name="export_done">Gesichert.</string>
+    <string name="export_error">Die Datei konnte nicht gespeichert werden.</string>
     <string name="group_about">Über die App</string>
     <string name="set_lock_switch">Sperre</string>
     <string name="set_lock_switch_body">Gesperrte Apps warten, bis du gelesen hast.</string>

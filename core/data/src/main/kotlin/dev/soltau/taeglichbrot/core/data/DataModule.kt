@@ -93,6 +93,14 @@ public object DataModule {
     ): LockedPackagesCleanup = LockedPackagesCleanup(settings, installed)
 
     @Provides
+    public fun provideBackupRepository(
+        settings: SettingsRepository,
+        progress: ProgressRepository,
+        installed: InstalledApps,
+        clock: AppClock,
+    ): BackupRepository = BackupRepository(settings, progress, installed, clock)
+
+    @Provides
     @Singleton
     public fun provideAccessibilityStatus(@ApplicationContext context: Context): AccessibilityStatus =
         AccessibilityStatus(context)
