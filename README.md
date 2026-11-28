@@ -19,6 +19,8 @@ Status: in Entwicklung. iOS folgt.
 
 Die Spezifikation liegt in [`docs/`](docs/), der Einstieg für Claude Code in [`CLAUDE.md`](CLAUDE.md), die Aufgaben in [`TASKS.md`](TASKS.md).
 
+Beiträge: siehe [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Lizenz
 
 Der Quellcode steht unter der **Mozilla Public License 2.0** ([`LICENSE`](LICENSE)). Änderungen an bestehenden Dateien müssen unter derselben Lizenz offen bleiben.
