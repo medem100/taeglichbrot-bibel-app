@@ -34,6 +34,10 @@ gradlePlugin {
             id = "tb.android.feature"
             implementationClass = "AndroidFeatureConventionPlugin"
         }
+        register("androidTest") {
+            id = "tb.android.test"
+            implementationClass = "AndroidTestConventionPlugin"
+        }
         register("kotlinJvm") {
             id = "tb.kotlin.jvm"
             implementationClass = "KotlinJvmConventionPlugin"

@@ -4,6 +4,7 @@ package dev.soltau.taeglichbrot.buildlogic
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.dsl.TestExtension
 import com.android.build.api.dsl.Lint
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
@@ -48,6 +49,25 @@ internal fun Project.configureAndroidLibrary(extension: LibraryExtension) {
     }
     configureKotlinAndroid()
     configureUnitTestLauncher()
+}
+
+/** `com.android.test`-Module wie `:benchmark`: gleiche SDK-Stufen, Lint und Kotlin wie die App. */
+internal fun Project.configureAndroidTest(extension: TestExtension) {
+    extension.apply {
+        compileSdk = libs.version("compileSdk").toInt()
+        compileSdkMinor = libs.version("compileSdkMinor").toInt()
+        defaultConfig {
+            minSdk = libs.version("minSdk").toInt()
+            targetSdk = libs.version("targetSdk").toInt()
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+        compileOptions {
+            sourceCompatibility = JavaVersion.toVersion(javaVersion)
+            targetCompatibility = JavaVersion.toVersion(javaVersion)
+        }
+        lint { configureLint() }
+    }
+    configureKotlinAndroid()
 }
 
 private fun Lint.configureLint() {
