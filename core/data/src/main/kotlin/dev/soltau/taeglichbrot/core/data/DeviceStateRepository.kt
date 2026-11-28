@@ -6,6 +6,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.soltau.taeglichbrot.core.model.DeviceState
@@ -27,6 +28,9 @@ public interface DeviceStateRepository {
 
     /** »Geschafft«-Banner weggetippt (F05). */
     public suspend fun dismissDoneBanner(on: LocalDate)
+
+    /** Zuletzt offener Onboarding-Schritt (F01, Abbruch und Wiederaufnahme). */
+    public suspend fun setOnboardingStep(step: Int)
 }
 
 internal class DataStoreDeviceStateRepository(private val store: DataStore<Preferences>) : DeviceStateRepository {
@@ -39,6 +43,7 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
             pauseUntil = prefs[PAUSE_UNTIL]?.takeIf { it > 0 }?.let(Instant::fromEpochMilliseconds),
             pauseUsedOn = prefs[PAUSE_USED_ON]?.takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
             doneBannerDismissedOn = prefs[DONE_BANNER_DISMISSED_ON]?.takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
+            onboardingStep = prefs[ONBOARDING_STEP] ?: 1,
         )
     }
 
@@ -61,6 +66,10 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
         store.edit { it[DONE_BANNER_DISMISSED_ON] = on.toString() }
     }
 
+    override suspend fun setOnboardingStep(step: Int) {
+        store.edit { it[ONBOARDING_STEP] = step }
+    }
+
     companion object {
         /** Dateiname `datastore/device_state.preferences_pb`, vom Backup ausgeschlossen (F09). */
         const val NAME = "device_state"
@@ -70,5 +79,6 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
         val PAUSE_UNTIL = longPreferencesKey("pause_until_epoch_ms")
         val PAUSE_USED_ON = stringPreferencesKey("pause_used_on")
         val DONE_BANNER_DISMISSED_ON = stringPreferencesKey("done_banner_dismissed_on")
+        val ONBOARDING_STEP = intPreferencesKey("onboarding_step")
     }
 }

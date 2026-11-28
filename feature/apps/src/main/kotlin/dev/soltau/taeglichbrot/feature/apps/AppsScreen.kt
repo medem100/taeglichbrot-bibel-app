@@ -48,6 +48,7 @@ import dev.soltau.taeglichbrot.core.designsystem.R as DsR
 import dev.soltau.taeglichbrot.core.designsystem.component.TbAppRow
 import dev.soltau.taeglichbrot.core.designsystem.component.TbButton
 import dev.soltau.taeglichbrot.core.designsystem.component.TbListHeader
+import dev.soltau.taeglichbrot.core.designsystem.component.TbStepTopBar
 import dev.soltau.taeglichbrot.core.designsystem.component.TbTopAppBar
 import dev.soltau.taeglichbrot.core.designsystem.icon.TbIcons
 import dev.soltau.taeglichbrot.core.designsystem.theme.TbTheme
@@ -59,6 +60,10 @@ private const val PLACEHOLDER_ROWS = 8
 private val PlaceholderIcon = 40.dp
 private val PlaceholderTextHeight = 16.dp
 private val PlaceholderTextWidth = 160.dp
+
+/** Die App-Auswahl ist Schritt 1 von 4 mit Zähler (F01). */
+private const val ONBOARDING_STEP = 1
+private const val ONBOARDING_STEPS = 4
 
 /** Wo die Auswahl erscheint: Einstellungen (Zurück-Pfeil) oder Onboarding (Button »Weiter« unten). */
 internal enum class AppsMode { Settings, Onboarding }
@@ -88,6 +93,8 @@ internal fun AppsScreen(
                     onBack = onBack,
                     backContentDescription = stringResource(DsR.string.action_back),
                 )
+            } else {
+                TbStepTopBar(step = ONBOARDING_STEP, total = ONBOARDING_STEPS, onBack = onBack)
             }
         },
         bottomBar = { if (mode == AppsMode.Onboarding) OnboardingBar(state, onContinue) },

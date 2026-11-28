@@ -44,6 +44,7 @@ dependencies {
     implementation(project(":feature:apps"))
     implementation(project(":feature:home"))
     implementation(project(":feature:lock"))
+    implementation(project(":feature:onboarding"))
     implementation(project(":feature:reader"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

@@ -98,6 +98,10 @@ public object DataModule {
         AccessibilityStatus(context)
 
     @Provides
+    public fun provideSystemRestrictions(@ApplicationContext context: Context): SystemRestrictions =
+        AndroidSystemRestrictions(context)
+
+    @Provides
     @Singleton
     public fun provideDayRolloverScheduler(
         @ApplicationContext context: Context,

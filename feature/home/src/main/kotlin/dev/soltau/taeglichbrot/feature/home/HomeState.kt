@@ -45,6 +45,8 @@ internal data class HomeUiState(
     val bestStreak: Int = 0,
     val continueCard: ContinueCard? = null,
     val oemKilled: Boolean = false,
+    /** Erweiterter Schutz von Android verhindert die Sperre (F01, D45); ersetzt den Hersteller-Hinweis. */
+    val advancedProtection: AdvancedProtectionHint? = null,
 ) {
     val readButton: ReadButtonStyle
         get() = when {
@@ -55,8 +57,12 @@ internal data class HomeUiState(
 
     /** Fehler-Karten haben den Filled-Button »Einschalten« bzw. »Apps auswählen«. */
     val filledButtonCount: Int
-        get() = (if (status.isOff) 1 else 0) + (if (readButton == ReadButtonStyle.Filled) 1 else 0)
+        get() = (if (status.isOff && advancedProtection == null) 1 else 0) +
+            (if (readButton == ReadButtonStyle.Filled) 1 else 0)
 }
+
+/** [Active]: vor der Einrichtung (`advanced_protection`), [Revoked]: Sperre war an (`advanced_protection_revoked`). */
+internal enum class AdvancedProtectionHint { Active, Revoked }
 
 private const val SECONDS_PER_MINUTE = 60
 
@@ -73,6 +79,7 @@ internal object HomeStateMapper {
         continueCard: ContinueCard?,
         now: Instant,
         timeZone: TimeZone,
+        advancedProtection: Boolean = false,
     ): HomeUiState {
         val completed = lock.todayCompleted && lock.today == DayRules.dateOf(now, timeZone)
         val pauseActive = PauseRules.isActive(lock.pauseUntil, now)
@@ -94,8 +101,15 @@ internal object HomeStateMapper {
             streak = streak,
             bestStreak = bestStreak,
             continueCard = continueCard?.copy(tomorrow = completed),
-            oemKilled = serviceWasEnabled && !serviceEnabled,
+            oemKilled = serviceWasEnabled && !serviceEnabled && !advancedProtection,
+            advancedProtection = advancedProtectionHint(serviceEnabled, serviceWasEnabled, advancedProtection),
         )
+    }
+
+    private fun advancedProtectionHint(enabled: Boolean, wasEnabled: Boolean, active: Boolean) = when {
+        enabled || !active -> null
+        wasEnabled -> AdvancedProtectionHint.Revoked
+        else -> AdvancedProtectionHint.Active
     }
 
     private fun ceilMinutes(seconds: Int): Int = (seconds + SECONDS_PER_MINUTE - 1) / SECONDS_PER_MINUTE

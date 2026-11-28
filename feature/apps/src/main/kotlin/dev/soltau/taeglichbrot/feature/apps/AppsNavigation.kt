@@ -25,6 +25,12 @@ public fun NavGraphBuilder.appsScreen(onBack: () -> Unit, onContinue: () -> Unit
     }
 }
 
+/** Schritt 2 des Onboardings (F01). Das Onboarding bindet ihn als Slot ein (D43). */
+@Composable
+public fun AppsOnboardingStep(onBack: () -> Unit, onContinue: () -> Unit) {
+    AppsRoute(AppsMode.Onboarding, onBack, onContinue)
+}
+
 @Composable
 private fun AppsRoute(
     mode: AppsMode,

@@ -24,6 +24,7 @@ Werte, die nur für dieses eine Gerät gelten. Nach einem Gerätewechsel beginne
 | `pause_until_epoch_ms` | Long | 0 | Ende der laufenden Notfall-Pause |
 | `pause_used_on` | String (ISO-Datum) | "" | Tag, an dem die Pause zuletzt genutzt wurde |
 | `done_banner_dismissed_on` | String (ISO-Datum) | "" | Tag, an dem der »Geschafft«-Banner weggetippt wurde (F05: kommt an diesem Tag nicht wieder). Ergänzt am 28.11.2026 |
+| `onboarding_step` | Int | 1 | Zuletzt offener Onboarding-Schritt 1–6 (F01: nach Abbruch geht es dort weiter). Ergänzt am 28.11.2026 (D-Eintrag in 01) |
 
 Zugriff über `DeviceStateRepository`.
 

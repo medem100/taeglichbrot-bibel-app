@@ -96,6 +96,8 @@ internal class FakeDevice : DeviceStateRepository {
         flow.update { it.copy(pauseUntil = until, pauseUsedOn = usedOn) }
 
     override suspend fun dismissDoneBanner(on: LocalDate) = flow.update { it.copy(doneBannerDismissedOn = on) }
+
+    override suspend fun setOnboardingStep(step: Int) = flow.update { it.copy(onboardingStep = step) }
 }
 
 internal class FakeProgress : ProgressRepository {
