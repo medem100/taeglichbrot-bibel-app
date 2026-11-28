@@ -43,3 +43,4 @@ Festgelegt am 28.11.2026 mit dem Product Owner (André). Status »fest« heißt:
 | D37 | Länder | Play-Vertrieb nur in DE, AT, CH | fest |
 | D38 | Zielgruppe Play | 13 Jahre und älter (13–15, 16–17, 18+) | fest |
 | D39 | Datumsformat | Wochentag mit Punkt: »Mo., 7.12.« | fest |
+| D40 | Repo-URL | `https://github.com/medem100/taeglichbrot-bibel-app`. Wird in F07 unter »Quellcode (MPL-2.0)« angezeigt | fest |

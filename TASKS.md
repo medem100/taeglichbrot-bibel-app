@@ -61,13 +61,13 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 ## Für André (außerhalb von Claude Code)
 
 - [ ] Leeres GitHub-Repo anlegen, Spec hineinlegen, Pages aktivieren.
-- [ ] Logo-Paket (`Taeglich-Brot-Logo.zip` aus dem Design System) nach `brand/` entpacken.
+- [x] Logo-Paket (`Taeglich-Brot-Logo.zip` aus dem Design System) nach `brand/` entpacken.
 - [ ] Impressum-Angaben in `site/impressum.md` eintragen.
 - [ ] Play-Entwicklerkonto anlegen, Upload-Keystore erzeugen, Secrets in GitHub eintragen.
 - [ ] 20–25 Tester für den geschlossenen Test organisieren (Jugendkreis; mindestens 12 müssen 14 Tage am Stück eingetragen bleiben und die App wirklich nutzen).
 - [ ] Zielgruppe in der Play Console: 13+ (D38). Länder: DE, AT, CH (D37).
 - [ ] Händlerstatus in der Play Console erklären (»kein Händler«).
-- [ ] Repo-URL festlegen und in `docs/01-entscheidungen.md` als D40 eintragen (wird in F07 angezeigt).
+- [x] Repo-URL festlegen und in `docs/01-entscheidungen.md` als D40 eintragen (wird in F07 angezeigt).
 - [ ] Fonts (`github.com/google/fonts`) und Icons (`github.com/google/material-design-icons`) ablegen, falls Claude Code GitHub nicht erreicht.
-- [ ] `LICENSE` (MPL-2.0 von mozilla.org) ablegen, falls Claude Code nicht ins Netz kommt.
+- [x] `LICENSE` (MPL-2.0 von mozilla.org) ablegen, falls Claude Code nicht ins Netz kommt.
 - [ ] Nach jedem Meilenstein: Debug-APK aus CI auf dem eigenen Handy testen und Claude Code das Okay geben.

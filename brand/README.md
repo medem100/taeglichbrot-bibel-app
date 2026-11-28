@@ -18,4 +18,6 @@ Aus dem Logo-Paket `Taeglich-Brot-Logo.zip` bzw. dem Design System:
 | `favicon.svg` | Projektseite |
 | Android-Dateien aus dem Logo-Paket (Adaptive Icon, Monochrome-Ebene, Benachrichtigungs-Icon), falls vorhanden | direkt übernehmen statt neu konvertieren |
 
+Das Logo-Paket liegt hier in seiner Original-Ordnerstruktur (`1-Primaerlogo/`, `2-Sekundaerlogo/`, `3-Bildmarke/`, `4-Mikro/`, `android/res/`), kopiert aus `design-system/logo/`.
+
 Fehlt eine Datei, wird nichts improvisiert (siehe T49 in `TASKS.md`).
