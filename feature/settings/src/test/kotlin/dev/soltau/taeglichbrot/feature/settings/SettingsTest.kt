@@ -10,6 +10,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.data.AccessibilityStatus
+import dev.soltau.taeglichbrot.core.data.BackupRepository
+import dev.soltau.taeglichbrot.core.data.ImportError
 import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
 import dev.soltau.taeglichbrot.core.model.Book
@@ -76,6 +78,24 @@ class SettingsTest {
     }
 
     @Test
+    fun importErrorShowsReason() {
+        compose.setContent {
+            TaeglichBrotTheme {
+                SettingsScreen(
+                    active,
+                    AppVersion("1.0.0", 10000),
+                    SettingsActions(),
+                    importDialog = ImportDialog.Failed(ImportError.Version),
+                )
+            }
+        }
+        compose.onNodeWithText("Diese Datei kann nicht importiert werden.").assertExists()
+        compose.onNodeWithText(
+            "Die Sicherung stammt aus einer neueren Version. Aktualisiere zuerst Täglich Brot.",
+        ).assertExists()
+    }
+
+    @Test
     fun statusOrder() {
         assertThat(active.status).isEqualTo(LockStatus.Active)
         assertThat(active.copy(serviceEnabled = false).status).isEqualTo(LockStatus.OffService)
@@ -107,6 +127,7 @@ class SettingsTest {
             AccessibilityStatus(ApplicationProvider.getApplicationContext()),
             FakeRestrictions(),
             clock,
+            BackupRepository(settings, progress, { emptySet() }, clock),
         )
         viewModel.setLockEnabled(false)
         viewModel.setGoal(25)

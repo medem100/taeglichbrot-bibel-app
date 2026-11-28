@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import dev.soltau.taeglichbrot.core.data.ImportError
 import dev.soltau.taeglichbrot.core.designsystem.R as DsR
 import dev.soltau.taeglichbrot.core.designsystem.component.TbButton
 import dev.soltau.taeglichbrot.core.designsystem.component.TbButtonVariant
@@ -63,6 +64,10 @@ internal class SettingsActions(
     val onLicenses: () -> Unit = {},
     val onCopySource: () -> Unit = {},
     val onOpenSource: () -> Unit = {},
+    val onExport: () -> Unit = {},
+    val onImport: () -> Unit = {},
+    val onConfirmImport: () -> Unit = {},
+    val onDismissImport: () -> Unit = {},
 )
 
 /** Version aus dem PackageManager, z. B. »1.0.0« und 10000. */
@@ -77,7 +82,7 @@ internal fun SettingsScreen(
     actions: SettingsActions,
     modifier: Modifier = Modifier,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
-    dataItems: @Composable () -> Unit = {},
+    importDialog: ImportDialog? = null,
 ) {
     var dialog by rememberSaveable { mutableStateOf<SettingsDialog?>(null) }
     var choosing by rememberSaveable { mutableStateOf(false) }
@@ -104,7 +109,7 @@ internal fun SettingsScreen(
                 StatusCard(state, actions, Modifier.padding(horizontal = spacing.screenEdge, vertical = spacing.space2))
                 LockGroup(state, actions)
                 ReadingGroup(state, actions) { choosing = true }
-                dataItems()
+                DataGroup(actions)
                 AboutGroup(actions) { dialog = it }
                 Text(
                     stringResource(R.string.set_version, version.name, version.code),
@@ -158,6 +163,63 @@ internal fun SettingsScreen(
                     variant = TbButtonVariant.Outlined,
                 )
             }
+        }
+
+        null -> Unit
+    }
+    ImportDialogs(importDialog, actions)
+}
+
+@Composable
+private fun DataGroup(actions: SettingsActions) {
+    TbListHeader(stringResource(R.string.group_data))
+    TbListItem(
+        headline = stringResource(R.string.set_export),
+        supporting = stringResource(R.string.set_export_body),
+        leadingIcon = TbIcons.upload,
+        onClick = actions.onExport,
+    )
+    TbListItem(
+        headline = stringResource(R.string.set_import),
+        leadingIcon = TbIcons.download,
+        onClick = actions.onImport,
+    )
+}
+
+@Composable
+private fun ImportDialogs(dialog: ImportDialog?, actions: SettingsActions) {
+    when (dialog) {
+        is ImportDialog.Confirm -> AlertDialog(
+            onDismissRequest = actions.onDismissImport,
+            confirmButton = {
+                TbButton(
+                    stringResource(R.string.import_confirm_cta),
+                    actions.onConfirmImport,
+                    variant = TbButtonVariant.Text,
+                )
+            },
+            dismissButton = {
+                TbButton(
+                    stringResource(DsR.string.action_cancel),
+                    actions.onDismissImport,
+                    variant = TbButtonVariant.Text,
+                )
+            },
+            title = { Text(stringResource(R.string.import_confirm_title)) },
+            text = { Text(stringResource(R.string.import_confirm_body)) },
+        )
+
+        is ImportDialog.Failed -> InfoDialog(stringResource(R.string.import_error), actions.onDismissImport) {
+            Text(
+                stringResource(
+                    when (dialog.error) {
+                        ImportError.Format -> R.string.import_error_format
+                        ImportError.Broken -> R.string.import_error_broken
+                        ImportError.Version -> R.string.import_error_version
+                        ImportError.Read -> R.string.import_error_read
+                    },
+                ),
+            )
         }
 
         null -> Unit

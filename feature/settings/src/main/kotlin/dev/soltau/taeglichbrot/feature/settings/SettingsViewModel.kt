@@ -7,7 +7,12 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.soltau.taeglichbrot.core.bible.BibleRepository
 import dev.soltau.taeglichbrot.core.data.AccessibilityStatus
+import dev.soltau.taeglichbrot.core.data.BackupData
+import dev.soltau.taeglichbrot.core.data.BackupRepository
 import dev.soltau.taeglichbrot.core.data.DeviceStateRepository
+import dev.soltau.taeglichbrot.core.data.ImportError
+import dev.soltau.taeglichbrot.core.data.ImportException
+import dev.soltau.taeglichbrot.core.data.ImportResult
 import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.data.ProgressRepository
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
@@ -29,6 +34,13 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+
+/** Dialoge des Imports (F09): erst bestätigen, bei Fehlern den Grund nennen. */
+internal sealed interface ImportDialog {
+    data class Confirm(val data: BackupData) : ImportDialog
+
+    data class Failed(val error: ImportError) : ImportDialog
+}
 
 /** Statuskarte oben (F07): aktiv oder der Grund, warum die Sperre aus ist. */
 internal enum class LockStatus { Active, OffService, OffNoApps, OffSwitch, AdvancedProtection }
@@ -76,7 +88,11 @@ internal class SettingsViewModel @Inject constructor(
     private val accessibility: AccessibilityStatus,
     private val restrictions: SystemRestrictions,
     private val clock: AppClock,
+    private val backup: BackupRepository,
 ) : ViewModel() {
+    private val importDialogState = MutableStateFlow<ImportDialog?>(null)
+    val importDialog: StateFlow<ImportDialog?> = importDialogState
+
     private val static = MutableStateFlow<Pair<List<Book>, String>?>(null)
     private val advancedProtection = MutableStateFlow(restrictions.advancedProtectionEnabled())
     private val today = lockState.currentDay.flatMapLatest { progress.day(it) }
@@ -145,6 +161,33 @@ internal class SettingsViewModel @Inject constructor(
 
     fun setTheme(theme: AppTheme) {
         viewModelScope.launch { settings.setTheme(theme) }
+    }
+
+    fun exportFileName(): String = backup.fileName()
+
+    suspend fun exportText(): String = backup.export()
+
+    /** Datei gelesen (oder [text] `null`, wenn das Lesen scheiterte): prüfen, dann bestätigen lassen. */
+    fun onImportFile(text: String?) {
+        importDialogState.value = if (text == null) {
+            ImportDialog.Failed(ImportError.Read)
+        } else {
+            try {
+                ImportDialog.Confirm(backup.check(text))
+            } catch (e: ImportException) {
+                ImportDialog.Failed(e.error)
+            }
+        }
+    }
+
+    fun dismissImport() {
+        importDialogState.value = null
+    }
+
+    fun confirmImport(onDone: (ImportResult) -> Unit) {
+        val dialog = importDialogState.value as? ImportDialog.Confirm ?: return
+        importDialogState.value = null
+        viewModelScope.launch { onDone(backup.import(dialog.data)) }
     }
 
     private companion object {
