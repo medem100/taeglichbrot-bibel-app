@@ -44,7 +44,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 ## M5 · Produktionsreife
 
-- [ ] **T50 Barrierefreiheit**: TalkBack-Semantik, Überschriften, Fokus, Accessibility-Scanner ohne Befund (`docs/07-qualitaet.md`).
+- [x] **T50 Barrierefreiheit**: TalkBack-Semantik, Überschriften, Fokus, Accessibility-Scanner ohne Befund (`docs/07-qualitaet.md`).
 - [ ] **T51 Leistung**: `:benchmark` mit Startup- und Scroll-Benchmarks, Baseline Profile generieren und einchecken.
 - [ ] **T52 R8/ProGuard** Release-Build mit Minify; App vollständig im Release-Build durchtesten (Serialisierung, Room).
 - [ ] **T53 Instrumentierte End-to-End-Tests** Sperre (F03/F08) auf API 26 und 34 im CI.

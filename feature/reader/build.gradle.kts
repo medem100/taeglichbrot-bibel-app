@@ -2,6 +2,7 @@
 
 plugins {
     alias(libs.plugins.tb.android.feature)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -11,10 +12,20 @@ android {
     }
 }
 
+roborazzi {
+    outputDir.set(file("src/test/snapshots"))
+}
+
 dependencies {
     implementation(project(":core:bible"))
     implementation(project(":core:data"))
 
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.accessibility.check)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

@@ -1,11 +1,17 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+@file:OptIn(ExperimentalRoborazziApi::class)
+
 package dev.soltau.taeglichbrot.feature.home
 
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.checkRoboAccessibility
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
 import dev.soltau.taeglichbrot.core.model.StreakState
 import kotlinx.datetime.LocalDate
@@ -15,6 +21,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+/** Regeln des Accessibility Scanners (ATF) auf jedem Screenshot; Warnungen lassen den Test scheitern (T50). */
+private val A11yChecks = RoborazziATFAccessibilityCheckOptions(
+    failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Warning,
+)
 
 /** Alle Zustände der Startseite (F06) mit festen UiStates, als Screenshot unter src/test/snapshots/. */
 @RunWith(RobolectricTestRunner::class)
@@ -35,6 +46,7 @@ class HomeScreenTest {
     private fun show(state: HomeUiState, name: String) {
         compose.setContent { TaeglichBrotTheme { HomeScreen(state, actions) } }
         compose.onRoot().captureRoboImage("src/test/snapshots/home_$name.png")
+        compose.onRoot().checkRoboAccessibility(A11yChecks)
     }
 
     @Test

@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -53,7 +54,13 @@ public fun TbTopAppBar(
     TopAppBar(
         title = {
             val clickable = if (onTitleClick != null) {
-                Modifier.clickable(onClickLabel = titleClickLabel, onClick = onTitleClick)
+                // T50: Der antippbare Titel sagt auch seine Aktion an, damit er sich von gleichlautenden
+                // Überschriften im Inhalt unterscheidet (z. B. »Johannes 3« in der Lese-Ansicht).
+                Modifier
+                    .clickable(onClickLabel = titleClickLabel, onClick = onTitleClick)
+                    .semantics(mergeDescendants = true) {
+                        contentDescription = listOfNotNull(title, subtitle, titleClickLabel).joinToString(", ")
+                    }
             } else {
                 Modifier
             }
