@@ -1,5 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+@file:OptIn(ExperimentalRoborazziApi::class)
+
 package dev.soltau.taeglichbrot.feature.onboarding
 
 import androidx.compose.material3.Button
@@ -11,7 +13,11 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.test.core.app.ApplicationProvider
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.data.AccessibilityStatus
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
@@ -24,6 +30,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+/** Regeln des Accessibility Scanners (ATF) auf jedem Screenshot; Warnungen lassen den Test scheitern (T50). */
+private val A11yChecks = RoborazziATFAccessibilityCheckOptions(
+    failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Warning,
+)
 
 /**
  * F01: Kompletter Durchlauf des Onboardings mit simuliertem Service-Status, Disclosure wörtlich, Sonderfälle.
@@ -83,6 +94,7 @@ class OnboardingTest {
 
     private fun capture(name: String) {
         compose.onRoot().captureRoboImage("src/test/snapshots/onboarding_$name.png")
+        compose.onRoot().checkRoboAccessibility(A11yChecks)
     }
 
     @Test

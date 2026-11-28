@@ -82,20 +82,36 @@ public fun TbButton(
             onClick = onClick,
             modifier = sized,
             enabled = enabled,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+            border = BorderStroke(
+                1.dp,
+                if (enabled) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.outlineVariant,
+            ),
+            // D49: Deaktivierter Text bleibt lesbar (Kontrast ≥ 4,5:1), z. B. »Notfall-Pause morgen wieder«.
+            colors = ButtonDefaults.outlinedButtonColors(
+                contentColor = MaterialTheme.colorScheme.primary,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
             contentPadding = padding,
             content = content,
         )
 
-        TbButtonVariant.Text ->
-            TextButton(onClick, sized, enabled, contentPadding = padding, content = content)
+        TbButtonVariant.Text -> TextButton(
+            onClick = onClick,
+            modifier = sized,
+            enabled = enabled,
+            colors = ButtonDefaults.textButtonColors(disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant),
+            contentPadding = padding,
+            content = content,
+        )
 
         TbButtonVariant.Quiet -> TextButton(
             onClick = onClick,
             modifier = sized,
             enabled = enabled,
-            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onSurfaceVariant),
+            colors = ButtonDefaults.textButtonColors(
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            ),
             contentPadding = padding,
             content = content,
         )

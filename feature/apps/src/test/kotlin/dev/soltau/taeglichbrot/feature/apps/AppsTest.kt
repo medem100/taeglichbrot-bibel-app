@@ -1,5 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+@file:OptIn(ExperimentalRoborazziApi::class)
+
 package dev.soltau.taeglichbrot.feature.apps
 
 import androidx.compose.ui.graphics.ImageBitmap
@@ -11,7 +13,11 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.data.LockedPackagesCleanup
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
@@ -65,6 +71,11 @@ private class FakeSettings(initial: Settings) : SettingsRepository {
 
     override suspend fun replace(settings: Settings) = Unit
 }
+
+/** Regeln des Accessibility Scanners (ATF) auf jedem Screenshot; Warnungen lassen den Test scheitern (T50). */
+private val A11yChecks = RoborazziATFAccessibilityCheckOptions(
+    failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Warning,
+)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -147,6 +158,7 @@ class AppsTest {
         compose.onNodeWithText("Oft ablenkend").assertExists()
         compose.onNodeWithText("1 ausgewählt").assertExists()
         compose.onRoot().captureRoboImage("src/test/snapshots/apps_settings.png")
+        compose.onRoot().checkRoboAccessibility(A11yChecks)
     }
 
     @Test
@@ -168,5 +180,6 @@ class AppsTest {
         compose.onNodeWithText("Ohne gesperrte Apps ist die Sperre aus.").assertExists()
         compose.onNodeWithText("Weiter").assertExists()
         compose.onRoot().captureRoboImage("src/test/snapshots/apps_onboarding.png")
+        compose.onRoot().checkRoboAccessibility(A11yChecks)
     }
 }

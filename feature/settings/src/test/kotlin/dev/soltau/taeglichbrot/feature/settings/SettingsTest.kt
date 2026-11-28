@@ -1,5 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+@file:OptIn(ExperimentalRoborazziApi::class)
+
 package dev.soltau.taeglichbrot.feature.settings
 
 import android.os.Looper
@@ -7,7 +9,11 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityCheckOptions
+import com.github.takahirom.roborazzi.RoborazziATFAccessibilityChecker
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.data.AccessibilityStatus
 import dev.soltau.taeglichbrot.core.data.BackupRepository
@@ -31,6 +37,11 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+/** Regeln des Accessibility Scanners (ATF) auf jedem Screenshot; Warnungen lassen den Test scheitern (T50). */
+private val A11yChecks = RoborazziATFAccessibilityCheckOptions(
+    failureLevel = RoborazziATFAccessibilityChecker.CheckLevel.Warning,
+)
 
 /** F07: Zustände, Statuskarte, »Gilt ab morgen.«, Schalter »Sperre«, Datenschutz-Markdown. */
 @RunWith(RobolectricTestRunner::class)
@@ -56,6 +67,7 @@ class SettingsTest {
             TaeglichBrotTheme { SettingsScreen(state, AppVersion("1.0.0", 10000), SettingsActions()) }
         }
         compose.onRoot().captureRoboImage("src/test/snapshots/settings_$name.png")
+        compose.onRoot().checkRoboAccessibility(A11yChecks)
     }
 
     @Test
