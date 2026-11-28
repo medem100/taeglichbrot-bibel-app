@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.tb.compose)
     alias(libs.plugins.tb.hilt)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.aboutlibraries)
 }
 
 // versionName = Git-Tag ohne »v« (SemVer), versionCode = major*10000 + minor*100 + patch (docs/09-release-ci.md).
@@ -37,6 +38,14 @@ android {
     }
 }
 
+// F07: Lizenzliste beim Build, offline. Eigene Einträge für Schriften, Icons und Bibeltext in config/aboutlibraries.
+aboutLibraries {
+    collect {
+        configPath = rootProject.file("config/aboutlibraries")
+        offlineMode = true
+    }
+}
+
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:data"))
@@ -45,6 +54,7 @@ dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:lock"))
     implementation(project(":feature:onboarding"))
+    implementation(project(":feature:settings"))
     implementation(project(":feature:reader"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

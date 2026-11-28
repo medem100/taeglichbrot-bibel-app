@@ -1,0 +1,9 @@
+{
+  "uniqueId": "bible:luther1912",
+  "artifactVersion": "",
+  "name": "Lutherbibel 1912",
+  "description": "Bibeltext, Zefania XML über open-bibles",
+  "website": "https://github.com/seven1m/open-bibles",
+  "developers": [{ "name": "Martin Luther, Revision 1912" }],
+  "licenses": ["public-domain"]
+}

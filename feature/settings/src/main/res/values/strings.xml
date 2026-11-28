@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einstellungen (F07), Texte aus docs/06-texte.md. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="settings_title">Einstellungen</string>
+    <string name="group_lock">Sperre</string>
+    <string name="group_reading">Lesen</string>
+    <string name="group_about">Über die App</string>
+    <string name="set_lock_switch">Sperre</string>
+    <string name="set_lock_switch_body">Gesperrte Apps warten, bis du gelesen hast.</string>
+    <string name="set_apps">Gesperrte Apps</string>
+    <string name="goal_label">Lesezeit pro Tag (Minuten)</string>
+    <string name="set_goal_tomorrow">Gilt ab morgen.</string>
+    <string name="set_a11y">Bedienungshilfe</string>
+    <string name="on">An</string>
+    <string name="off">Aus</string>
+    <string name="set_position">Leseposition</string>
+    <string name="set_font">Schriftgröße</string>
+    <string name="font_letter">A</string>
+    <string name="font_0">Klein</string>
+    <string name="font_1">Normal</string>
+    <string name="font_2">Groß</string>
+    <string name="font_3">Sehr groß</string>
+    <string name="set_theme">Erscheinungsbild</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="set_bible">Bibeltext</string>
+    <string name="set_bible_info">Lutherbibel 1912, gemeinfrei. Textquelle: Zefania XML über das Projekt »open-bibles« auf GitHub. Fußnoten der Vorlage wurden entfernt, Anführungszeichen vereinheitlicht.</string>
+    <string name="set_privacy">Datenschutz</string>
+    <string name="set_source">Quellcode (MPL-2.0)</string>
+    <string name="set_source_body">Der Quellcode ist frei verfügbar.</string>
+    <string name="source_url" translatable="false">https://github.com/medem100/taeglichbrot-bibel-app</string>
+    <string name="source_copy">Link kopieren</string>
+    <string name="source_copied">Link kopiert.</string>
+    <string name="source_open">Im Browser öffnen</string>
+    <string name="set_licenses">Open-Source-Lizenzen</string>
+    <string name="set_version" tools:ignore="PluralsCandidate">Version %1$s (%2$d)</string>
+    <string name="privacy_title">Datenschutz</string>
+    <string name="licenses_title">Open-Source-Lizenzen</string>
+    <string name="status_active">Sperre ist aktiv</string>
+    <string name="status_off">Sperre ist aus</string>
+    <string name="status_off_service">Die Bedienungshilfe ist nicht eingeschaltet.</string>
+    <string name="status_off_switch">Du hast die Sperre ausgeschaltet.</string>
+    <string name="status_off_noapps">Du hast noch keine Apps ausgewählt.</string>
+    <string name="status_turn_on">Einschalten</string>
+    <string name="status_choose_apps">Apps auswählen</string>
+    <string name="advanced_protection">Die Sperre ist auf diesem Handy nicht möglich, weil der erweiterte Schutz von Android aktiv ist.</string>
+    <plurals name="set_apps_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+</resources>

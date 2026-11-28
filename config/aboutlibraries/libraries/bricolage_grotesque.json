@@ -1,0 +1,9 @@
+{
+  "uniqueId": "fonts:bricolage-grotesque",
+  "artifactVersion": "",
+  "name": "Bricolage Grotesque",
+  "description": "Schrift für Überschriften",
+  "website": "https://github.com/ateliertriay/bricolage",
+  "developers": [{ "name": "Mathieu Triay" }],
+  "licenses": ["OFL-1.1"]
+}
