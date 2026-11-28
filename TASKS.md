@@ -49,7 +49,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 - [x] **T52 R8/ProGuard** Release-Build mit Minify; App vollständig im Release-Build durchtesten (Serialisierung, Room).
 - [x] **T53 Instrumentierte End-to-End-Tests** Sperre (F03/F08) auf API 26 und 34 im CI.
 - [x] **T54 Rechtliches in der App**: `assets/legal/datenschutz.md` = `site/datenschutz.md`; Lizenzen vollständig (Schriften, Icons, Bibeltext, alle Libraries).
-- [ ] **T55 `docs/testplan.md`** aus `docs/07-qualitaet.md` anlegen.
+- [x] **T55 `docs/testplan.md`** aus `docs/07-qualitaet.md` anlegen.
 
 ## M6 · Release
 
