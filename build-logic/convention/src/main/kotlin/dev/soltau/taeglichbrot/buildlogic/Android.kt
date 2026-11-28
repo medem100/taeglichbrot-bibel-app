@@ -7,6 +7,9 @@ import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.dsl.Lint
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
+import org.gradle.api.tasks.testing.Test
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+import org.gradle.jvm.toolchain.JavaToolchainService
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
@@ -26,6 +29,7 @@ internal fun Project.configureAndroidApplication(extension: ApplicationExtension
         lint { configureLint() }
     }
     configureKotlinAndroid()
+    configureUnitTestLauncher()
 }
 
 internal fun Project.configureAndroidLibrary(extension: LibraryExtension) {
@@ -43,6 +47,7 @@ internal fun Project.configureAndroidLibrary(extension: LibraryExtension) {
         lint { configureLint() }
     }
     configureKotlinAndroid()
+    configureUnitTestLauncher()
 }
 
 private fun Lint.configureLint() {
@@ -65,5 +70,15 @@ private fun Project.configureKotlinAndroid() {
         compilerOptions {
             allWarningsAsErrors.set(true)
         }
+    }
+}
+
+/** Unit-Tests laufen auf Java 21 (Robolectric ab Android 16), der Code bleibt bei Java 17. */
+internal fun Project.configureUnitTestLauncher() {
+    val toolchains = extensions.getByType(JavaToolchainService::class.java)
+    tasks.withType(Test::class.java).configureEach {
+        javaLauncher.set(
+            toolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(libs.version("javaTest").toInt())) },
+        )
     }
 }
