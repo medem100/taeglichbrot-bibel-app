@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<!--
+  T52: Resource Shrinking. AboutLibraries lädt die Lizenzliste über den Namen (`raw/aboutlibraries`), daher sieht
+  R8 keine Referenz und würde die Datei entfernen (leere Liste im Release).
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/aboutlibraries" />
