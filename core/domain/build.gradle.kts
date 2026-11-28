@@ -2,10 +2,22 @@
 
 plugins {
     alias(libs.plugins.tb.kotlin.jvm)
+    alias(libs.plugins.kover)
 }
 
 kotlin {
     explicitApi()
+}
+
+// Jede Regel aus docs/05 ist getestet: 100 % Zeilenabdeckung, sonst schlägt ./gradlew check fehl (T31).
+kover {
+    reports {
+        verify {
+            rule {
+                minBound(100)
+            }
+        }
+    }
 }
 
 dependencies {

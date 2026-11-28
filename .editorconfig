@@ -25,3 +25,7 @@ indent_size = 2
 
 [*.bat]
 end_of_line = crlf
+
+# Testnamen tragen die Regel-ID vorne, z. B. R07_jokerBridgesSingleMissedDay (docs/05-geschaeftsregeln.md).
+[**/src/{test,androidTest}/**.kt]
+ktlint_standard_function-naming = disabled
