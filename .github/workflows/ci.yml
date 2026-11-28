@@ -53,10 +53,15 @@ jobs:
           if-no-files-found: ignore
 
   instrumented:
-    name: Instrumentierte Tests (API 34)
+    name: Instrumentierte Tests (API ${{ matrix.api-level }})
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # T53: Sperre Ende-zu-Ende auf dem ältesten (minSdk 26) und einem aktuellen Android.
+        api-level: [26, 34]
     steps:
       - uses: actions/checkout@v7
 
@@ -78,18 +83,18 @@ jobs:
       - name: connectedDebugAndroidTest
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api-level }}
           arch: x86_64
           target: default
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ./gradlew connectedDebugAndroidTest
+          script: ./gradlew :testapps:blocked:installADebug :testapps:blocked:installBDebug connectedDebugAndroidTest
 
       - name: Berichte
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: reports-instrumented
+          name: reports-instrumented-api${{ matrix.api-level }}
           path: |
             **/build/reports/androidTests/
             **/build/outputs/androidTest-results/

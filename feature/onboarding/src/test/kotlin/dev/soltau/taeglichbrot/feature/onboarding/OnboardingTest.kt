@@ -154,6 +154,16 @@ class OnboardingTest {
     }
 
     @Test
+    fun serviceAlreadyOnSkipsDisclosure() {
+        device.flow.update { it.copy(onboardingStep = OnboardingStep.Start.number) }
+        accessibility.onServiceConnected()
+        start()
+        click("Weiter")
+        compose.onNodeWithText("Alles bereit.").assertExists()
+        compose.onNodeWithText(DISCLOSURE.first()).assertDoesNotExist()
+    }
+
+    @Test
     fun resumesAtLastOpenStepAndGoesBack() {
         device.flow.update { it.copy(onboardingStep = OnboardingStep.Start.number) }
         start()

@@ -76,6 +76,12 @@ dependencies {
 
     testImplementation(libs.junit4)
     testImplementation(libs.truth)
+
+    // T53: Ende-zu-Ende-Tests der Sperre mit den Test-Apps aus :testapps:blocked (nur CI/Emulator).
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.uiautomator)
+    androidTestImplementation(libs.truth)
 }
 
 // ManifestPermissionsTest (docs/07-qualitaet.md) prüft das gemergte Release-Manifest.

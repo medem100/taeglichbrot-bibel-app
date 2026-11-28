@@ -110,7 +110,9 @@ internal class OnboardingViewModel @Inject constructor(
         val current = mutable.value.step
         if (current == OnboardingStep.Start) saveStart()
         if (current == OnboardingStep.Done) return
-        goTo(OnboardingStep.of(current.number + 1))
+        val target = OnboardingStep.of(current.number + 1)
+        // Ist die Bedienungshilfe schon an, braucht Schritt 5 weder Hinweis noch Systemeinstellung.
+        goTo(if (target == OnboardingStep.Lock && setup.serviceEnabled.value) OnboardingStep.Done else target)
     }
 
     fun back() {
