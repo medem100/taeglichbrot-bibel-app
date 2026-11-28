@@ -2,21 +2,39 @@
 
 package dev.soltau.taeglichbrot.navigation
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dev.soltau.taeglichbrot.core.designsystem.theme.TbMotion
+import dev.soltau.taeglichbrot.feature.home.HomeRoute
+import dev.soltau.taeglichbrot.feature.home.homeScreen
+import dev.soltau.taeglichbrot.feature.reader.ReaderRoute
+import dev.soltau.taeglichbrot.feature.reader.readerScreen
 
-/** Zentraler NavHost. Features hängen nie voneinander ab; die Routen werden hier verbunden. */
+/**
+ * Zentraler NavHost. Features hängen nie voneinander ab; die Routen werden hier verbunden.
+ * Startseite → Lese-Ansicht: Fade Through (docs/04, Bewegung).
+ */
 @Composable
 internal fun TbNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-    NavHost(navController = navController, startDestination = StartRoute, modifier = modifier) {
-        composable<StartRoute> {
-            Surface(modifier = Modifier.fillMaxSize()) {}
-        }
+    NavHost(
+        navController = navController,
+        startDestination = HomeRoute,
+        modifier = modifier,
+        enterTransition = { fadeIn(TbMotion.slowEffects()) },
+        exitTransition = { fadeOut(TbMotion.defaultEffects()) },
+    ) {
+        homeScreen(
+            onRead = { navController.navigate(ReaderRoute()) },
+            // Einstellungen (T47), Bedienungshilfe mit Hinweis (T43/T46) und App-Auswahl (T42) folgen in M4.
+            onSettings = {},
+            onEnableService = {},
+            onChooseApps = {},
+        )
+        readerScreen(onBack = { navController.popBackStack() })
     }
 }

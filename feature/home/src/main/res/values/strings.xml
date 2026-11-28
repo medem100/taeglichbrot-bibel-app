@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Startseite (F06), Texte aus docs/06-texte.md. -->
+<resources>
+    <string name="home_title">Täglich Brot</string>
+    <string name="cd_settings">Einstellungen</string>
+
+    <plurals name="status_locked">
+        <item quantity="one">1 App wartet</item>
+        <item quantity="other">%1$d Apps warten</item>
+    </plurals>
+    <plurals name="status_locked_body">
+        <item quantity="one">Noch %1$d Minute lesen</item>
+        <item quantity="other">Noch %1$d Minuten lesen</item>
+    </plurals>
+    <string name="status_free">Frei bis Mitternacht</string>
+    <plurals name="status_free_body">
+        <item quantity="one">Heute %1$d Minute gelesen</item>
+        <item quantity="other">Heute %1$d Minuten gelesen</item>
+    </plurals>
+    <string name="status_pause">Notfall-Pause</string>
+    <plurals name="status_pause_body">
+        <item quantity="one">Noch %1$d Minute frei</item>
+        <item quantity="other">Noch %1$d Minuten frei</item>
+    </plurals>
+    <string name="status_off">Sperre ist aus</string>
+    <string name="status_off_service">Die Bedienungshilfe ist nicht eingeschaltet.</string>
+    <string name="status_off_switch">Du hast die Sperre ausgeschaltet.</string>
+    <string name="status_off_noapps">Du hast noch keine Apps ausgewählt.</string>
+    <string name="status_turn_on">Einschalten</string>
+    <string name="status_choose_apps">Apps auswählen</string>
+    <string name="oem_killed">Android hat die Sperre beendet. Schalte sie wieder ein und nimm Täglich Brot von der Akku-Optimierung aus.</string>
+    <string name="oem_killed_cta">Akku-Einstellungen öffnen</string>
+
+    <plurals name="streak_label">
+        <item quantity="one">Tag am Stück gelesen</item>
+        <item quantity="other">Tage am Stück gelesen</item>
+    </plurals>
+    <string name="streak_zero">Lies heute und starte deine Serie.</string>
+    <string name="joker_ready">Joker bereit: Ein verpasster Tag unterbricht die Serie nicht.</string>
+    <string name="joker_used">Joker genutzt · wieder bereit ab %1$s</string>
+    <plurals name="streak_record">
+        <item quantity="one">Rekord: %1$d Tag</item>
+        <item quantity="other">Rekord: %1$d Tage</item>
+    </plurals>
+
+    <string name="continue_at">Weiter bei</string>
+    <string name="continue_tomorrow">Morgen weiter bei</string>
+    <string name="read_now">Jetzt lesen</string>
+    <string name="read_more">Weiterlesen</string>
+</resources>
