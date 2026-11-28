@@ -1,0 +1,28 @@
+# Original-Archive (Inhalt ist entpackt im Repo)
+*.zip
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets
+*.jks
+*.keystore
+keystore.properties
+.env

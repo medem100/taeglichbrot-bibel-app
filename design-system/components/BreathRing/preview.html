@@ -1,0 +1,27 @@
+<!-- @dsCard group="Pause" height=320 subtitle="4 s ein, 6 s aus, Fortschritt der Pause im Ring" -->
+<div style="padding:24px; background:var(--surface); display:flex; justify-content:center">
+  <div class="tb-breath is-out" id="ring" role="timer" aria-live="polite">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <circle class="tb-breath__track" cx="120" cy="120" r="114"/>
+      <circle class="tb-breath__progress" id="prog" cx="120" cy="120" r="114" stroke-dasharray="716.3" stroke-dashoffset="716.3"/>
+    </svg>
+    <div class="tb-breath__core"></div>
+    <div class="tb-breath__label"><span id="lbl">Einatmen</span><span class="tb-breath__hint" id="sec">noch 30 s</span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var ring=document.getElementById('ring'),prog=document.getElementById('prog'),lbl=document.getElementById('lbl'),sec=document.getElementById('sec');
+  var C=716.3,TOTAL=30,t=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){
+    var c=t%10, inhale=c<4;
+    ring.classList.toggle('is-in',inhale); ring.classList.toggle('is-out',!inhale);
+    lbl.textContent=inhale?'Einatmen':'Ausatmen';
+    sec.textContent=t>=TOTAL?'Fertig':'noch '+(TOTAL-t)+' s';
+    prog.style.strokeDashoffset=String(C*(1-Math.min(t,TOTAL)/TOTAL));
+    t=t>=TOTAL+2?0:t+1;
+  }
+  tick(); setInterval(tick, reduce?1000:1000);
+})();
+</script>

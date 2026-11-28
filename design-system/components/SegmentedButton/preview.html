@@ -1,0 +1,26 @@
+<!-- @dsCard group="Auswahl" height=300 subtitle="Eine Auswahl aus 2 bis 4 Werten, gewählt mit Haken" -->
+<div style="padding:24px; background:var(--surface); display:grid; gap:20px; max-width:360px; font-family:var(--font-sans)">
+  <div><div class="tb-list-item__support" style="margin-bottom:8px">Lesezeit pro Tag (Minuten)</div>
+  <div class="tb-segmented" role="radiogroup" aria-label="Lesezeit">
+    <button class="tb-segmented__seg" role="radio" aria-checked="false">1</button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="true"><span class="material-symbols-rounded tb-segmented__check" aria-hidden="true">check</span>5</button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="false">10</button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="false">25</button>
+  </div></div>
+  <div><div class="tb-list-item__support" style="margin-bottom:8px">Schriftgröße beim Lesen</div>
+  <div class="tb-segmented" role="radiogroup" aria-label="Schriftgröße">
+    <button class="tb-segmented__seg" role="radio" aria-checked="false" aria-label="Klein"><span class="tb-segmented__glyph" style="font-size:13px">A</span></button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="true" aria-label="Normal"><span class="material-symbols-rounded tb-segmented__check" aria-hidden="true">check</span><span class="tb-segmented__glyph" style="font-size:16px">A</span></button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="false" aria-label="Groß"><span class="tb-segmented__glyph" style="font-size:19px">A</span></button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="false" aria-label="Sehr groß"><span class="tb-segmented__glyph" style="font-size:23px">A</span></button>
+  </div></div>
+  <div><div class="tb-list-item__support" style="margin-bottom:8px">Erscheinungsbild</div>
+  <div class="tb-segmented" role="radiogroup" aria-label="Erscheinungsbild">
+    <button class="tb-segmented__seg" role="radio" aria-checked="true"><span class="material-symbols-rounded tb-segmented__check" aria-hidden="true">check</span>System</button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="false">Hell</button>
+    <button class="tb-segmented__seg" role="radio" aria-checked="false">Dunkel</button>
+  </div></div>
+</div>
+<script>
+document.querySelectorAll('.tb-segmented').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('.tb-segmented__seg');if(!b)return;g.querySelectorAll('.tb-segmented__seg').forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false');if(!x.querySelector('.tb-segmented__check')){var c=document.createElement('span');c.className='material-symbols-rounded tb-segmented__check';c.setAttribute('aria-hidden','true');c.textContent='check';x.insertBefore(c,x.firstChild);}});});});
+</script>

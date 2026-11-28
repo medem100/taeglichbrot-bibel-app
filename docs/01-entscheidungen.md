@@ -1,0 +1,45 @@
+# 01 · Entscheidungen
+
+Festgelegt am 28.11.2026 mit dem Product Owner (André). Status »fest« heißt: nicht ohne Rücksprache ändern.
+
+| ID | Thema | Entscheidung | Status |
+| --- | --- | --- | --- |
+| D01 | Plattform | Android zuerst, iOS in Schritt 2 | fest |
+| D02 | Tech-Stack | Kotlin, Jetpack Compose, Material 3, nativ. Fachlogik in einem reinen Kotlin-Modul (`:core:domain`), damit sie später per Kotlin Multiplatform mit iOS geteilt werden kann | fest |
+| D03 | Sperr-Mechanismus | `AccessibilityService` (nur Fensterwechsel-Events, kein Fensterinhalt), mit Prominent Disclosure und Play-Console-Erklärung | fest |
+| D04 | Spec-Format | Markdown im Repo, `CLAUDE.md` + `docs/` + `TASKS.md` | fest |
+| D05 | Design System | »Täglich Brot · M3« (Stand 27.11.2026), Kopie unter `design/` | fest |
+| D06 | Tagesziel | Tag ist geschafft, sobald die Lesezeit voll ist, egal wo im Kapitel | fest |
+| D07 | Startpunkt | Frei wählbar (Buch + Kapitel), Standard 1. Mose 1, danach der Reihe nach. Nach Offenbarung 22 weiter bei 1. Mose 1 | fest |
+| D08 | Serie | Ein Joker: ein verpasster Tag wird automatisch überbrückt, wenn in den 7 Tagen davor kein Joker genutzt wurde. Rekord wird gespeichert | fest |
+| D09 | Ausschalten | Jederzeit, ohne Hürde, ohne Wartezeit | fest |
+| D10 | Code-Lizenz | **MPL-2.0** (geändert am 28.11.2026, vorher GPL-3.0). Name, Logo und Design sind ausgenommen (`TRADEMARK.md`, `brand/LICENSE`). Gründe: App-Store-tauglich für iOS, später ein geschlossenes Premium-Modul möglich, kein CLA nötig. Jede Quelldatei trägt den MPL-Kopfkommentar (Exhibit A). Premium-Käufe bräuchten Google Play Billing → dann eigene Build-Variante `play`, die freie Variante `foss` bleibt ohne proprietäre Libraries (D16) | fest |
+| D11 | Sprache | Nur Deutsch, alle Texte in `strings.xml` | fest |
+| D12 | Absturzberichte | Nur Play Console Vitals, kein Crash-SDK | fest |
+| D13 | Release | GitHub Actions + Fastlane, Tag → signiertes AAB in den internen Test-Track | fest |
+| D14 | Mindest-Android | Android 8.0 (API 26). Target/Compile: aktuelles stabiles SDK, mindestens API 36 (Play-Pflicht seit 31.08.2026) | fest |
+| D15 | Paket-ID | `dev.soltau.taeglichbrot` | fest |
+| D16 | F-Droid | Später möglich halten: keine proprietären Libraries, reproduzierbarer Build, Fastlane-Metadaten im F-Droid-kompatiblen Format | fest |
+| D17 | Play-Konto | Privates Konto, neu. Pflicht: geschlossener Test mit ≥ 12 Testern über 14 Tage vor Produktion | fest |
+| D18 | Erinnerungen | Keine Benachrichtigungen | fest |
+| D19 | Backup | Android Auto Backup + manueller Export/Import als JSON-Datei | fest |
+| D20 | Datenschutz/Impressum | GitHub Pages aus dem Ordner `site/` im Repo | fest |
+| D21 | Geräte | Handy, Hoch- und Querformat. Tablets ohne eigenes Layout | fest |
+| D22 | App-Auswahl | Bekannte ablenkende Apps oben, aber **nicht** vorausgewählt | fest |
+| D23 | Tests | Unit-Tests der Logik (vollständig) + Compose-UI-Tests der Kernabläufe | fest |
+| D24 | Bibeltext | Luther 1912 (gemeinfrei), Quelle: OSIS-Datei `deu-luther1912.osis.xml` aus GitHub `seven1m/open-bibles` (geändert am 28.11.2026, vorher eBible.org USFM), eingecheckt unter `tools/bible-import/source/`, nur die 66 Bücher des Kanons. Eine moderne zweite Übersetzung (z. B. Open Translation Bible, CC BY-SA 4.0) ist frühestens für v1.1 vorgesehen, nach Klärung der Herkunft | fest |
+| D25 | Schriften | Bricolage Grotesque, Newsreader, Roboto als Dateien in `res/font` (SIL OFL / Apache 2.0). Keine Downloadable Fonts (bräuchten Play Services und Netz) | fest |
+| D26 | Sperr-Schalter | Zusätzlich zur Bedienungshilfe gibt es in den Einstellungen einen Schalter »Sperre«. Ergänzung zum Design System (M3 Switch im ListItem) | vorläufig |
+| D27 | Mitternacht | Tageswechsel 00:00 Ortszeit des Handys. Eine laufende Lesesitzung zählt bis zu ihrem Ende für den Tag, an dem sie begonnen hat | fest |
+| D28 | Lesezeit ändern | Gilt ab dem nächsten Tag | fest |
+| D29 | Notfall-Pause | 5 Minuten alle Apps frei, einmal pro Kalendertag, zählt nicht als gelesen | fest |
+| D30 | Rückkehr zur App | Wurde die Lese-Ansicht vom Sperrbildschirm geöffnet, zeigt der »Geschafft«-Banner zusätzlich »Weiter zu <App>« | vorläufig |
+| D31 | Mitternacht bei offener App | Ist um 00:00 eine gesperrte App offen, erscheint der Sperrbildschirm sofort (≤ 5 s), nicht erst beim nächsten Öffnen (R14a) | fest |
+| D32 | Uhr und Zeitzone | Vereinfacht: Es gilt immer das Datum des Handys; wegen Zeitänderungen wird nie ein Tag gelöscht; Zukunftstage zählen erst, wenn sie erreicht sind; Uhrverstellen wird nicht verhindert (R19–R22) | fest |
+| D33 | Ein Filled-Button pro Screen | Bei »Sperre aus« ist der Button in der Fehler-Karte filled, »Jetzt lesen« auf der Startseite tonal | fest |
+| D34 | Rangfolge Spec/Design | `design/` (neueste Fassung, Stand 27.11.2026) gilt für das Aussehen, `docs/` für Verhalten, Abläufe, Texte, Technik. Veraltete Konzept-Stellen in `design/` sind in `04-design-system.md` aufgelistet | fest |
+| D35 | Split-Screen/Bild-in-Bild | Bekannte Grenze: Sperre nur über Fensterwechsel-Events, kein Fensterinhalt. Wird nicht versprochen | fest |
+| D36 | Lesezeit am selben Tag | Solange heute nichts gelesen wurde, gilt eine geänderte Lesezeit sofort (R01a), sonst ab morgen | fest |
+| D37 | Länder | Play-Vertrieb nur in DE, AT, CH | fest |
+| D38 | Zielgruppe Play | 13 Jahre und älter (13–15, 16–17, 18+) | fest |
+| D39 | Datumsformat | Wochentag mit Punkt: »Mo., 7.12.« | fest |

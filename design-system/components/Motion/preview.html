@@ -1,0 +1,28 @@
+<!-- @dsCard group="Grundlagen" height=330 subtitle="M3-Kurven und -Dauern im Vergleich, zum Abspielen antippen" -->
+<div style="padding:24px; background:var(--surface); font-family:var(--font-sans); color:var(--on-surface)">
+  <div id="rows" style="display:grid; gap:14px"></div>
+  <button class="tb-btn tb-btn--tonal" id="play" style="margin-top:20px">Abspielen</button>
+</div>
+<script>
+(function(){
+  var rows=[
+    ['standard · Short 3 · 150 ms','--motion-easing-standard','150ms'],
+    ['standard · Medium 1 · 250 ms','--motion-easing-standard','250ms'],
+    ['emphasized-decelerate · Medium 4 · 400 ms (rein)','--motion-easing-emphasized-decelerate','400ms'],
+    ['emphasized-accelerate · Short 4 · 200 ms (raus)','--motion-easing-emphasized-accelerate','200ms'],
+    ['emphasized · Long 2 · 500 ms (Screen)','--motion-easing-emphasized','500ms'],
+    ['Atem · 4 s','--motion-easing-breath','4000ms']
+  ];
+  var box=document.getElementById('rows'), dots=[];
+  rows.forEach(function(r){
+    var row=document.createElement('div');
+    row.innerHTML='<div style="font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--on-surface-variant);margin-bottom:4px">'+r[0]+'</div>'+
+      '<div style="position:relative;height:16px;border-radius:9999px;background:var(--surface-container-high)"><div class="d" style="position:absolute;left:0;top:0;width:16px;height:16px;border-radius:9999px;background:var(--primary);transition:transform '+r[2]+' var('+r[1]+')"></div></div>';
+    box.appendChild(row); dots.push(row.querySelector('.d'));
+  });
+  var on=false;
+  function play(){ on=!on; dots.forEach(function(d){ var w=d.parentNode.clientWidth-16; d.style.transform=on?'translateX('+w+'px)':'translateX(0)'; }); }
+  document.getElementById('play').addEventListener('click',play);
+  setTimeout(play,400);
+})();
+</script>

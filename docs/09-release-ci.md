@@ -1,0 +1,60 @@
+# 09 · Build, CI und Release
+
+## Versionen
+
+- `versionName` = Git-Tag ohne `v` (SemVer, `1.0.0`). `versionCode` = `major*10000 + minor*100 + patch` (1.0.0 → 10000; bei Bedarf Build-Suffix über Gradle-Property `-PversionCodeOffset`).
+- Debug-Build: `applicationIdSuffix ".debug"`, Name »Täglich Brot (Debug)«, damit beides parallel installiert werden kann.
+
+## Signierung
+
+- Play App Signing (Google hält den App-Schlüssel). Wir signieren mit einem **Upload-Key**.
+- Upload-Keystore nie ins Repo. In CI aus Secrets: `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`, `UPLOAD_KEY_ALIAS`, `UPLOAD_KEY_PASSWORD`. Lokal aus `~/.gradle/gradle.properties` oder `keystore.properties` (in `.gitignore`).
+- Fehlen die Werte, baut `bundleRelease` unsigniert (für F-Droid/Reproduzierbarkeit).
+
+## GitHub Actions
+
+`.github/workflows/ci.yml` – bei Pull Request und Push auf `main`:
+1. Checkout, JDK 17 (Temurin), Gradle-Cache (`gradle/actions/setup-gradle`).
+2. `./gradlew check assembleDebug`
+3. Instrumentierte Tests auf Emulator (`reactivecircus/android-emulator-runner`, API 34, `x86_64`, KVM aktivieren), `connectedDebugAndroidTest`.
+4. Testberichte als Artefakt.
+
+`.github/workflows/release.yml` – bei Tag `v*`:
+1. wie oben, dann `./gradlew bundleRelease` signiert.
+2. `bundle exec fastlane internal` → Upload ins **interne Test-Track**, mit `changelogs/<versionCode>.txt`.
+3. AAB und `mapping.txt` als Release-Artefakt an das GitHub-Release hängen.
+4. Hochstufen in geschlossenen Test/Produktion erfolgt **manuell** in der Play Console.
+
+`.github/workflows/pages.yml` – veröffentlicht `site/` über GitHub Pages (Jekyll, Standard-Theme oder minimal eigenes CSS in den Markenfarben).
+
+Secrets zusätzlich: `PLAY_SERVICE_ACCOUNT_JSON`.
+
+## Fastlane
+
+`fastlane/Fastfile`:
+
+```ruby
+default_platform(:android)
+platform :android do
+  lane :internal do
+    upload_to_play_store(
+      track: "internal",
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      json_key_data: ENV["PLAY_SERVICE_ACCOUNT_JSON"],
+      skip_upload_metadata: false,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      release_status: "completed"
+    )
+  end
+end
+```
+
+`Gemfile` mit `fastlane`, `Gemfile.lock` einchecken. `fastlane/Appfile`: `package_name("dev.soltau.taeglichbrot")`.
+
+## F-Droid-Fähigkeit (D16)
+
+- Keine proprietären Abhängigkeiten (CI-Check: `./gradlew :app:dependencies` gegen eine Sperrliste `com.google.android.gms`, `com.google.firebase`, `com.google.android.play`).
+- Reproduzierbar: keine Zeitstempel im Build (`BuildConfig` ohne Build-Zeit), feste Gradle-Wrapper-Version mit `distributionSha256Sum`, `dependencyLocking` oder Gradle-Verification-Metadata (`gradle/verification-metadata.xml`).
+- Fastlane-Metadaten-Struktur ist dieselbe, die F-Droid liest.
+- Hinweis: Logos unter `brand/` sind nicht frei lizenziert. F-Droid würde das als »NonFreeAssets« kennzeichnen; das ist akzeptiert.
