@@ -40,7 +40,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 - [x] **T46 F01 Onboarding** inkl. Disclosure (wörtlicher Text), eingeschränkte Einstellungen, Advanced Protection.
 - [x] **T47 F07 Einstellungen** inkl. Leseposition, Datenschutz-Screen, Lizenzen (AboutLibraries), Version.
 - [x] **T48 F09 Export/Import.**
-- [ ] **T49 F10 Icon + Splash** aus `brand/`. ⚠️ Benötigt die Logo-Dateien in `brand/` (siehe `brand/README.md`). Fehlen sie: Platzhalter **nur** als einfarbiger Kreis in `#F2B705` auf `#12372A` mit Kommentar `TODO(brand)`, nie ein nachgezeichnetes Logo.
+- [x] **T49 F10 Icon + Splash** aus `brand/`. ⚠️ Benötigt die Logo-Dateien in `brand/` (siehe `brand/README.md`). Fehlen sie: Platzhalter **nur** als einfarbiger Kreis in `#F2B705` auf `#12372A` mit Kommentar `TODO(brand)`, nie ein nachgezeichnetes Logo.
 
 ## M5 · Produktionsreife
 

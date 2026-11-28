@@ -3,10 +3,11 @@
 
     <style name="Theme.TaeglichBrot" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <!-- Statischer Splash (F10): Waldgrün mit dem Zeichen aus brand/. Die Animation folgt mit T49. -->
+    <!-- Splash (F10): Waldgrün, der Ring um das Korn füllt sich in 800 ms. -->
     <style name="Theme.TaeglichBrot.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash</item>
+        <item name="windowSplashScreenAnimationDuration">800</item>
         <item name="postSplashScreenTheme">@style/Theme.TaeglichBrot</item>
     </style>
 
