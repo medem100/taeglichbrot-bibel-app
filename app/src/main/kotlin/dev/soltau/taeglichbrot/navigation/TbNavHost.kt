@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import dev.soltau.taeglichbrot.core.designsystem.theme.TbMotion
+import dev.soltau.taeglichbrot.feature.apps.AppsRoute
+import dev.soltau.taeglichbrot.feature.apps.appsScreen
 import dev.soltau.taeglichbrot.feature.home.HomeRoute
 import dev.soltau.taeglichbrot.feature.home.homeScreen
 import dev.soltau.taeglichbrot.feature.reader.ReaderRoute
@@ -30,11 +32,12 @@ internal fun TbNavHost(modifier: Modifier = Modifier) {
     ) {
         homeScreen(
             onRead = { navController.navigate(ReaderRoute()) },
-            // Einstellungen (T47), Bedienungshilfe mit Hinweis (T43/T46) und App-Auswahl (T42) folgen in M4.
+            // Einstellungen (T47) und Bedienungshilfe mit Hinweis (T43/T46) folgen in M4.
             onSettings = {},
             onEnableService = {},
-            onChooseApps = {},
+            onChooseApps = { navController.navigate(AppsRoute()) },
         )
         readerScreen(onBack = { navController.popBackStack() })
+        appsScreen(onBack = { navController.popBackStack() }, onContinue = { navController.popBackStack() })
     }
 }
