@@ -1,5 +1,7 @@
 # Ergänzungen zur Detekt-Standardkonfiguration (buildUponDefaultConfig = true).
 naming:
+  MatchingDeclarationName:
+    active: false
   FunctionNaming:
     ignoreAnnotated: ['Composable']
   TopLevelPropertyNaming:
