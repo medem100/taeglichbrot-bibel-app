@@ -1,5 +1,7 @@
 # Ergänzungen zur Detekt-Standardkonfiguration (buildUponDefaultConfig = true).
 naming:
+  MatchingDeclarationName:
+    active: false
   FunctionNaming:
     ignoreAnnotated: ['Composable']
   TopLevelPropertyNaming:
@@ -15,10 +17,10 @@ style:
   MagicNumber:
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
-    ignoreAnnotated: ['Composable', 'Preview']
+    ignoreAnnotated: ['Composable', 'Preview', 'TbPreviews']
     excludes: ['**/test/**', '**/androidTest/**', '**/*Test.kt']
   UnusedPrivateMember:
-    ignoreAnnotated: ['Preview']
+    ignoreAnnotated: ['Preview', 'TbPreviews']
   ForbiddenComment:
     active: false
   MaxLineLength:

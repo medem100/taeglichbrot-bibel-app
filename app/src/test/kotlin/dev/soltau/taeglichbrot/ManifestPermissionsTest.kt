@@ -87,12 +87,12 @@ class ManifestPermissionsTest {
             "android.permission.POST_NOTIFICATIONS",
             "android.permission.BIND_DEVICE_ADMIN",
             "android.permission.READ_EXTERNAL_STORAGE",
-            "android.permission.WRITE_EXTERNAL_STORAGE"
+            "android.permission.WRITE_EXTERNAL_STORAGE",
         )
 
         val ALLOWED = setOf(
             "android.permission.RECEIVE_BOOT_COMPLETED",
-            "android.permission.QUERY_ADVANCED_PROTECTION_MODE"
+            "android.permission.QUERY_ADVANCED_PROTECTION_MODE",
         )
 
         fun parse(file: File): Document = DocumentBuilderFactory.newInstance()

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Beispieltexte nur für Previews, Screenshot-Tests und den Debug-Katalog. Die echten Texte liefern die Features. -->
+<resources>
+    <string name="preview_read_now" translatable="false">Jetzt lesen</string>
+    <string name="preview_continue" translatable="false">Weiter</string>
+    <string name="preview_cancel" translatable="false">Abbrechen</string>
+    <string name="preview_turn_on" translatable="false">Einschalten</string>
+    <string name="preview_back" translatable="false">Zurück</string>
+    <string name="preview_settings" translatable="false">Einstellungen</string>
+    <string name="preview_app_name" translatable="false">Täglich Brot</string>
+    <string name="preview_group_lock" translatable="false">Sperre</string>
+    <string name="preview_lock_switch_body" translatable="false">Gesperrte Apps warten, bis du gelesen hast.</string>
+    <string name="preview_set_apps" translatable="false">Gesperrte Apps</string>
+    <string name="preview_set_apps_selected" translatable="false">4 ausgewählt</string>
+    <string name="preview_set_goal" translatable="false">Lesezeit pro Tag (Minuten)</string>
+    <string name="preview_set_goal_tomorrow" translatable="false">Gilt ab morgen.</string>
+    <string name="preview_theme_system" translatable="false">System</string>
+    <string name="preview_theme_light" translatable="false">Hell</string>
+    <string name="preview_theme_dark" translatable="false">Dunkel</string>
+    <string name="preview_font_0" translatable="false">Klein</string>
+    <string name="preview_font_1" translatable="false">Normal</string>
+    <string name="preview_font_2" translatable="false">Groß</string>
+    <string name="preview_font_3" translatable="false">Sehr groß</string>
+    <string name="preview_font_letter" translatable="false">A</string>
+    <string name="preview_status_locked" translatable="false">4 Apps warten</string>
+    <string name="preview_status_locked_body" translatable="false">Noch 5 Minuten lesen</string>
+    <string name="preview_status_free" translatable="false">Frei bis Mitternacht</string>
+    <string name="preview_status_free_body" translatable="false">Heute 10 Minuten gelesen</string>
+    <string name="preview_status_active" translatable="false">Sperre ist aktiv</string>
+    <string name="preview_status_off" translatable="false">Sperre ist aus</string>
+    <string name="preview_status_off_service" translatable="false">Die Bedienungshilfe ist nicht eingeschaltet.</string>
+    <string name="preview_verse" translatable="false">Der Mensch lebt nicht vom Brot allein, sondern von einem jeglichen Wort, das durch den Mund Gottes geht.</string>
+    <string name="preview_verse_reference" translatable="false">Matthäus 4,4 · Luther 1912</string>
+    <string name="preview_verse_eyebrow" translatable="false">Weiter bei</string>
+    <string name="preview_timer_remaining" translatable="false">3:12</string>
+    <string name="preview_timer_a11y" translatable="false">Noch 4 Minuten</string>
+    <string name="preview_timer_done" translatable="false">Geschafft</string>
+    <string name="preview_done_title" translatable="false">Geschafft!</string>
+    <string name="preview_done_body" translatable="false">Frei bis Mitternacht.</string>
+    <string name="preview_back_to_app" translatable="false">Weiter zu Instagram</string>
+    <string name="preview_app_instagram" translatable="false">Instagram</string>
+    <string name="preview_chapter_next" translatable="false">Weiter zu Johannes 4</string>
+    <string name="preview_streak_label" translatable="false">Tage am Stück gelesen</string>
+    <string name="preview_joker_ready" translatable="false">Joker bereit: Ein verpasster Tag unterbricht die Serie nicht.</string>
+    <string name="preview_disclosure_title" translatable="false">Bedienungshilfe für die Sperre</string>
+    <string name="preview_disclosure_body" translatable="false">Täglich Brot nutzt die Bedienungshilfe nur, um zu erkennen, welche App du gerade öffnest. Es liest keine Bildschirminhalte und sendet keine Daten.</string>
+    <string name="preview_disclosure_accept" translatable="false">Zustimmen</string>
+    <string name="preview_disclosure_decline" translatable="false">Nicht jetzt</string>
+</resources>

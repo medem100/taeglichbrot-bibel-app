@@ -12,6 +12,10 @@ trim_trailing_whitespace = true
 max_line_length = 120
 ktlint_code_style = android_studio
 ktlint_function_naming_ignore_when_annotated_with = Composable
+# Dateinamen wie Color.kt, Motion.kt gibt die Spec vor (docs/04-design-system.md).
+ktlint_standard_filename = disabled
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
 
 [*.md]
 trim_trailing_whitespace = false
