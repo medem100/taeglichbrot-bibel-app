@@ -1,0 +1,20 @@
+# »Oft ablenkend« (F02): nur angezeigt, wenn installiert, nie vorausgewählt (D22).
+com.instagram.android
+com.instagram.barcelona        # Threads
+com.zhiliaoapp.musically       # TikTok
+com.ss.android.ugc.trill       # TikTok (Asien)
+com.google.android.youtube
+com.facebook.katana
+com.facebook.lite
+com.twitter.android            # X
+com.snapchat.android
+com.reddit.frontpage
+com.pinterest
+tv.twitch.android.app
+com.netflix.mediaclient
+com.amazon.avod.thirdpartyclient   # Prime Video
+com.disney.disneyplus
+com.discord
+com.tumblr
+com.bereal.ft
+com.linkedin.android

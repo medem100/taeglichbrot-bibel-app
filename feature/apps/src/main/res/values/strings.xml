@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-Auswahl (F02), Texte aus docs/06-texte.md. -->
+<resources>
+    <string name="apps_title">Gesperrte Apps</string>
+    <string name="apps_search">Apps suchen</string>
+    <string name="apps_distracting">Oft ablenkend</string>
+    <string name="apps_all">Alle Apps</string>
+    <string name="apps_empty_search">Keine App gefunden.</string>
+    <string name="cd_apps_loading">Apps werden geladen</string>
+    <plurals name="set_apps_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <string name="cd_clear_search">Suche leeren</string>
+    <string name="onb_apps_title">Welche Apps sollen warten?</string>
+    <string name="onb_apps_hint">Du kannst das jederzeit ändern.</string>
+    <string name="onb_apps_none">Ohne gesperrte Apps ist die Sperre aus.</string>
+</resources>

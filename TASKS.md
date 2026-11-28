@@ -33,7 +33,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 - [x] **T40 F05 Lese-Ansicht** inkl. Timer, Banner, Kapitelende, Kapitelwahl-Sheet, Schriftgrößen. (Zuerst, weil alles andere darauf zeigt.)
 - [x] **T41 F06 Startseite** alle Zustände.
-- [ ] **T42 F02 App-Auswahl** inkl. Ausschlussliste (`isSelectable` in Domain) und Paketliste.
+- [x] **T42 F02 App-Auswahl** inkl. Ausschlussliste (`isSelectable` in Domain) und Paketliste.
 - [ ] **T43 F03 Accessibility Service** + Status + Hersteller-Hinweis. Test-App `:testapps:blocked`.
 - [ ] **T44 F04 Sperrbildschirm** (`LockActivity`).
 - [ ] **T45 F08 Notfall-Pause.**

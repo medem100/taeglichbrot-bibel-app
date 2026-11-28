@@ -41,6 +41,7 @@ public fun TbTopAppBar(
     scrollBehavior: TopAppBarScrollBehavior? = null,
     onTitleClick: (() -> Unit)? = null,
     titleClickLabel: String? = null,
+    subtitle: String? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
@@ -56,7 +57,12 @@ public fun TbTopAppBar(
             } else {
                 Modifier
             }
-            Text(title, style = titleStyle, modifier = clickable.semantics { heading() })
+            Column(clickable) {
+                Text(title, style = titleStyle, modifier = Modifier.semantics { heading() })
+                if (subtitle != null) {
+                    Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                }
+            }
         },
         modifier = modifier,
         navigationIcon = {
