@@ -17,3 +17,6 @@ Was automatisch geprüft wird, steht in `docs/07-qualitaet.md`. Hier stehen die 
 | F07 | »Im Browser öffnen« und »Link kopieren« beim Quellcode | Beides antippen; Link einfügen |
 | F09 | Export → App-Daten löschen → Import ergibt dieselbe Serie, Position und Einstellungen | Instrumentierter Test fehlt noch (im Projekt gibt es noch keinen androidx-Test-Runner, siehe M4-Zusammenfassung). Auf dem Gerät: exportieren, App-Daten löschen, Onboarding durchlaufen, importieren |
 | F09 | Auto Backup nach Gerätewechsel | `adb shell bmgr backupnow dev.soltau.taeglichbrot.debug`, App-Daten löschen, `adb shell bmgr restore …` |
+| F10 | Icon in allen Masken (Kreis, Squircle, Quadrat) vollständig, Themed Icon ab Android 13 | Launcher-Form wechseln; »Designsymbole« einschalten |
+| F10 | Splash: Ring füllt sich von 0° bis 250° um das stehende Korn; mit »Animationen entfernen« das Endbild | Kaltstart nach `adb shell am force-stop`, ggf. Bildschirmaufnahme |
+| F10 | Kaltstart bis erster Frame < 800 ms (Macrobenchmark `StartupBenchmark`) | Kommt mit T51 |

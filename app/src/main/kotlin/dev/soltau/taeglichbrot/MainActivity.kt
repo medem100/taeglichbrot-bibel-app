@@ -4,6 +4,7 @@ package dev.soltau.taeglichbrot
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -29,8 +30,11 @@ class MainActivity : ComponentActivity() {
     private val readerRequest = MutableStateFlow<ReaderRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Splash bleibt nur, bis die Einstellungen geladen sind (F10). Animation folgt mit T49.
-        installSplashScreen().setKeepOnScreenCondition { viewModel.settings.value == null }
+        // F10: Splash nicht künstlich verlängern – nur bis die Einstellungen geladen sind, höchstens 500 ms.
+        val splashStart = SystemClock.uptimeMillis()
+        installSplashScreen().setKeepOnScreenCondition {
+            viewModel.settings.value == null && SystemClock.uptimeMillis() - splashStart < MAX_SPLASH_MS
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (savedInstanceState == null) handleIntent(intent)
@@ -66,5 +70,9 @@ class MainActivity : ComponentActivity() {
             fromPackage = intent.getStringExtra(LockActivity.EXTRA_PACKAGE),
             fromLabel = intent.getStringExtra(LockActivity.EXTRA_LABEL),
         )
+    }
+
+    private companion object {
+        const val MAX_SPLASH_MS = 500L
     }
 }
