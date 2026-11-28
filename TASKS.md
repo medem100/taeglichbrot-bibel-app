@@ -6,7 +6,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 - [x] **T00 Repo-Basis**: `.gitignore` (Android, Gradle, IDE, `keystore.properties`), `.editorconfig`, `LICENSE` mit dem **offiziellen, unveränderten MPL-2.0-Text** von mozilla.org (`https://www.mozilla.org/media/MPL/2.0/index.txt`), `README.md` prüfen, `CONTRIBUTING.md` (kurz: DCO/Sign-off, Beiträge stehen unter MPL-2.0, Commit-Stil, Marken-Hinweis).
 - [x] **T01 Gradle-Projekt** nach `docs/02-architektur.md`: Module anlegen, Version Catalog, Convention Plugins (`android-library`, `android-feature`, `kotlin-jvm`, `compose`, `hilt`), Java 17, `minSdk 26`, `targetSdk/compileSdk ≥ 36`, Detekt + ktlint + Lint (`warningsAsErrors`), Gradle-Wrapper mit SHA-256. `:testapps:blocked` und `:benchmark` entstehen erst mit T43 bzw. T51.
-- [ ] **T02 CI** `.github/workflows/ci.yml` (`docs/09-release-ci.md`), Abhängigkeits-Sperrliste, `ManifestPermissionsTest` (`docs/07-qualitaet.md`).
+- [x] **T02 CI** `.github/workflows/ci.yml` (`docs/09-release-ci.md`), Abhängigkeits-Sperrliste, `ManifestPermissionsTest` (`docs/07-qualitaet.md`).
 - [ ] **T03 App-Gerüst**: `Application` (Hilt), `MainActivity` (edge-to-edge, Splash vorerst statisch), leerer NavHost, Debug-Suffix, StrictMode im Debug.
 
 ## M1 · Design System

@@ -8,7 +8,7 @@ import org.gradle.kotlin.dsl.dependencies
 
 /** Feature-Modul: Android-Library mit Compose, Hilt und dem Design System. Features hängen nie voneinander ab. */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("tb.android.library")
         pluginManager.apply("tb.compose")
         pluginManager.apply("tb.hilt")

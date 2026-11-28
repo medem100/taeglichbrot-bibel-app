@@ -11,7 +11,7 @@ import org.gradle.kotlin.dsl.findByType
 
 /** Jetpack Compose für ein Android-Modul (nach tb.android.application oder tb.android.library anwenden). */
 class ComposeConventionPlugin : Plugin<Project> {
-    override fun apply(target: Project) = with(target) {
+    override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         extensions.findByType<ApplicationExtension>()?.buildFeatures?.compose = true
         extensions.findByType<LibraryExtension>()?.buildFeatures?.compose = true
