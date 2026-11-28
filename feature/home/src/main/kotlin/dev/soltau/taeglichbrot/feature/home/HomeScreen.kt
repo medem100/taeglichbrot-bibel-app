@@ -113,12 +113,24 @@ private fun Status(state: HomeUiState, actions: HomeActions) {
             body = pluralStringResource(R.plurals.status_pause_body, state.pauseMinutesLeft, state.pauseMinutesLeft),
         )
 
-        HomeStatus.OffService -> OffCard(R.string.status_off_service, R.string.status_turn_on, actions.onEnableService)
+        HomeStatus.OffService -> when (state.advancedProtection) {
+            // D45: Die Sperre ist nicht möglich; die App bleibt eine Lese-App, ohne Button.
+            AdvancedProtectionHint.Active -> AdvancedProtectionCard(R.string.advanced_protection)
+
+            AdvancedProtectionHint.Revoked -> AdvancedProtectionCard(R.string.advanced_protection_revoked)
+
+            null -> OffCard(R.string.status_off_service, R.string.status_turn_on, actions.onEnableService)
+        }
 
         HomeStatus.OffSwitch -> OffCard(R.string.status_off_switch, R.string.status_turn_on, actions.onTurnLockOn)
 
         HomeStatus.OffNoApps -> OffCard(R.string.status_off_noapps, R.string.status_choose_apps, actions.onChooseApps)
     }
+}
+
+@Composable
+private fun AdvancedProtectionCard(body: Int) {
+    TbStatusCard(status = TbStatus.Error, title = stringResource(R.string.status_off), body = stringResource(body))
 }
 
 @Composable

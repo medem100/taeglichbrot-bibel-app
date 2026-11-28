@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding und Prominent Disclosure (F01), Texte aus docs/06-texte.md. Disclosure wörtlich, nicht kürzen. -->
+<resources>
+    <string name="slogan">Was wirklich satt macht.</string>
+    <string name="cd_logo">Täglich Brot</string>
+    <string name="onb_welcome_body">Täglich Brot sperrt Apps wie Instagram, bis du heute in der Bibel gelesen hast.</string>
+    <string name="onb_welcome_cta">Los geht\'s</string>
+    <string name="onb_goal_title">Wie lange willst du am Tag lesen?</string>
+    <string name="goal_label">Lesezeit pro Tag (Minuten)</string>
+    <string name="onb_start_title">Wo willst du anfangen?</string>
+    <string name="onb_start_beginning">Am Anfang (1. Mose 1)</string>
+    <string name="onb_start_choose">Selbst wählen</string>
+    <string name="onb_done_title">Alles bereit.</string>
+    <string name="onb_done_title_off">Fast fertig.</string>
+    <string name="onb_done_body">Ab jetzt wartet dein Brot für heute, bevor Instagram öffnet.</string>
+    <string name="onb_done_later">Du kannst die Sperre später in den Einstellungen einschalten.</string>
+    <string name="onb_done_cta">Zur Startseite</string>
+    <string name="a11y_howto">Tippe auf »Installierte Apps« (oder »Heruntergeladene Apps«), dann auf »Täglich Brot« und schalte es ein.</string>
+    <string name="a11y_howto_cta">Zu den Einstellungen</string>
+    <string name="restricted_settings">Android blockiert die Bedienungshilfe für Apps, die nicht aus dem Play Store kommen. Öffne die App-Info, tippe oben rechts auf ⋮ und dann auf »Eingeschränkte Einstellungen zulassen«.</string>
+    <string name="restricted_settings_cta">App-Info öffnen</string>
+    <string name="advanced_protection">Die Sperre ist auf diesem Handy nicht möglich, weil der erweiterte Schutz von Android aktiv ist.</string>
+
+    <string name="disclosure_title">Täglich Brot braucht die Bedienungshilfe</string>
+    <string name="disclosure_body_1">Damit Täglich Brot gesperrte Apps erkennen kann, nutzt die App die Bedienungshilfe-Schnittstelle (AccessibilityService) von Android.</string>
+    <string name="disclosure_body_2">Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm.</string>
+    <string name="disclosure_body_3">Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang.</string>
+    <string name="disclosure_body_4">Du kannst die Bedienungshilfe jederzeit in den Android-Einstellungen wieder ausschalten.</string>
+    <string name="disclosure_accept">Zustimmen</string>
+    <string name="disclosure_decline">Nicht jetzt</string>
+</resources>

@@ -1,0 +1,14 @@
+# Testplan
+
+Was automatisch geprüft wird, steht in `docs/07-qualitaet.md`. Hier stehen die Kriterien, die ein echtes Gerät brauchen (CLAUDE.md, »Prüfen, was du nicht selbst prüfen kannst«).
+
+## Manuell offen
+
+| Feature | Kriterium | Wie prüfen |
+| --- | --- | --- |
+| F01 | Nach Aktivierung in der Systemeinstellung erkennt Schritt 5 den Service innerhalb von 1 s | Onboarding bis Schritt 5, »Zustimmen«, Bedienungshilfe einschalten, zurück: »Alles bereit.« erscheint sofort |
+| F01 | Alle Schritte im Querformat und mit TalkBack (Reihenfolge Titel, Inhalt, Button) | Gerät drehen; TalkBack an und jeden Schritt durchwischen |
+| F01 | Eingeschränkte Einstellungen (Android 13+, APK nicht aus dem Play Store) | Debug-APK aus CI installieren, Bedienungshilfe versuchen, zurück: Hinweis mit »App-Info öffnen« |
+| F01 | Erweiterter Schutz (Android 16+) | Erweiterten Schutz einschalten: Schritt 5 und Startseite zeigen die Meldung statt des Hinweises |
+| F01 | Abbruch und Fortsetzen | App im Schritt 4 schließen und neu starten: es geht bei Schritt 4 weiter |
+| F04 | »Jetzt lesen« vom Sperrbildschirm öffnet die Lese-Ansicht (nicht den Debug-Katalog) | Gesperrte Testapp öffnen, »Jetzt lesen« |

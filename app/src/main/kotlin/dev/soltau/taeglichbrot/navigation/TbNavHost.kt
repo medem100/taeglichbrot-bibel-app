@@ -2,21 +2,24 @@
 
 package dev.soltau.taeglichbrot.navigation
 
-import android.content.Intent
-import android.provider.Settings
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import dev.soltau.taeglichbrot.core.designsystem.theme.TbMotion
+import dev.soltau.taeglichbrot.feature.apps.AppsOnboardingStep
 import dev.soltau.taeglichbrot.feature.apps.AppsRoute
 import dev.soltau.taeglichbrot.feature.apps.appsScreen
 import dev.soltau.taeglichbrot.feature.home.HomeRoute
 import dev.soltau.taeglichbrot.feature.home.homeScreen
+import dev.soltau.taeglichbrot.feature.onboarding.EnableServiceRoute
+import dev.soltau.taeglichbrot.feature.onboarding.OnboardingRoute
+import dev.soltau.taeglichbrot.feature.onboarding.enableServiceScreen
+import dev.soltau.taeglichbrot.feature.onboarding.onboardingScreen
 import dev.soltau.taeglichbrot.feature.reader.ReaderRoute
 import dev.soltau.taeglichbrot.feature.reader.readerScreen
 
@@ -26,12 +29,14 @@ import dev.soltau.taeglichbrot.feature.reader.readerScreen
  */
 @Composable
 internal fun TbNavHost(
+    onboardingDone: Boolean,
     readerRequest: ReaderRoute?,
     onReaderRequestHandled: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val navController = rememberNavController()
-    val context = LocalContext.current
+    // Nur der Wert beim Start zählt; danach führt »Zur Startseite« weiter (F01).
+    val start: Any = remember { if (onboardingDone) HomeRoute else OnboardingRoute }
     LaunchedEffect(readerRequest) {
         if (readerRequest != null) {
             navController.navigate(readerRequest) { launchSingleTop = true }
@@ -40,17 +45,24 @@ internal fun TbNavHost(
     }
     NavHost(
         navController = navController,
-        startDestination = HomeRoute,
+        startDestination = start,
         modifier = modifier,
         enterTransition = { fadeIn(TbMotion.slowEffects()) },
         exitTransition = { fadeOut(TbMotion.defaultEffects()) },
     ) {
+        onboardingScreen(
+            appsStep = { onBack, onContinue -> AppsOnboardingStep(onBack, onContinue) },
+            onFinished = {
+                navController.navigate(HomeRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
+            },
+        )
+        enableServiceScreen(onDone = { navController.popBackStack() })
         homeScreen(
             onRead = { navController.navigate(ReaderRoute()) },
             // Einstellungen folgen mit T47.
             onSettings = {},
-            // Bis zum Hinweis aus F01 (T46) direkt zur Systemeinstellung der Bedienungshilfe.
-            onEnableService = { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) },
+            // F01: Immer über den Hinweis (Prominent Disclosure) zur Systemeinstellung.
+            onEnableService = { navController.navigate(EnableServiceRoute) { launchSingleTop = true } },
             onChooseApps = { navController.navigate(AppsRoute()) },
         )
         readerScreen(onBack = { navController.popBackStack() })

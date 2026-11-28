@@ -46,7 +46,11 @@ class MainActivity : ComponentActivity() {
                 },
                 fontStep = ReadingFontStep.entries[current.fontStep],
             ) {
-                TbNavHost(readerRequest = request, onReaderRequestHandled = { readerRequest.value = null })
+                TbNavHost(
+                    onboardingDone = current.onboardingDone,
+                    readerRequest = request,
+                    onReaderRequestHandled = { readerRequest.value = null },
+                )
             }
         }
     }

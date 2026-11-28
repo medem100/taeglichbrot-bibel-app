@@ -30,6 +30,8 @@
     <string name="status_choose_apps">Apps auswählen</string>
     <string name="oem_killed">Android hat die Sperre beendet. Schalte sie wieder ein und nimm Täglich Brot von der Akku-Optimierung aus.</string>
     <string name="oem_killed_cta">Akku-Einstellungen öffnen</string>
+    <string name="advanced_protection">Die Sperre ist auf diesem Handy nicht möglich, weil der erweiterte Schutz von Android aktiv ist.</string>
+    <string name="advanced_protection_revoked">Android hat die Sperre ausgeschaltet, weil der erweiterte Schutz aktiv ist. Täglich Brot funktioniert weiter zum Lesen.</string>
 
     <plurals name="streak_label">
         <item quantity="one">Tag am Stück gelesen</item>

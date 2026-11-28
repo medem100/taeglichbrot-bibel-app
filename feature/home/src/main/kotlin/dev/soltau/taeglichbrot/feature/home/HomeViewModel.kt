@@ -11,11 +11,13 @@ import dev.soltau.taeglichbrot.core.data.DeviceStateRepository
 import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.data.ProgressRepository
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
+import dev.soltau.taeglichbrot.core.data.SystemRestrictions
 import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.VerseRef
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -36,8 +38,11 @@ internal class HomeViewModel @Inject constructor(
     device: DeviceStateRepository,
     private val lockState: LockStateHolder,
     private val accessibility: AccessibilityStatus,
+    private val restrictions: SystemRestrictions,
     private val clock: AppClock,
 ) : ViewModel() {
+    private val advancedProtection = MutableStateFlow(restrictions.advancedProtectionEnabled())
+
     /** Jede Sekunde: Pausen-Restzeit live, Statuswechsel um Mitternacht sichtbar (F06). */
     private val ticker = flow {
         while (true) {
@@ -63,16 +68,19 @@ internal class HomeViewModel @Inject constructor(
     val state: StateFlow<HomeUiState> = combine(
         lockState.state.filterNotNull(),
         today,
-        combine(accessibility.isEnabled, device.state) { enabled, d -> enabled to d.serviceWasEnabled },
+        combine(accessibility.isEnabled, device.state, advancedProtection) { enabled, d, ap ->
+            Triple(enabled, d.serviceWasEnabled, ap)
+        },
         combine(streak, progress.bestStreak, continueCard, ::Triple),
         ticker,
-    ) { lock, record, (enabled, wasEnabled), (s, best, card), now ->
-        HomeStateMapper.map(lock, record, enabled, wasEnabled, s, best, card, now, clock.timeZone())
+    ) { lock, record, (enabled, wasEnabled, ap), (s, best, card), now ->
+        HomeStateMapper.map(lock, record, enabled, wasEnabled, s, best, card, now, clock.timeZone(), ap)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), HomeUiState())
 
     /** F03: Bei jeder Rückkehr zur App den Status der Bedienungshilfe neu lesen. */
     fun onResume() {
         accessibility.refresh()
+        advancedProtection.value = restrictions.advancedProtectionEnabled()
         lockState.refreshDate()
     }
 

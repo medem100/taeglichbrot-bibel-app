@@ -33,7 +33,18 @@ class HomeStateMapperTest {
         record: DayRecord? = null,
         service: Boolean = true,
         wasEnabled: Boolean = false,
-    ) = HomeStateMapper.map(lock, record, service, wasEnabled, StreakState.EMPTY, 0, null, now, berlin)
+        advanced: Boolean = false,
+    ) = HomeStateMapper.map(lock, record, service, wasEnabled, StreakState.EMPTY, 0, null, now, berlin, advanced)
+
+    @Test
+    fun advancedProtectionReplacesOemHint() {
+        val revoked = map(service = false, wasEnabled = true, advanced = true)
+        assertThat(revoked.oemKilled).isFalse()
+        assertThat(revoked.advancedProtection).isEqualTo(AdvancedProtectionHint.Revoked)
+        assertThat(revoked.filledButtonCount).isEqualTo(0)
+        assertThat(map(service = false, advanced = true).advancedProtection).isEqualTo(AdvancedProtectionHint.Active)
+        assertThat(map(service = true, advanced = true).advancedProtection).isNull()
+    }
 
     @Test
     fun lockedShowsAppCountAndRoundedUpMinutes() {

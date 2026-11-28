@@ -4,6 +4,9 @@
     <!-- Tageswechsel nach Neustart (docs/02, Manifest-Vorgaben). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Erweiterter Schutz von Android abfragen (F01, D45). Normale Berechtigung, ab API 36. -->
+    <uses-permission android:name="android.permission.QUERY_ADVANCED_PROTECTION_MODE" />
+
     <!-- App-Liste und Aufräumen gesperrter Pakete ohne QUERY_ALL_PACKAGES (docs/02, F02, F09). -->
     <queries>
         <intent>
