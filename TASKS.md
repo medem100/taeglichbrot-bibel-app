@@ -18,9 +18,9 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 ## M2 · Bibel
 
-- [ ] **T20 Import-Tool** `:tools:bible-import` (`docs/03-datenmodell.md`, Abschnitt Import): OSIS-Parser + Bereinigung + Tests mit Fixtures, SHA-256-Prüfung der eingecheckten Quelle `tools/bible-import/source/deu-luther1912.osis.xml`, `quote_fixes.tsv` für die 6 Bücher mit unpaarigen Anführungszeichen, Validierung, Ausgabe `luther1912.db`. Die Quelldatei liegt im Repo; fehlt sie trotzdem, aus der URL in `03-datenmodell.md` laden (GitHub) und den Hash prüfen.
-- [ ] **T21 `:core:bible`**: Room mit `createFromAsset`, `BibleRepository` (Bücher, Kapitel, Verse, nächstes/vorheriges Kapitel mit Buchgrenzen und Rundlauf), Tests.
-- [ ] **T22 Vers des Tages**: `verses_of_the_day.txt` (≥ 120 Stellen, ermutigende bekannte Verse), Validierungstest gegen die DB, Auswahl nach `epochDay`.
+- [x] **T20 Import-Tool** `:tools:bible-import` (`docs/03-datenmodell.md`, Abschnitt Import): OSIS-Parser + Bereinigung + Tests mit Fixtures, SHA-256-Prüfung der eingecheckten Quelle `tools/bible-import/source/deu-luther1912.osis.xml`, `quote_fixes.tsv` für die 6 Bücher mit unpaarigen Anführungszeichen, Validierung, Ausgabe `luther1912.db`. Die Quelldatei liegt im Repo; fehlt sie trotzdem, aus der URL in `03-datenmodell.md` laden (GitHub) und den Hash prüfen.
+- [x] **T21 `:core:bible`**: Room mit `createFromAsset`, `BibleRepository` (Bücher, Kapitel, Verse, nächstes/vorheriges Kapitel mit Buchgrenzen und Rundlauf), Tests.
+- [x] **T22 Vers des Tages**: `verses_of_the_day.txt` (≥ 120 Stellen, ermutigende bekannte Verse), Validierungstest gegen die DB, Auswahl nach `epochDay`.
 
 ## M3 · Domain und Daten
 

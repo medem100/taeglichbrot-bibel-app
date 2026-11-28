@@ -13,3 +13,7 @@
 | Bekannte Eigenheiten | 81 Verse mit `<note>` (werden entfernt); gerade Anführungszeichen; 41 geschützte Leerzeichen; unpaarige Anführungszeichen in Jer, Mk, Apg, 1Kor, Gal, Eph |
 
 Die Datei wird nicht verändert. Alle Anpassungen macht das Import-Tool (Regeln in `docs/03-datenmodell.md`).
+
+## Korrekturen
+
+Die 6 unpaarigen Anführungszeichen (Jer 4,13 · Mk 7,7 · Apg 7,49 · 1Kor 14,21 · Gal 4,30 · Eph 5,31) korrigiert `quote_fixes.tsv`, je mit Begründung. Das Tool prüft, dass dabei nur Anführungszeichen verändert werden.

@@ -1,0 +1,9 @@
+# Korrekturen für unpaarige Anführungszeichen in der Quelle (docs/03-datenmodell.md).
+# Spalten (Tabulator): osisID, korrigierter Text mit geraden Anführungszeichen, Kommentar.
+# Erlaubt ist nur ein fehlendes, überzähliges oder verrutschtes Anführungszeichen, nie ein geändertes Wort.
+Jer.4.13	Siehe, er fährt daher wie Wolken, und seine Wagen sind wie Sturmwind, seine Rosse sind schneller denn Adler. Weh uns! wir müssen verstört werden.	überzähliges schließendes Anführungszeichen am Versende entfernt (die Rede aus 4,11 ist dort schon geschlossen)
+Mark.7.7	Vergeblich aber ist's, daß sie mir dienen, dieweil sie lehren solche Lehre die nichts ist denn Menschengebot."	fehlendes schließendes Anführungszeichen ergänzt (Zitat aus 7,6 endet hier)
+Acts.7.49	"Der Himmel ist mein Stuhl und die Erde meiner Füße Schemel; was wollt ihr mir denn für ein Haus bauen? spricht der HERR, oder welches ist die Stätte meiner Ruhe?	fehlendes öffnendes Anführungszeichen ergänzt (Zitat nach »wie der Prophet spricht:« in 7,48, endet in 7,50)
+1Cor.14.21	Im Gesetz steht geschrieben: "Ich will mit andern Zungen und mit andern Lippen reden zu diesem Volk, und sie werden mich auch also nicht hören, spricht der HERR."	fehlendes öffnendes Anführungszeichen vor »Ich will« ergänzt
+Gal.4.30	Aber was spricht die Schrift? "Stoß die Magd hinaus mit ihrem Sohn; denn der Magd Sohn soll nicht erben mit dem Sohn der Freien."	verrutschtes Anführungszeichen: gehört vor »Stoß« statt hinter »Schrift?«
+Eph.5.31	"Um deswillen wird ein Mensch verlassen Vater und Mutter und seinem Weibe anhangen, und werden die zwei ein Fleisch sein."	fehlendes schließendes Anführungszeichen ergänzt (Zitat beginnt in 5,31)
