@@ -22,6 +22,10 @@ import dev.soltau.taeglichbrot.feature.onboarding.enableServiceScreen
 import dev.soltau.taeglichbrot.feature.onboarding.onboardingScreen
 import dev.soltau.taeglichbrot.feature.reader.ReaderRoute
 import dev.soltau.taeglichbrot.feature.reader.readerScreen
+import dev.soltau.taeglichbrot.feature.settings.LicensesRoute
+import dev.soltau.taeglichbrot.feature.settings.PrivacyRoute
+import dev.soltau.taeglichbrot.feature.settings.SettingsRoute
+import dev.soltau.taeglichbrot.feature.settings.settingsScreens
 
 /**
  * Zentraler NavHost. Features hängen nie voneinander ab; die Routen werden hier verbunden.
@@ -59,11 +63,17 @@ internal fun TbNavHost(
         enableServiceScreen(onDone = { navController.popBackStack() })
         homeScreen(
             onRead = { navController.navigate(ReaderRoute()) },
-            // Einstellungen folgen mit T47.
-            onSettings = {},
+            onSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
             // F01: Immer über den Hinweis (Prominent Disclosure) zur Systemeinstellung.
             onEnableService = { navController.navigate(EnableServiceRoute) { launchSingleTop = true } },
             onChooseApps = { navController.navigate(AppsRoute()) },
+        )
+        settingsScreens(
+            onBack = { navController.popBackStack() },
+            onChooseApps = { navController.navigate(AppsRoute()) },
+            onEnableService = { navController.navigate(EnableServiceRoute) { launchSingleTop = true } },
+            onPrivacy = { navController.navigate(PrivacyRoute) },
+            onLicenses = { navController.navigate(LicensesRoute) },
         )
         readerScreen(onBack = { navController.popBackStack() })
         appsScreen(onBack = { navController.popBackStack() }, onContinue = { navController.popBackStack() })

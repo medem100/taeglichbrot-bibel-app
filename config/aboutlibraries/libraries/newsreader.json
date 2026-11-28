@@ -1,0 +1,9 @@
+{
+  "uniqueId": "fonts:newsreader",
+  "artifactVersion": "",
+  "name": "Newsreader",
+  "description": "Schrift für den Bibeltext",
+  "website": "https://github.com/productiontype/Newsreader",
+  "developers": [{ "name": "Production Type" }],
+  "licenses": ["OFL-1.1"]
+}
