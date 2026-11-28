@@ -22,7 +22,7 @@ class TaeglichBrotApp : Application() {
                 .detectNetwork()
                 .penaltyLog()
                 .penaltyDeath()
-                .build()
+                .build(),
         )
         StrictMode.setVmPolicy(
             StrictMode.VmPolicy.Builder()
@@ -30,7 +30,7 @@ class TaeglichBrotApp : Application() {
                 .detectLeakedSqlLiteObjects()
                 .detectActivityLeaks()
                 .penaltyLog()
-                .build()
+                .build(),
         )
     }
 }

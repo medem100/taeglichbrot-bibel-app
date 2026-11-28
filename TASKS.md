@@ -12,7 +12,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 ## M1 · Design System
 
 - [x] **T10 Tokens → Theme**: `Color.kt`, `Type.kt`, `Shape.kt`, `Spacing.kt`, `Motion.kt`, `Theme.kt` exakt aus `design/tokens.json` (`docs/04-design-system.md`). `ColorContrastTest`.
-- [ ] **T11 Schriften** in `res/font` + Lizenzen (D25).
+- [x] **T11 Schriften** in `res/font` + Lizenzen (D25).
 - [ ] **T12 Icons** als Vektoren (Liste in `docs/04-design-system.md`).
 - [ ] **T13 Komponenten** `TbButton`, `TbTopAppBar`, `TbSegmentedButton`, `TbListItem`/`TbListHeader`, `TbSwitchListItem`, `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbAppRow`, `TbChapterEnd`, `TbStreak`, `TbDisclosure` – je mit Previews hell/dunkel und Schriftgröße 200 %. Ein Debug-only-Katalog-Screen zeigt alle Komponenten.
 

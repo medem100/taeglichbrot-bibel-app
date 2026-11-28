@@ -17,7 +17,7 @@ public data class Spacing(
     val space4: Dp = 16.dp,
     val space6: Dp = 24.dp,
     val space8: Dp = 32.dp,
-    val space12: Dp = 48.dp
+    val space12: Dp = 48.dp,
 ) {
     /** Seitenrand auf dem Handy (space-4). */
     val screenEdge: Dp get() = space4

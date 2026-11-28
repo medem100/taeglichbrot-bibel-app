@@ -24,7 +24,7 @@ public enum class ThemeMode { System, Light, Dark }
 public fun TaeglichBrotTheme(
     themeMode: ThemeMode = ThemeMode.System,
     fontStep: ReadingFontStep = ReadingFontStep.Normal,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val dark = when (themeMode) {
         ThemeMode.System -> isSystemInDarkTheme()
@@ -36,14 +36,14 @@ public fun TaeglichBrotTheme(
     CompositionLocalProvider(
         LocalBrandColors provides DefaultBrandColors,
         LocalSpacing provides Spacing(),
-        LocalVerseTypography provides verseTypography
+        LocalVerseTypography provides verseTypography,
     ) {
         MaterialTheme(
             colorScheme = if (dark) DarkColors else LightColors,
             motionScheme = MotionScheme.standard(),
             shapes = TbShapes,
             typography = TbTypography,
-            content = content
+            content = content,
         )
     }
 }

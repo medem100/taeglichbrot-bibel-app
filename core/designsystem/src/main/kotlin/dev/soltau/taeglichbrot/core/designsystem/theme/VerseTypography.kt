@@ -14,7 +14,7 @@ public enum class ReadingFontStep(internal val verseSize: TextUnit, internal val
     Small(17.sp, 28.sp),
     Normal(20.sp, 32.sp),
     Large(23.sp, 36.sp),
-    ExtraLarge(27.sp, 42.sp)
+    ExtraLarge(27.sp, 42.sp),
 }
 
 /** Bibeltext-Stile (Newsreader). Nie kursiv, nie fett, linksbündig. */
@@ -27,9 +27,9 @@ internal fun verseTypographyFor(step: ReadingFontStep): VerseTypography {
         hero = VerseHeroStyle,
         title = VerseTitleStyle.copy(
             fontSize = (VerseTitleStyle.fontSize.value * factor).sp,
-            lineHeight = (VerseTitleStyle.lineHeight.value * factor).sp
+            lineHeight = (VerseTitleStyle.lineHeight.value * factor).sp,
         ),
-        verse = VerseStyle.copy(fontSize = step.verseSize, lineHeight = step.verseLineHeight)
+        verse = VerseStyle.copy(fontSize = step.verseSize, lineHeight = step.verseLineHeight),
     )
 }
 

@@ -62,7 +62,7 @@ internal val LightColors: ColorScheme = lightColorScheme(
     scrim = Color(0xFF000000),
     // tokens.json kennt background/onBackground nicht: background = surface, onBackground = onSurface (docs/04).
     background = Color(0xFFF8FAF6),
-    onBackground = Color(0xFF191C1A)
+    onBackground = Color(0xFF191C1A),
 )
 
 internal val DarkColors: ColorScheme = darkColorScheme(
@@ -114,7 +114,7 @@ internal val DarkColors: ColorScheme = darkColorScheme(
     scrim = Color(0xFF000000),
     // tokens.json kennt background/onBackground nicht: background = surface, onBackground = onSurface (docs/04).
     background = Color(0xFF00170F),
-    onBackground = Color(0xFFE1E3E0)
+    onBackground = Color(0xFFE1E3E0),
 )
 
 /** Feste Markenfarben (Logo, Splash, Hero-Flächen). In hell und dunkel gleich. */

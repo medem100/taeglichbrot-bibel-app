@@ -64,7 +64,7 @@ androidComponents {
             jvmArgumentProviders += CommandLineArgumentProvider {
                 listOf(
                     "-Dtb.mergedManifest=${mergedManifest.get().asFile.absolutePath}",
-                    "-Dtb.xmlConfigs=${xmlConfigs.files.joinToString(File.pathSeparator) { it.absolutePath }}"
+                    "-Dtb.xmlConfigs=${xmlConfigs.files.joinToString(File.pathSeparator) { it.absolutePath }}",
                 )
             }
         }

@@ -57,7 +57,7 @@ class ColorContrastTest {
                 "onSecondaryContainer/secondaryContainer",
                 s.onSecondaryContainer,
                 s.secondaryContainer,
-                TEXT
+                TEXT,
             )
             assertContrast("onErrorContainer/errorContainer", s.onErrorContainer, s.errorContainer, TEXT)
             assertContrast("onSurface/surfaceContainerHigh", s.onSurface, s.surfaceContainerHigh, TEXT)
