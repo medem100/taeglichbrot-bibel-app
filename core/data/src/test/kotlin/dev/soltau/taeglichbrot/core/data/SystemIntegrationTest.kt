@@ -3,6 +3,8 @@
 package dev.soltau.taeglichbrot.core.data
 
 import android.app.AlarmManager
+import android.content.ComponentName
+import android.provider.Settings
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,7 +29,27 @@ class SystemIntegrationTest {
         assertThat(status.isEnabled.value).isFalse()
         status.onServiceConnected()
         assertThat(status.isEnabled.value).isTrue()
+        // Ein verbundener Service bleibt an, auch wenn onResume den Status neu liest.
+        status.refresh()
+        assertThat(status.isEnabled.value).isTrue()
         status.onServiceDisconnected()
         assertThat(status.isEnabled.value).isFalse()
+    }
+
+    @Test
+    fun accessibilityStatusReadsSystemSetting() {
+        val component = ComponentName(context().packageName, AccessibilityStatus.SERVICE_CLASS)
+        val other = "com.example/com.example.Service"
+        assertThat(AccessibilityStatus.isEnabledInSettings(null, component)).isFalse()
+        assertThat(AccessibilityStatus.isEnabledInSettings(other, component)).isFalse()
+        assertThat(AccessibilityStatus.isEnabledInSettings("$other:${component.flattenToString()}", component)).isTrue()
+        assertThat(AccessibilityStatus.isEnabledInSettings(component.flattenToShortString(), component)).isTrue()
+
+        Settings.Secure.putString(
+            context().contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+            component.flattenToString(),
+        )
+        assertThat(AccessibilityStatus(context()).isEnabled.value).isTrue()
     }
 }

@@ -22,3 +22,4 @@ Was automatisch geprüft wird, steht in `docs/07-qualitaet.md`. Hier stehen die 
 | F10 | Kaltstart bis erster Frame < 800 ms (Macrobenchmark `StartupBenchmark`) | Kommt mit T51 |
 | Alle (T50) | Accessibility Scanner auf dem Gerät ohne Befund; TalkBack-Durchlauf; System-Schrift 200 %; Anzeigegröße groß | Auf der JVM prüfen die ATF-Regeln jeden Screen-Screenshot (D50); der Scanner-Durchlauf auf dem Gerät bleibt manuell |
 | T51 | Kaltstart < 800 ms und flüssiges Scrollen auf einem Mittelklasse-Gerät | `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` mit Gerät. Emulator (28.11.2026, API 37): Kaltstart Median 654 ms mit Baseline Profile, 726 ms ohne |
+| T52 | Release-Build mit R8 | Erledigt auf dem Emulator mit `benchmarkRelease` (minifiziert, Debug-Schlüssel): Onboarding, Startseite, Lese-Ansicht, Einstellungen, Lizenzen, Datenschutz, Export, Import. Gefunden und behoben: leere Lizenzliste (Resource Shrinking), Bedienungshilfe wurde nicht als »an« erkannt |
