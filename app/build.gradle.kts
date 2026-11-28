@@ -4,6 +4,9 @@ import com.android.build.api.artifact.SingleArtifact
 
 plugins {
     alias(libs.plugins.tb.android.application)
+    alias(libs.plugins.tb.compose)
+    alias(libs.plugins.tb.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 // versionName = Git-Tag ohne »v« (SemVer), versionCode = major*10000 + minor*100 + patch (docs/09-release-ci.md).
@@ -19,9 +22,30 @@ android {
         versionCode = appVersionCode
         versionName = appVersionName
     }
+    buildFeatures {
+        buildConfig = true
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
 }
 
 dependencies {
+    implementation(project(":core:designsystem"))
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
+
     testImplementation(libs.junit4)
     testImplementation(libs.truth)
 }
