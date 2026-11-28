@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sperre (F03, F04, F08), Texte aus docs/06-texte.md. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="a11y_service_label">Täglich Brot</string>
+    <string name="a11y_service_summary">Zeigt den Sperrbildschirm vor gesperrten Apps.</string>
+    <string name="a11y_service_description">Erkennt, wenn du eine von dir gesperrte App öffnest, und zeigt dann zuerst den Sperrbildschirm. Täglich Brot liest keine Bildschirminhalte und sendet keine Daten.</string>
+
+    <string name="lock_app_waiting">%1$s wartet</string>
+    <string name="lock_title">Dein Brot für heute wartet.</string>
+    <plurals name="lock_remaining">
+        <item quantity="one">Noch %1$d Minute lesen, dann ist alles frei bis Mitternacht.</item>
+        <item quantity="other">Noch %1$d Minuten lesen, dann ist alles frei bis Mitternacht.</item>
+    </plurals>
+    <!-- Kein Plural nötig: erscheint erst ab 1 voller Minute, das Ziel ist dann immer ≥ 5 Minuten (docs/06). -->
+    <string name="lock_progress" tools:ignore="PluralsCandidate">Heute schon %1$d von %2$d Minuten gelesen.</string>
+    <string name="lock_read_now">Jetzt lesen</string>
+    <string name="lock_emergency">Notfall-Pause</string>
+    <string name="lock_emergency_used">Notfall-Pause morgen wieder</string>
+    <string name="lock_home">Zum Startbildschirm</string>
+    <string name="pause_dialog_title">Notfall-Pause starten?</string>
+    <string name="pause_dialog_body">Alle Apps sind 5 Minuten frei. Das geht einmal am Tag.</string>
+    <string name="pause_dialog_start">Starten</string>
+</resources>

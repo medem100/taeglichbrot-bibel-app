@@ -2,6 +2,7 @@
 
 package dev.soltau.taeglichbrot
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,19 +16,27 @@ import dev.soltau.taeglichbrot.core.designsystem.theme.ReadingFontStep
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
 import dev.soltau.taeglichbrot.core.designsystem.theme.ThemeMode
 import dev.soltau.taeglichbrot.core.model.AppTheme
+import dev.soltau.taeglichbrot.feature.lock.LockActivity
+import dev.soltau.taeglichbrot.feature.reader.ReaderRoute
 import dev.soltau.taeglichbrot.navigation.TbNavHost
+import kotlinx.coroutines.flow.MutableStateFlow
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
+
+    /** Vom Sperrbildschirm angeforderte Lese-Ansicht (F04 »Jetzt lesen«, D30). */
+    private val readerRequest = MutableStateFlow<ReaderRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Splash bleibt nur, bis die Einstellungen geladen sind (F10). Animation folgt mit T49.
         installSplashScreen().setKeepOnScreenCondition { viewModel.settings.value == null }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) handleIntent(intent)
         setContent {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
+            val request by readerRequest.collectAsStateWithLifecycle()
             val current = settings ?: return@setContent
             TaeglichBrotTheme(
                 themeMode = when (current.theme) {
@@ -37,8 +46,21 @@ class MainActivity : ComponentActivity() {
                 },
                 fontStep = ReadingFontStep.entries[current.fontStep],
             ) {
-                TbNavHost()
+                TbNavHost(readerRequest = request, onReaderRequestHandled = { readerRequest.value = null })
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    private fun handleIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(LockActivity.EXTRA_OPEN_READER, false) != true) return
+        readerRequest.value = ReaderRoute(
+            fromPackage = intent.getStringExtra(LockActivity.EXTRA_PACKAGE),
+            fromLabel = intent.getStringExtra(LockActivity.EXTRA_LABEL),
+        )
     }
 }

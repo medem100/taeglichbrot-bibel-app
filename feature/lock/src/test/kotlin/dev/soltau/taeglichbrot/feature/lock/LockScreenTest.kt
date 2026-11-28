@@ -1,0 +1,89 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+package dev.soltau.taeglichbrot.feature.lock
+
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.google.common.truth.Truth.assertThat
+import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w411dp-h914dp-xhdpi")
+class LockScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val verse = LockVerse(
+        "Der Mensch lebt nicht vom Brot allein, sondern von einem jeglichen Wort, das durch den Mund Gottes geht.",
+        "Matthäus",
+        4,
+        4,
+    )
+
+    private fun show(state: LockUiState, actions: LockActions = LockActions({}, {}, {}), name: String? = null) {
+        compose.setContent { TaeglichBrotTheme { LockScreen(state, "Instagram", null, actions) } }
+        if (name != null) compose.onRoot().captureRoboImage("src/test/snapshots/lock_$name.png")
+    }
+
+    @Test
+    fun remainingMinutesAreRoundedUpBeforeTheFirstFullMinute() {
+        val state = LockUiState(verse = verse, goalMinutes = 5, readSeconds = 59, remainingSeconds = 241)
+        assertThat(state.showProgress).isFalse()
+        assertThat(state.remainingMinutes).isEqualTo(5)
+        show(state, name = "locked")
+        compose.onNodeWithText("Instagram wartet").assertExists()
+        compose.onNodeWithText("Dein Brot für heute wartet.").assertExists()
+        compose.onNodeWithText("Noch 5 Minuten lesen, dann ist alles frei bis Mitternacht.").assertExists()
+        compose.onNodeWithText("Matthäus 4,4 · Luther 1912").assertExists()
+    }
+
+    @Test
+    fun oneMinuteLeftUsesSingular() {
+        show(LockUiState(verse = verse, goalMinutes = 1, remainingSeconds = 30))
+        compose.onNodeWithText("Noch 1 Minute lesen, dann ist alles frei bis Mitternacht.").assertExists()
+    }
+
+    @Test
+    fun progressTextAfterTwoMinutesTenSeconds() {
+        // 2 Min 10 s gelesen bei Ziel 5: Restzeit 2:50 → aufgerundet 3 Minuten; angezeigt wird der Fortschritt (docs/06).
+        val state = LockUiState(verse = verse, goalMinutes = 5, readSeconds = 130, remainingSeconds = 170)
+        assertThat(state.remainingMinutes).isEqualTo(3)
+        assertThat(state.showProgress).isTrue()
+        show(state)
+        compose.onNodeWithText("Heute schon 2 von 5 Minuten gelesen.").assertExists()
+    }
+
+    @Test
+    fun usedPauseIsDisabledUntilTomorrow() {
+        show(
+            LockUiState(verse = verse, goalMinutes = 5, remainingSeconds = 300, pauseAvailable = false),
+            name = "pause_used",
+        )
+        compose.onNodeWithText("Notfall-Pause morgen wieder").assertIsNotEnabled()
+    }
+
+    @Test
+    fun pauseAsksBeforeStarting() {
+        var started = false
+        show(
+            LockUiState(verse = verse, goalMinutes = 5, remainingSeconds = 300),
+            LockActions(onRead = {}, onStartPause = { started = true }, onHome = {}),
+        )
+        compose.onNodeWithText("Notfall-Pause").performClick()
+        compose.onNodeWithText("Notfall-Pause starten?").assertExists()
+        assertThat(started).isFalse()
+        compose.onNodeWithText("Starten").performClick()
+        assertThat(started).isTrue()
+    }
+}
