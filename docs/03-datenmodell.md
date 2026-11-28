@@ -23,6 +23,7 @@ Werte, die nur für dieses eine Gerät gelten. Nach einem Gerätewechsel beginne
 | `service_was_enabled` | Boolean | false | Der Accessibility Service war schon einmal aktiv (F03, Hersteller-Hinweis). Wird bei `onServiceConnected` gesetzt und zurückgesetzt, wenn die Person die Sperre selbst ausschaltet |
 | `pause_until_epoch_ms` | Long | 0 | Ende der laufenden Notfall-Pause |
 | `pause_used_on` | String (ISO-Datum) | "" | Tag, an dem die Pause zuletzt genutzt wurde |
+| `done_banner_dismissed_on` | String (ISO-Datum) | "" | Tag, an dem der »Geschafft«-Banner weggetippt wurde (F05: kommt an diesem Tag nicht wieder). Ergänzt am 28.11.2026 |
 
 Zugriff über `DeviceStateRepository`.
 

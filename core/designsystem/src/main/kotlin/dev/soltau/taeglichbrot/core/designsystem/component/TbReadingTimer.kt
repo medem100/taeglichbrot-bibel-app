@@ -18,8 +18,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.unit.dp
 import dev.soltau.taeglichbrot.core.designsystem.R
 import dev.soltau.taeglichbrot.core.designsystem.icon.TbIcons
@@ -37,7 +39,8 @@ private const val FULL_CIRCLE = 360f
  * `primary`, Strich 3 dp, runde Enden) und Restzeit in `label-large`. Nach »geschafft« Icon `check_circle` + Text.
  *
  * @param progress Anteil gelesen, 0 … 1.
- * @param contentDescription Text für Screenreader, z. B. »Noch 4 Minuten«.
+ * @param contentDescription Text für Screenreader, z. B. »Noch 4 Minuten«. Nur volle Minuten übergeben: Die
+ *   Anzeige ist eine Live-Region (`Polite`) und meldet jede Änderung.
  */
 @Composable
 public fun TbReadingTimer(
@@ -52,7 +55,10 @@ public fun TbReadingTimer(
     Row(
         modifier = modifier
             .padding(horizontal = TbTheme.spacing.space4)
-            .clearAndSetSemantics { this.contentDescription = if (done) doneText else contentDescription },
+            .clearAndSetSemantics {
+                this.contentDescription = if (done) doneText else contentDescription
+                liveRegion = LiveRegionMode.Polite
+            },
         horizontalArrangement = Arrangement.spacedBy(TbTheme.spacing.space2),
         verticalAlignment = Alignment.CenterVertically,
     ) {

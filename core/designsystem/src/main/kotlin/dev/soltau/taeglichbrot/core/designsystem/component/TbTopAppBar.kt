@@ -2,6 +2,7 @@
 
 package dev.soltau.taeglichbrot.core.designsystem.component
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,6 +39,8 @@ public fun TbTopAppBar(
     backContentDescription: String? = null,
     isHome: Boolean = false,
     scrollBehavior: TopAppBarScrollBehavior? = null,
+    onTitleClick: (() -> Unit)? = null,
+    titleClickLabel: String? = null,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
@@ -47,7 +50,14 @@ public fun TbTopAppBar(
         MaterialTheme.typography.titleLarge
     }
     TopAppBar(
-        title = { Text(title, style = titleStyle, modifier = Modifier.semantics { heading() }) },
+        title = {
+            val clickable = if (onTitleClick != null) {
+                Modifier.clickable(onClickLabel = titleClickLabel, onClick = onTitleClick)
+            } else {
+                Modifier
+            }
+            Text(title, style = titleStyle, modifier = clickable.semantics { heading() })
+        },
         modifier = modifier,
         navigationIcon = {
             if (onBack != null) {

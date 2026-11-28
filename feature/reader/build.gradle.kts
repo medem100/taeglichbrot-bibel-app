@@ -6,4 +6,15 @@ plugins {
 
 android {
     namespace = "dev.soltau.taeglichbrot.feature.reader"
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+dependencies {
+    implementation(project(":core:bible"))
+    implementation(project(":core:data"))
+
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
 }

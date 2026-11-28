@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import dev.soltau.taeglichbrot.core.designsystem.R
 import dev.soltau.taeglichbrot.core.designsystem.preview.TbPreviewSurface
 import dev.soltau.taeglichbrot.core.designsystem.preview.TbPreviews
@@ -41,6 +43,7 @@ public fun TbVerseCard(
     modifier: Modifier = Modifier,
     variant: TbVerseCardVariant = TbVerseCardVariant.Standard,
     eyebrow: String? = null,
+    title: String? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val (container, content, secondary) = when (variant) {
@@ -64,6 +67,9 @@ public fun TbVerseCard(
         Column(Modifier.padding(spacing.space6), verticalArrangement = Arrangement.spacedBy(spacing.space3)) {
             if (eyebrow != null) {
                 Text(eyebrow, style = MaterialTheme.typography.labelMedium, color = secondary)
+            }
+            if (title != null) {
+                Text(title, style = TbTheme.verse.title, modifier = Modifier.semantics { heading() })
             }
             Text(
                 text = text,

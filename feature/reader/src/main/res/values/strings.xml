@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lese-Ansicht (F05), Texte aus docs/06-texte.md. -->
+<resources>
+    <string name="reader_next">Weiter zu %1$s</string>
+    <string name="reader_done_title">Geschafft!</string>
+    <string name="reader_done_body">Frei bis Mitternacht.</string>
+    <string name="reader_back_to_app">Weiter zu %1$s</string>
+    <string name="reader_timer_done">Geschafft</string>
+    <plurals name="reader_timer_a11y">
+        <item quantity="one">Noch %1$d Minute</item>
+        <item quantity="other">Noch %1$d Minuten</item>
+    </plurals>
+    <string name="cd_choose_chapter">Buch und Kapitel wählen</string>
+</resources>
