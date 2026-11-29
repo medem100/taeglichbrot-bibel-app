@@ -4,6 +4,8 @@ naming:
     active: false
   FunctionNaming:
     ignoreAnnotated: ['Composable']
+    # Testnamen tragen die Regel-ID vorne (R07_...), auch in den KMP-Testordnern.
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/iosTest/**', '**/androidHostTest/**']
   TopLevelPropertyNaming:
     constantPattern: '[A-Z][A-Za-z0-9_]*'
 complexity:
@@ -25,7 +27,7 @@ style:
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotated: ['Composable', 'Preview', 'TbPreviews']
-    excludes: ['**/test/**', '**/androidTest/**', '**/*Test.kt']
+    excludes: ['**/test/**', '**/androidTest/**', '**/commonTest/**', '**/androidHostTest/**', '**/*Test.kt']
   UnusedPrivateMember:
     ignoreAnnotated: ['Preview', 'TbPreviews']
   ForbiddenComment:

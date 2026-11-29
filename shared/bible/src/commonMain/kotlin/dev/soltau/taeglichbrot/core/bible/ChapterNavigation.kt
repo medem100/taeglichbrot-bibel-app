@@ -34,6 +34,6 @@ internal object ChapterNavigation {
 internal object VerseOfTheDay {
     fun index(epochDay: Long, size: Int): Int {
         require(size > 0) { "Liste ist leer" }
-        return Math.floorMod(epochDay, size.toLong()).toInt()
+        return epochDay.mod(size.toLong()).toInt()
     }
 }

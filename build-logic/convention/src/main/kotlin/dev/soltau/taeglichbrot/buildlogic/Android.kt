@@ -70,7 +70,7 @@ internal fun Project.configureAndroidTest(extension: TestExtension) {
     configureKotlinAndroid()
 }
 
-private fun Lint.configureLint() {
+internal fun Lint.configureLint() {
     warningsAsErrors = true
     abortOnError = true
     checkReleaseBuilds = true

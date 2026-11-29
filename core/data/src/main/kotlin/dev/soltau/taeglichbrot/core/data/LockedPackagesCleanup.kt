@@ -8,11 +8,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import kotlinx.coroutines.flow.first
 
-/** Pakete, die im Launcher erscheinen (über `<queries>`, ohne `QUERY_ALL_PACKAGES`). */
-public fun interface InstalledApps {
-    public fun launchablePackages(): Set<String>
-}
-
 /** Liest die Launcher-Apps über den PackageManager. Nicht auf dem Main-Thread aufrufen. */
 public class PackageManagerInstalledApps(private val context: Context) : InstalledApps {
     override fun launchablePackages(): Set<String> {

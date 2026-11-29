@@ -53,6 +53,7 @@ androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "androidxRoom" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "androidxRoom" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "androidxDatastore" }
+androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidxDatastore" }
 androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "androidxRoom" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
@@ -125,5 +126,6 @@ tb-android-feature = { id = "tb.android.feature" }
 tb-android-test = { id = "tb.android.test" }
 tb-kotlin-jvm = { id = "tb.kotlin.jvm" }
 tb-kotlin-multiplatform = { id = "tb.kotlin.multiplatform" }
+tb-kotlin-multiplatform-android = { id = "tb.kotlin.multiplatform.android" }
 tb-compose = { id = "tb.compose" }
 tb-hilt = { id = "tb.hilt" }

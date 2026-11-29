@@ -13,7 +13,7 @@ internal object Source {
     const val SHA256 = "5df33f4bf3e086b6490b467cf8ddbf4cf95126b2826efaddf17b223ddd07f92b"
     const val URL = "https://raw.githubusercontent.com/seven1m/open-bibles/master/deu-luther1912.osis.xml"
     const val FIXES = "tools/bible-import/quote_fixes.tsv"
-    const val SCHEMA = "core/bible/schemas/dev.soltau.taeglichbrot.core.bible.db.BibleDatabase/1.json"
+    const val SCHEMA = "shared/bible/schemas/dev.soltau.taeglichbrot.core.bible.db.BibleDatabase/1.json"
     const val OUTPUT = "core/bible/src/main/assets/bible/luther1912.db"
 }
 

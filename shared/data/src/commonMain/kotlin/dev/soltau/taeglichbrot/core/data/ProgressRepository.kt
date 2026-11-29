@@ -2,7 +2,8 @@
 
 package dev.soltau.taeglichbrot.core.data
 
-import androidx.room.withTransaction
+import androidx.room.immediateTransaction
+import androidx.room.useWriterConnection
 import dev.soltau.taeglichbrot.core.data.db.AppDatabase
 import dev.soltau.taeglichbrot.core.data.db.DayRecordEntity
 import dev.soltau.taeglichbrot.core.data.db.ReadingPositionEntity
@@ -53,27 +54,27 @@ internal class RoomProgressRepository(private val db: AppDatabase) : ProgressRep
 
     override fun day(date: LocalDate): Flow<DayRecord?> = dao.dayFlow(date.toString()).map { it?.toModel() }
 
-    override suspend fun ensureDay(date: LocalDate, goalMinutes: Int): DayRecord = db.withTransaction {
+    override suspend fun ensureDay(date: LocalDate, goalMinutes: Int): DayRecord = db.transaction {
         dao.day(date.toString())?.toModel() ?: DayRules.recordFor(date, null, goalMinutes).also {
             dao.upsertDay(it.toEntity())
         }
     }
 
     override suspend fun addReading(date: LocalDate, seconds: Int, now: Instant, goalMinutes: Int): DayRecord =
-        db.withTransaction {
+        db.transaction {
             val existing = dao.day(date.toString())?.toModel()
             DayRules.addReading(DayRules.recordFor(date, existing, goalMinutes), seconds, now).also {
                 dao.upsertDay(it.toEntity())
             }
         }
 
-    override suspend fun changeGoal(date: LocalDate, newGoalMinutes: Int): GoalChange = db.withTransaction {
+    override suspend fun changeGoal(date: LocalDate, newGoalMinutes: Int): GoalChange = db.transaction {
         val change = DayRules.changeGoal(date, dao.day(date.toString())?.toModel(), newGoalMinutes)
         dao.upsertDay(change.today.toEntity())
         change
     }
 
-    override suspend fun streak(today: LocalDate): StreakState = db.withTransaction {
+    override suspend fun streak(today: LocalDate): StreakState = db.transaction {
         val days = dao.allDays().map { it.toModel() }
         val state = StreakRules.compute(DayRules.completedDays(days, today), today)
         val best = StreakRules.bestStreak(dao.currentBestStreak() ?: 0, state.current)
@@ -94,7 +95,7 @@ internal class RoomProgressRepository(private val db: AppDatabase) : ProgressRep
         position: ReadingPosition?,
         bestStreak: Int,
         now: Instant,
-    ) = db.withTransaction {
+    ) = db.transaction {
         val merged = days.map { imported ->
             val existing = dao.day(imported.date.toString())?.toModel()
             if (existing == null) imported else merge(existing, imported)
@@ -134,3 +135,7 @@ private fun ReadingPosition.toEntity(now: Instant) = ReadingPositionEntity(
     completedBibleRounds = completedBibleRounds,
     updatedAtEpochMs = now.toEpochMilliseconds(),
 )
+
+/** Eine Schreib-Transaktion; DAO-Aufrufe im Block laufen auf derselben Verbindung (Room KMP). */
+private suspend fun <T> AppDatabase.transaction(block: suspend () -> T): T =
+    useWriterConnection { transactor -> transactor.immediateTransaction { block() } }

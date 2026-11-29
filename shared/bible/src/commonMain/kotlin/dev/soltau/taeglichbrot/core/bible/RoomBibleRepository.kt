@@ -56,7 +56,7 @@ private fun BookEntity.toModel() = Book(
 private fun VerseEntity.toModel() = Verse(VerseRef(bookId, chapter, verse), text)
 
 /** Liest `verses_of_the_day.txt`: eine Stelle pro Zeile, `#` leitet Kommentare ein. */
-internal fun parseVerseRefs(text: String): List<VerseRef> = text.lineSequence()
+public fun parseVerseRefs(text: String): List<VerseRef> = text.lineSequence()
     .map { it.trim() }
     .filter { it.isNotEmpty() && !it.startsWith("#") }
     .map { VerseRef.parse(it) }

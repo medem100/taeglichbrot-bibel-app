@@ -14,7 +14,7 @@ import org.robolectric.RobolectricTestRunner
 class LockedPackagesCleanupTest {
     @Test
     fun removesPackagesThatAreNotInstalled() = runTest {
-        val settings = DataStoreSettingsRepository(testDataStore(backgroundScope, "s"))
+        val settings = settingsRepository(testDataStore(backgroundScope, "s"))
         settings.setOnboardingDone(true)
         settings.setLockedPackages(setOf("com.instagram.android", "com.zhiliaoapp.musically"))
         val cleanup = LockedPackagesCleanup(settings) { setOf("com.instagram.android", "com.whatsapp") }
@@ -26,7 +26,7 @@ class LockedPackagesCleanupTest {
 
     @Test
     fun doesNothingWhenEverythingIsInstalled() = runTest {
-        val settings = DataStoreSettingsRepository(testDataStore(backgroundScope, "s"))
+        val settings = settingsRepository(testDataStore(backgroundScope, "s"))
         settings.setLockedPackages(setOf("com.instagram.android"))
         val cleanup = LockedPackagesCleanup(settings) { setOf("com.instagram.android") }
         assertThat(cleanup.run()).isEmpty()

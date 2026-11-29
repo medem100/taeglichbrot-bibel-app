@@ -2,14 +2,14 @@
 
 package dev.soltau.taeglichbrot.core.data.db
 
-import android.content.Context
+import androidx.room.ConstructedBy
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.Query
-import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.RoomDatabaseConstructor
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
@@ -79,14 +79,13 @@ internal interface ProgressDao {
     version = 1,
     exportSchema = true,
 )
+@ConstructedBy(AppDatabaseConstructor::class)
 internal abstract class AppDatabase : RoomDatabase() {
     abstract fun progressDao(): ProgressDao
+}
 
-    companion object {
-        /** Dateiname, auf den sich die Backup-Regeln beziehen (F09). */
-        const val FILE_NAME = "app.db"
-
-        fun create(context: Context): AppDatabase =
-            Room.databaseBuilder(context, AppDatabase::class.java, FILE_NAME).build()
-    }
+/** Von Room (KSP) je Plattform erzeugt; nötig für die Nicht-Android-Ziele (Room KMP). */
+@Suppress("KotlinNoActualForExpect")
+internal expect object AppDatabaseConstructor : RoomDatabaseConstructor<AppDatabase> {
+    override fun initialize(): AppDatabase
 }
