@@ -152,6 +152,14 @@ class SettingsTest {
         assertThat(progress.positionFlow.value).isEqualTo(ReadingPosition(JOHN, 3, verse = 1))
     }
 
+    /** T54: Die Datenschutzerklärung in der App ist dieselbe Fassung wie auf GitHub Pages. */
+    @Test
+    fun privacyAssetEqualsSiteVersion() {
+        val asset = ApplicationProvider.getApplicationContext<android.content.Context>().assets
+            .open("legal/datenschutz.md").bufferedReader().use { it.readText() }
+        assertThat(asset).isEqualTo(java.io.File("../../site/datenschutz.md").readText())
+    }
+
     @Test
     fun privacyMarkdownSkipsFrontMatter() {
         val blocks = LegalMarkdown.parse(

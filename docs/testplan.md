@@ -1,6 +1,55 @@
 # Testplan
 
-Was automatisch geprüft wird, steht in `docs/07-qualitaet.md`. Hier stehen die Kriterien, die ein echtes Gerät brauchen (CLAUDE.md, »Prüfen, was du nicht selbst prüfen kannst«).
+Manueller Testplan vor jedem Release (aus `docs/07-qualitaet.md`). Was automatisch läuft, steht unten unter »Automatisch«; was nur auf einem echten Gerät geprüft werden kann, unter »Manuell offen«. Vor einem Release eine Kopie dieser Checkliste im Release-PR abhaken.
+
+## Vor jedem Release
+
+### Geräte
+
+- [ ] Pixel mit aktuellem Android
+- [ ] Samsung (One UI)
+- [ ] Xiaomi/Redmi (HyperOS)
+- [ ] Altes Gerät mit Android 8 oder 9
+
+### Sperre
+
+- [ ] Instagram, TikTok und YouTube sperren: Sperrbildschirm erscheint, »Jetzt lesen« öffnet die Lese-Ansicht
+- [ ] Lesezeit schaffen: alle Apps frei bis Mitternacht
+- [ ] Notfall-Pause: 5 Minuten frei, danach Sperre ohne App-Wechsel; zweiter Versuch am selben Tag nicht möglich
+- [ ] Split-Screen: nichts stürzt ab (Erkennung ist eine bekannte Grenze, D35)
+- [ ] Handy neu starten: Sperre wirkt danach weiter
+- [ ] Akku-Sparmodus an: Sperre wirkt weiter, sonst Hersteller-Hinweis auf der Startseite
+- [ ] Mitternacht real abwarten (einmal pro Release): gesperrte App, die offen ist, zeigt innerhalb von 5 s den Sperrbildschirm (R14a)
+
+### Barrierefreiheit und Darstellung
+
+- [ ] TalkBack-Durchlauf aller Screens (Onboarding, Startseite, Lese-Ansicht, Sperrbildschirm, Einstellungen, App-Auswahl)
+- [ ] Accessibility Scanner auf allen Screens ohne Befund
+- [ ] System-Schrift 200 %, Anzeigegröße groß
+- [ ] Querformat
+- [ ] Hell und Dunkel; »Animationen entfernen« (Splash zeigt das Endbild)
+
+### Daten
+
+- [ ] Backup/Restore mit `adb shell bmgr backupnow <paket>` und `bmgr restore`
+- [ ] Export → App-Daten löschen → Import: gleiche Serie, Position und Einstellungen
+
+### Store
+
+- [ ] Screenshots für den Store (`docs/08-play-store.md`)
+
+## Automatisch
+
+| Bereich | Wo |
+| --- | --- |
+| Regeln R01–R26, Mitternacht, Zeitzonen, Sommerzeit | `:core:domain` (JUnit) |
+| Repositories, Migrationen, Export/Import-Regeln | `:core:data` (Robolectric) |
+| Alle Screens als Screenshot, ATF-Regeln des Accessibility Scanners (D50) | Roborazzi in den Feature-Modulen |
+| Onboarding-Durchlauf mit simuliertem Service | `OnboardingTest` |
+| Berechtigungen im Release-Manifest, Service-XML | `ManifestPermissionsTest` |
+| Lizenzliste vollständig, Datenschutz = `site/` | `LegalTest`, `SettingsTest` |
+| Sperre Ende-zu-Ende auf API 26 und 34 | `LockEndToEndTest` (CI) |
+| Kaltstart und Scrollen | `:benchmark` (lokal mit Gerät, nicht in CI) |
 
 ## Manuell offen
 

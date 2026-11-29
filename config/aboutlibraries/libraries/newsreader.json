@@ -4,6 +4,12 @@
   "name": "Newsreader",
   "description": "Schrift für den Bibeltext",
   "website": "https://github.com/productiontype/Newsreader",
-  "developers": [{ "name": "Production Type" }],
-  "licenses": ["OFL-1.1"]
+  "developers": [
+    {
+      "name": "Production Type"
+    }
+  ],
+  "licenses": [
+    "OFL-1.1-newsreader"
+  ]
 }

@@ -4,6 +4,12 @@
   "name": "Roboto",
   "description": "Schrift für die Oberfläche",
   "website": "https://github.com/googlefonts/roboto",
-  "developers": [{ "name": "Google" }],
-  "licenses": ["OFL-1.1"]
+  "developers": [
+    {
+      "name": "Google"
+    }
+  ],
+  "licenses": [
+    "OFL-1.1-roboto"
+  ]
 }
