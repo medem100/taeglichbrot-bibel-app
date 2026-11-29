@@ -1,0 +1,23 @@
+# TEMPORÄR (T60): erzeugt Gemfile.lock unter Linux und prüft das Fastfile. Wird vor dem Merge gelöscht.
+name: Gemfile.lock
+on:
+  push:
+    branches: [task/T60]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+      - run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install
+          bundle exec fastlane lanes
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gemfile-lock
+          path: Gemfile.lock
