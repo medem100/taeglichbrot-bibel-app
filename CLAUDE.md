@@ -50,6 +50,17 @@ In deiner Umgebung gibt es keinen Emulator und kein Gerät. Deshalb:
 bundle exec fastlane internal      # Release in den internen Test-Track (nur CI)
 ```
 
+## iOS (ab Meilenstein I0)
+
+Spec: `docs/10-ios.md`, Aufgaben I00 … I63 in `TASKS.md`. Zusätzlich zu den Regeln oben:
+
+- Es gibt keinen Mac (D58). Alles mit Xcode läuft im CI-Job `ios` auf macOS-Runnern. Fertig heißt dort zusätzlich: Job `ios` grün, Snapshot-PNGs aus dem Artefakt (`gh run download`) angesehen.
+- Geteilte Logik nur in `commonMain` der KMP-Module, ohne Android- und iOS-Typen (D59). Android darf durch den Umbau nicht schlechter werden: alle bestehenden Tests bleiben grün.
+- Swift-Dateien beginnen mit dem MPL-Kopf als `//`-Kommentar (SwiftLint `file_header`). Texte nur aus `Localizable.xcstrings`, Farben, Schriften und Abstände nur aus `TbTokens.swift`; beide sind generiert (D66) und werden nie von Hand bearbeitet.
+- Die Shield- und Monitor-Erweiterungen linken `TbShared` nicht und lesen nur die App-Group-Daten.
+- Statt einer Debug-APK nennt die Meilenstein-Zusammenfassung den TestFlight-Build.
+- Nicht erlaubt auf iOS: Netzwerkcode (D74), weitere Entitlements als Family Controls und App Groups, Benachrichtigungen außer der einen aus RI04, Analytics/Crash-SDKs, Swift-Pakete außer `swift-snapshot-testing` ohne Eintrag in `docs/01-entscheidungen.md`.
+
 ## Dinge, die du nicht tun darfst
 
 - `QUERY_ALL_PACKAGES`, `SYSTEM_ALERT_WINDOW`, `PACKAGE_USAGE_STATS`, `INTERNET` oder Device-Admin anfordern.
