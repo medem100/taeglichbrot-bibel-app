@@ -5,6 +5,7 @@ package dev.soltau.taeglichbrot
 import android.app.UiAutomation
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -67,7 +68,7 @@ class LockEndToEndTest {
         }
         val median = latencies.sorted()[RUNS / 2]
         Log.i(TAG, "Sperrbildschirm-Latenz: Median $median ms, Läufe $latencies")
-        assertWithMessage("Median der Latenz laut Systemlog (ms)").that(median).isLessThan(MAX_CI_LATENCY_MS)
+        assertWithMessage("Median der Latenz laut Systemlog (ms)").that(median).isLessThan(maxLatencyMs())
 
         // F03: Nicht gesperrte App → kein Sperrbildschirm, auch nicht mit Benachrichtigungsleiste.
         device.pressHome()
@@ -171,6 +172,13 @@ class LockEndToEndTest {
         return lock - app
     }
 
+    /**
+     * Android 8/9 verzögern Activity-Starts aus dem Hintergrund bis zu 5 s nach »Home« (App-Wechsel-Sperre im
+     * ActivityManager); erst ab Android 10 gilt das nicht mehr für Bedienungshilfen (D55).
+     */
+    private fun maxLatencyMs(): Long =
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) MAX_LEGACY_LATENCY_MS else MAX_CI_LATENCY_MS
+
     private fun launch(packageName: String) {
         val intent = requireNotNull(context.packageManager.getLaunchIntentForPackage(packageName)) {
             "$packageName ist nicht installiert (CI: :testapps:blocked:installADebug installBDebug)"
@@ -226,5 +234,6 @@ class LockEndToEndTest {
          * schnellen Emulator bzw. das Gerät (lokal am 28.11.2026: 280–320 ms) und steht in docs/testplan.md.
          */
         const val MAX_CI_LATENCY_MS = 1_500L
+        const val MAX_LEGACY_LATENCY_MS = 5_500L
     }
 }
