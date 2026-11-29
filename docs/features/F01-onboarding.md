@@ -43,9 +43,9 @@ Nach »Zustimmen« wird `disclosure_accepted_at` gesetzt und `Settings.ACTION_AC
 
 ## Akzeptanzkriterien
 
-- [ ] Erster Start zeigt Schritt 1; nach Abschluss nie wieder (außer nach Löschen der App-Daten).
-- [ ] Der Disclosure-Text erscheint wörtlich wie oben und vor jedem Öffnen der Bedienungshilfe-Einstellung, auch wenn sie später aus den Einstellungen oder der Startseite angestoßen wird, solange `disclosure_accepted_at == 0`.
-- [ ] »Nicht jetzt« führt ohne Systemeinstellung weiter; die App ist voll als Lese-App nutzbar.
-- [ ] Nach Aktivierung in der Systemeinstellung und Zurück erkennt Schritt 5 den aktiven Service innerhalb von 1 s.
-- [ ] Alle Schritte funktionieren im Querformat und mit TalkBack (Reihenfolge: Titel, Inhalt, Button).
-- [ ] UI-Test: kompletter Durchlauf mit simuliertem Service-Status.
+- [x] Erster Start zeigt Schritt 1; nach Abschluss nie wieder (außer nach Löschen der App-Daten). *(Nachweis: `OnboardingTest.completeRunWithSimulatedService`, Start in `TbNavHost`)*
+- [x] Der Disclosure-Text erscheint wörtlich wie oben und vor jedem Öffnen der Bedienungshilfe-Einstellung, auch wenn sie später aus den Einstellungen oder der Startseite angestoßen wird, solange `disclosure_accepted_at == 0`. *(Nachweis: `OnboardingTest`, Startseite führt immer über den Hinweis)*
+- [x] »Nicht jetzt« führt ohne Systemeinstellung weiter; die App ist voll als Lese-App nutzbar. *(Nachweis: `OnboardingTest.notNowSkipsSystemSettingsAndShowsLaterHint`)*
+- [ ] Nach Aktivierung in der Systemeinstellung und Zurück erkennt Schritt 5 den aktiven Service innerhalb von 1 s. → manuell, `docs/testplan.md`
+- [ ] Alle Schritte funktionieren im Querformat und mit TalkBack (Reihenfolge: Titel, Inhalt, Button). → manuell, `docs/testplan.md`
+- [x] UI-Test: kompletter Durchlauf mit simuliertem Service-Status. *(Nachweis: `OnboardingTest.completeRunWithSimulatedService`)*

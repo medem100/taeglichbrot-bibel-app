@@ -7,13 +7,11 @@ permalink: /impressum/
 
 Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)
 
-[VORNAME NACHNAME]
-[STRASSE NR.]
-[PLZ ORT]
+André Soltau<br>
+Straßburger Str. 18<br>
+21423 Winsen (Luhe)<br>
 Deutschland
 
-E-Mail: [E-MAIL]
+E-Mail: [entwicklung@soltau.dev](mailto:entwicklung@soltau.dev)
 
-Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: [VORNAME NACHNAME, Anschrift wie oben]
-
-> Hinweis für André: Platzhalter ausfüllen. Ob für ein kostenloses privates Open-Source-Projekt ein Impressum Pflicht ist, hängt vom Einzelfall ab; mit Store-Veröffentlichung ist es üblich und sicherer. Das ist keine Rechtsberatung.
+Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: André Soltau, Anschrift wie oben

@@ -30,8 +30,8 @@ Hinweise (über der StatusCard, nur wenn zutreffend): Hersteller hat Service bee
 
 ## Akzeptanzkriterien
 
-- [ ] Alle Zustände (gesperrt, frei, Pause, 3× Sperre aus) als Compose-Previews und UI-Tests mit festen `UiState`s.
-- [ ] Höchstens eine Gold-Fläche (Test: im freien Zustand kein Filled-Button).
-- [ ] In jedem Zustand höchstens ein Filled-Button (Test über alle `UiState`s; bei »Sperre aus« ist »Jetzt lesen« tonal).
-- [ ] Serie und Joker-Text entsprechen `computeStreak` für die Beispiele A–I aus `05-geschaeftsregeln.md`.
-- [ ] Pluralformen über `plurals` in `strings.xml`.
+- [x] Alle Zustände (gesperrt, frei, Pause, 3× Sperre aus) als Compose-Previews und UI-Tests mit festen `UiState`s. *(Nachweis: `HomeScreenTest`, `HomeStateMapperTest`)*
+- [x] Höchstens eine Gold-Fläche (Test: im freien Zustand kein Filled-Button). *(Nachweis: `HomeStateMapperTest.atMostOneFilledButtonInEveryState`)*
+- [x] In jedem Zustand höchstens ein Filled-Button (Test über alle `UiState`s; bei »Sperre aus« ist »Jetzt lesen« tonal). *(Nachweis: `HomeStateMapperTest.atMostOneFilledButtonInEveryState`)*
+- [x] Serie und Joker-Text entsprechen `computeStreak` für die Beispiele A–I aus `05-geschaeftsregeln.md`. *(Nachweis: `StreakRulesTest` (Beispiele A–I))*
+- [x] Pluralformen über `plurals` in `strings.xml`. *(Nachweis: `plurals` in `strings.xml`, `LockScreenTest.oneMinuteLeftUsesSingular`)*

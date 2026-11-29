@@ -72,6 +72,7 @@ class LockEndToEndTest {
         assertWithMessage("Median der Latenz laut Systemlog (ms)").that(median).isLessThan(maxLatencyMs())
 
         // F03: Nicht gesperrte App → kein Sperrbildschirm, auch nicht mit Benachrichtigungsleiste.
+        // Tastatur und Dialog prüft der Testplan von Hand (auf CI-Emulatoren nicht zuverlässig bedienbar).
         device.pressHome()
         launch(APP_B)
         assertThat(waitFor("Testapp B")).isTrue()
@@ -151,12 +152,19 @@ class LockEndToEndTest {
         device.pressBack() // Tastatur schließen (sie ist nach dem Tippen offen)
         device.waitForIdle()
         device.wait(Until.hasObject(By.text("Testapp A")), WAIT_MS)
-        val toggle = device.findObject(By.checkable(true).hasDescendant(By.text("Testapp A")))
-        if (toggle != null && !toggle.isChecked) toggle.click()
-        device.waitForIdle()
-        assertWithMessage("Testapp A angehakt")
-            .that(device.wait(Until.hasObject(By.checked(true).hasDescendant(By.text("Testapp A"))), WAIT_MS))
-            .isTrue()
+        val checked = By.checked(true).hasDescendant(By.text("Testapp A"))
+        // Mehrere Versuche: Direkt nach der Suche kann die Liste noch neu aufbauen und den ersten Klick verlieren.
+        // Nur klicken, solange die Zeile sichtbar nicht angehakt ist; ein zweiter Klick würde den Haken wieder entfernen.
+        repeat(ATTEMPTS) {
+            if (device.wait(Until.hasObject(checked), WAIT_MS / ATTEMPTS)) return@repeat
+            try {
+                val row = device.findObject(By.checkable(true).hasDescendant(By.text("Testapp A")))
+                if (row != null && !row.isChecked) row.click()
+            } catch (_: StaleObjectException) {
+                // Liste wurde neu aufgebaut; im nächsten Versuch neu suchen.
+            }
+        }
+        assertWithMessage("Testapp A angehakt").that(device.wait(Until.hasObject(checked), WAIT_MS)).isTrue()
     }
 
     /**

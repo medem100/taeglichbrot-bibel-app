@@ -55,8 +55,10 @@ jobs:
   instrumented:
     name: Instrumentierte Tests (API ${{ matrix.api-level }})
     needs: check
+    # Nur im Pull Request: Nach dem Merge auf main liefe derselbe Code ein zweites Mal (D56).
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

@@ -32,8 +32,8 @@ Reihenfolge der Gruppen: Sperre, Lesen, Daten, Über die App.
 
 ## Akzeptanzkriterien
 
-- [ ] Jede Einstellung wirkt sofort (Theme ohne Neustart, Schriftgröße in der Lese-Ansicht, Lesezeit ab morgen).
-- [ ] Erscheinungsbild »System« folgt dem Systemwechsel live.
-- [ ] Schalter »Sperre« aus → gesperrte Apps öffnen sofort; Statuskarte wird zur Fehler-Variante »Du hast die Sperre ausgeschaltet.«
-- [ ] Leseposition ändern wirkt auf Startseite und Lese-Ansicht.
-- [ ] Alle Einträge ≥ 56 dp hoch, ganze Zeile antippbar, TalkBack liest Titel + Wert.
+- [ ] Jede Einstellung wirkt sofort (Theme ohne Neustart, Schriftgröße in der Lese-Ansicht, Lesezeit ab morgen). → manuell, `docs/testplan.md`
+- [ ] Erscheinungsbild »System« folgt dem Systemwechsel live. → manuell, `docs/testplan.md`
+- [x] Schalter »Sperre« aus → gesperrte Apps öffnen sofort; Statuskarte wird zur Fehler-Variante »Du hast die Sperre ausgeschaltet.« *(Nachweis: `SettingsTest.switchOffShowsErrorCard`, `R16_…`)*
+- [ ] Leseposition ändern wirkt auf Startseite und Lese-Ansicht. → manuell, `docs/testplan.md`
+- [ ] Alle Einträge ≥ 56 dp hoch, ganze Zeile antippbar, TalkBack liest Titel + Wert. → manuell, `docs/testplan.md`

@@ -45,6 +45,12 @@ jobs:
           test -f "fastlane/metadata/android/de-DE/changelogs/$code.txt" \
             || { echo "::error::Changelog fastlane/metadata/android/de-DE/changelogs/$code.txt fehlt"; exit 1; }
 
+      - name: Rechtstexte ohne Platzhalter
+        run: |
+          if grep -nE '\[[A-ZÄÖÜ]{3,}[^]]*\]' site/impressum.md site/datenschutz.md; then
+            echo "::error::Impressum oder Datenschutz enthalten noch Platzhalter"; exit 1
+          fi
+
       - name: Upload-Keystore aus Secrets
         env:
           UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
