@@ -1,0 +1,185 @@
+# 10 · iOS
+
+Stand 29.11.2026, mit André abgestimmt. iOS ist ab jetzt Teil des Projekts (D57). Diese Datei ist die verbindliche Spec für alles, was auf iOS **anders** ist als auf Android. Was hier nicht steht, gilt unverändert aus `docs/` (Geschäftsregeln, Texte, Datenmodell, Design). Arbeitsreihenfolge: Meilensteine I0 … I6 in `TASKS.md`.
+
+## Branches (D78)
+
+Alles zu iOS lebt zunächst im langlebigen Branch `ios`. `main` bleibt die reine Android-App und lässt sich jederzeit ohne iOS weiterentwickeln und veröffentlichen.
+
+- Aufgaben-Branches `task/Ixx` zweigen von `ios` ab, ihre Pull Requests gehen nach `ios`. Nie ein iOS-PR nach `main`.
+- Ausnahme: I01 und I02 (Repo veröffentlichen, Pages) betreffen das ganze Repo und gehen nach `main`.
+- Änderungen an `main` (Android-Fehler, I01, I02) werden nach `ios` übernommen: mit einem Merge `main` → `ios` über einen PR `sync/main-into-ios`, zu Beginn jedes iOS-Meilensteins und sobald `main` sich ändert. Konflikte im KMP-Umbau löst die `ios`-Seite; `main` wird dafür nie angepasst.
+- Android-Releases (`v*`) werden nur von `main` getaggt. iOS-TestFlight-Builds (`ios-v*` oder `workflow_dispatch`) nur von `ios`.
+- `ios` wird erst nach `main` gemergt, wenn André es ausdrücklich freigibt, frühestens nachdem die Sperre auf seinem iPhone funktioniert (Ende I4). Vorher prüft ein PR `ios` → `main` als Entwurf, ob Android unverändert grün ist (alle Android-Tests und instrumentierten Tests). Klappt iOS nicht, wird `ios` einfach nicht gemergt; `main` ist davon unberührt.
+- `ios` wird nie gelöscht (bei `gh pr merge --delete-branch` nur den Aufgaben-Branch löschen).
+
+## Eckdaten
+
+| Thema | Festlegung | Entscheidung |
+| --- | --- | --- |
+| Geräte | Nur iPhone (`TARGETED_DEVICE_FAMILY = 1`), Hoch- und Querformat. iPad führt die App im Kompatibilitätsmodus aus, das muss funktionieren, bekommt aber kein eigenes Layout | D60 |
+| Mindestversion | iOS 17.0 | D60 |
+| Bundle-ID | `dev.soltau.taeglichbrot` (wie D15), Erweiterungen `….shield-config`, `….shield-action`, `….monitor` | D61 |
+| App Group | `group.dev.soltau.taeglichbrot` | D61 |
+| Store | Name »Täglich Brot«, kostenlos, nur DE/AT/CH, Altersfreigabe 13+, Datenschutz-Label »Keine Daten erfasst« | D71 |
+| Tests | Intern über TestFlight, nur André | D72 |
+| Werkzeuge | Kein Mac. Alles, was Xcode braucht, läuft auf GitHub-macOS-Runnern | D58 |
+
+## Architektur
+
+### Geteilter Code (Kotlin Multiplatform, D59)
+
+`:core:model`, `:core:domain`, `:core:data` und `:core:bible` werden KMP-Module mit den Zielen `android` (bzw. `jvm` für model/domain), `iosArm64` und `iosSimulatorArm64`.
+
+| Modul | `commonMain` | `androidMain` | `iosMain` |
+| --- | --- | --- | --- |
+| `:core:model` | alles | – | – |
+| `:core:domain` | alles (Regeln R01–R26) | – | – |
+| `:core:data` | Room `app.db` (Room KMP + `BundledSQLiteDriver`), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
+| `:core:bible` | Room-DB `luther1912.db` (nur lesen), `BibleRepository`, Vers des Tages | `createFromAsset` | `createFromFile` aus dem App-Bundle (kopiert nach Application Support, vom Backup ausgenommen) |
+
+Regeln:
+
+- `commonMain` kennt keine Android- und keine iOS-Typen. Paketnamen (`lockedPackages`) sind Android-Sache: `LockState` bekommt statt `lockedPackages: Set<String>` ein plattformneutrales `hasLockedApps: Boolean`; die Paketliste hält Android in `androidMain` (Repository-Erweiterung), iOS die `FamilyActivitySelection` in Swift.
+- Hilt bleibt nur auf Android. Geteilte Klassen haben einfache Konstruktoren ohne Annotationen; die Android-Bindungen (`@Provides`) liegen in `androidMain` bzw. `:app`. Auf iOS baut ein handgeschriebener Graph (`IosGraph` in `:shared:ios`) die Objekte zusammen. Kein DI-Framework auf iOS.
+- Die bestehenden Tests wandern nach `commonTest`, soweit sie keine Android-Typen brauchen, und laufen dann auf JVM **und** im iOS-Simulator (`iosSimulatorArm64Test`). Room- und DataStore-Tests nutzen `BundledSQLiteDriver` bzw. ein temporäres Verzeichnis statt Robolectric.
+- Room-Schema-Export bleibt (`schemas/`), `app.db` behält Version und Migrationen. Das Schema ist auf beiden Plattformen identisch.
+
+### Brücke zu Swift (`:shared:ios`)
+
+- Neues Modul `:shared:ios` (nur iOS-Ziele), exportiert `:core:model`, `:core:domain`, `:core:data`, `:core:bible` als ein statisches XCFramework `TbShared`.
+- SKIE (Touchlab, Apache 2.0) macht `Flow` zu `AsyncSequence` und `suspend` zu `async` (D62). Unterstützt SKIE die Kotlin-Version im Version Catalog nicht, wird Kotlin nicht zurückgedreht; stattdessen schreibt `:shared:ios` kleine Wrapper (`watch(flow, callback): Closeable`, Callback-Varianten der `suspend`-Funktionen) und SKIE fällt weg. Eintrag in `01-entscheidungen.md`.
+- Die Swift-Seite sieht nur eine schmale Fassade (`TbShared.graph.settings`, `.progress`, `.bible`, `.lockState`, `.backup`, `.clock`), keine Room-DAOs.
+
+### iOS-App (`ios/`)
+
+```
+ios/
+  project.yml                 XcodeGen-Beschreibung (D63), daraus entsteht TaeglichBrot.xcodeproj in CI
+  TaeglichBrot/               App-Target (SwiftUI)
+    App/                      @main, Navigation, Deep Links, IosGraph-Start
+    DesignSystem/             Theme (generiert + Komponenten), Fonts, Icons
+    Features/                 Onboarding, Apps, Reader, Home, Settings, Lock
+    Resources/                Localizable.xcstrings (generiert), Assets.xcassets, luther1912.db, PrivacyInfo.xcprivacy
+  ShieldConfiguration/        Erweiterung: Aussehen des Shields
+  ShieldAction/               Erweiterung: Buttons des Shields
+  DeviceActivityMonitor/      Erweiterung: Mitternacht, Ende der Notfall-Pause
+  LockShared/                 kleines Swift-Framework, das App und Erweiterungen teilen (Snapshot, Store-Zugriff, Texte)
+  TaeglichBrotTests/          XCTest + Snapshot-Tests
+  TaeglichBrotUITests/        XCUITest der Kernabläufe
+```
+
+- Swift (aktuelle stabile Version mit Xcode-Release), SwiftUI, `@Observable`-ViewModels, `NavigationStack` mit typsicheren Routen. Abhängigkeitsrichtung wie Android: Features hängen nicht voneinander ab.
+- **Die Erweiterungen linken `TbShared` nicht.** Sie haben enge Speichergrenzen (DeviceActivityMonitor wenige MB). Sie lesen nur `LockShared` und die App-Group-Daten (siehe »Sperre«).
+- Swift-Abhängigkeiten (Swift Package Manager): nur `swift-snapshot-testing` (MIT, nur Test-Target, D64). Sonst nichts außer Apple-Frameworks und `TbShared`.
+- Jede Swift-Datei beginnt mit dem MPL-Kopf als `//`-Kommentar; SwiftLint (`file_header`) prüft das (D65).
+
+### Generierte Ressourcen (D66)
+
+Ein JVM-Tool `:tools:ios-resources` (wie `:tools:bible-import`, nicht Teil der App) erzeugt aus den Android-Quellen:
+
+| Quelle | Ziel |
+| --- | --- |
+| `core/designsystem/src/main/res/values/strings.xml` (alle Module) | `ios/TaeglichBrot/Resources/Localizable.xcstrings` (Platzhalter `%1$s` → `%1$@`, `%1$d` → `%1$lld`, Plurale → Plural-Varianten). Die iOS-eigenen Texte (unten) stehen in `docs/06-texte.md` unter »iOS« und in `ios/strings-ios.xml` |
+| `design/tokens.json` | `ios/TaeglichBrot/DesignSystem/Generated/TbTokens.swift` (Farben hell/dunkel, Typo-Skala, Abstände, Radien, Motion) |
+| Icon-Liste aus `docs/04-design-system.md` | SVGs der Material Symbols Rounded im Asset-Katalog (»Preserve Vector Data«) |
+| `luther1912.db` | Kopie ins App-Bundle |
+
+CI prüft, dass die eingecheckten generierten Dateien aktuell sind (`./gradlew :tools:ios-resources:run` + `git diff --exit-code`). `LockShared` bekommt die Shield-Texte aus derselben generierten Tabelle.
+
+## Design auf iOS (D67)
+
+- Marken-Komponenten wie im Design System: `TbButton` (filled, tonal, outlined, text, quiet), `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbChapterEnd`, `TbStreak`, `TbListItem`. Gleiche Tokens, gleiche Gold-Regel, gleiche Kontraste.
+- System-Bedienelemente bleiben iOS: Navigationsleiste mit Zurück-Wischgeste, `Toggle`, Sheets, Alerts, `Picker`, `fileExporter`/`fileImporter`. Sie werden nur mit den Token-Farben eingefärbt.
+- Schriften: Bricolage Grotesque (Titel) und Newsreader (Bibeltext) werden eingebettet. Die Roboto-Rollen (UI-Text) übernimmt auf iOS die Systemschrift (SF Pro). Alle Schriften skalieren mit Dynamic Type (`Font.custom(_:size:relativeTo:)`), bis einschließlich der Bedienungshilfe-Größen.
+- Kein Dynamic Color gibt es auf iOS ohnehin; kein Tönen durch System-Akzentfarben.
+- Startbildschirm: statisch (Bildmarke auf Markenhintergrund, Launch-Screen-Eintrag in `Info.plist`). Die Ring-Animation aus D48 gibt es auf iOS nicht.
+- App-Icon: aus der unveränderten Bildmarke in `brand/` auf der Icon-Hintergrundfarbe des Android-Adaptive-Icons, 1024 × 1024 px ohne Transparenz, dazu Varianten »Dunkel« und »Getönt« (D68). André gibt das Icon vor dem ersten Store-Upload frei.
+
+## Features auf iOS
+
+### Sperre (statt F03, D69)
+
+Bausteine (Screen-Time-Frameworks):
+
+- `FamilyControls`: `AuthorizationCenter.shared.requestAuthorization(for: .individual)`; Auswahl der Apps mit `FamilyActivityPicker` (Apps, Kategorien, Webseiten). Die App sieht nur Tokens, keine Namen.
+- `ManagedSettings`: ein `ManagedSettingsStore` (Name `main`) setzt den Shield auf die gewählten Apps, Kategorien und Webseiten.
+- `DeviceActivity`: Zeitpläne, auf die die Erweiterung `DeviceActivityMonitor` reagiert.
+
+Daten in der App Group (`LockShared`):
+
+| Schlüssel | Inhalt | Schreibt | Liest |
+| --- | --- | --- | --- |
+| `selection` | `FamilyActivitySelection` (Codable) | App | App, Monitor, ShieldAction |
+| `snapshot` | `LockSnapshot { lockEnabled, hasSelection, today, todayCompleted, pauseUntil, pauseUsedToday, remainingSeconds, verseOfDay, verseReference, writtenAt }` als JSON | App (nach jeder `LockState`-Änderung) | alle Erweiterungen |
+| `events` | Liste `{ type: pauseStarted, at }` | ShieldAction | App (übernimmt beim nächsten Start ins `DeviceState` und leert die Liste) |
+
+Regeln (Tests in Swift tragen die ID im Namen):
+
+- **RI01** Der Shield ist gesetzt genau dann, wenn `!isUnlocked(...)` aus `:core:domain` gilt (R16–R18). Die App wendet das nach jeder `LockState`-Änderung an (`LockController.apply(state)`).
+- **RI02** Mitternacht (R03, R14a): Beim Einschalten startet die App einen täglichen Zeitplan `day` (00:00:00–23:59:59, `repeats: true`). `intervalDidStart` im Monitor setzt den Shield, wenn `snapshot.lockEnabled && hasSelection`. Der neue Tag ist nie schon geschafft, deshalb braucht der Monitor keine Regeln aus `:core:domain`. Ist die App beim Tageswechsel im Vordergrund, wendet sie RI01 selbst an.
+- **RI03** Notfall-Pause (R13–R15): Der Shield-Button »Notfall-Pause« (nur sichtbar, wenn `!pauseUsedToday`) und der Button in der App heben den Shield auf, schreiben `pauseStarted` und starten einen einmaligen Zeitplan `pause`, der rückdatiert beginnt (`now − 10 min` bis `now + 5 min`), weil DeviceActivity-Zeitpläne mindestens 15 Minuten lang sein müssen. `intervalDidEnd` setzt den Shield wieder (wenn der Tag laut Snapshot nicht geschafft ist). Startet die App in der Pause, gilt `pauseUntil` aus den Events.
+- **RI04** »Jetzt lesen« im Shield kann die App nicht öffnen. ShieldAction plant **eine** lokale Benachrichtigung »Tippe, um zu lesen« (sofort, gleiche ID, ersetzt eine ältere) und antwortet `.close`. Tippen öffnet die Lese-Ansicht über den Deep Link `taeglichbrot://read`. Sonst schickt die App keine Benachrichtigungen (D70, Ausnahme zu D18). Ohne Erlaubnis für Benachrichtigungen schließt der Shield nur; der Shield-Text sagt dann »Öffne Täglich Brot, um zu lesen.«
+- **RI05** Ausschalten (D09): Schalter »Sperre« aus → Shield sofort weg, alle Zeitpläne gestoppt. Entzieht die Person die Bildschirmzeit-Erlaubnis in den iOS-Einstellungen, zeigen Startseite und Einstellungen den Fehlerzustand »Sperre aus« mit Button zur erneuten Erlaubnis (statt Bedienungshilfe).
+- **RI06** Tag geschafft (R02): Die App hebt den Shield sofort auf (sie ist dabei im Vordergrund). Weiterlesen ändert nichts (R06b).
+- **RI07** Die Erweiterungen verlassen sich nur auf den Snapshot. Ist `snapshot.today` nicht das heutige Datum (App lange nicht offen), zählt er als »heute nicht geschafft, Pause verfügbar«.
+
+Bekannte Grenzen (werden nicht versprochen): Der Zeitpunkt von `intervalDidStart` um Mitternacht liegt bei iOS, meist Sekunden, manchmal länger (Manuell offen: R14a auf dem Gerät messen). Die Pause endet frühestens, wenn iOS `intervalDidEnd` liefert. Gesperrte Apps sind gerätegebunden und kommen nicht ins Backup.
+
+### Sperrbildschirm (statt F04)
+
+Der Shield ist systemseitig, Gestaltung über `ShieldConfigurationDataSource`:
+
+- Hintergrund und Farben aus den Tokens (`TbTokens` in `LockShared`), Icon = Bildmarke.
+- Titel: `lock_title` (wie Android), Untertitel: Restzeit (»Noch 3 Minuten lesen«) und darunter der Vers des Tages mit Stellenangabe aus dem Snapshot. Passt der Vers nicht, wird er abgeschnitten; der Restzeit-Text hat Vorrang.
+- Primärer Button: »Jetzt lesen« (RI04). Sekundärer Button: »Notfall-Pause (5 Min.)« oder ausgeblendet, wenn heute schon benutzt (RI03).
+- F04-Teile ohne Gegenstück: Zurück-Geste, »Weiter zu <App>« (D30) – iOS kann eine gesperrte App nicht per Token öffnen. Der »Geschafft«-Banner zeigt auf iOS nur den normalen Text.
+
+### Onboarding (statt F01)
+
+Schritte: 1 Willkommen → 2 Lesezeit → 3 Startpunkt → 4 Bildschirmzeit erlauben (eigener Erklärtext, dann System-Dialog) → 5 Apps wählen (`FamilyActivityPicker`) → 6 Fertig. Lehnt die Person die Erlaubnis ab, geht es ohne Sperre weiter (`onb_done_later`). Die Android-Sonderfälle (eingeschränkte Einstellungen, Advanced Protection, Hersteller-Hinweise, Prominent Disclosure im Play-Wortlaut) entfallen. Der Fortsetzungs-Mechanismus aus D43 gilt unverändert.
+
+### App-Auswahl (statt F02)
+
+Nur `FamilyActivityPicker`, keine Liste »Oft ablenkend« (D22 gilt nicht). Die Einstellungen zeigen die Anzahl der gewählten Apps/Kategorien (`Label(token)` für die ersten drei).
+
+### Lesen, Startseite, Einstellungen, Backup (F05, F06, F07, F09)
+
+- F05: Timer zählt nur bei `scenePhase == .active` (R05). Monotone Zeit über `ElapsedTimeSource` (iOS: `ProcessInfo.systemUptime`). Speichern alle 5 s und bei `.inactive` (R06a). Alle anderen Regeln unverändert aus `:core:domain`.
+- F06: Alle Zustände wie Android; »Bedienungshilfe aus« heißt auf iOS »Bildschirmzeit nicht erlaubt« (RI05).
+- F07: Wie Android ohne die Android-Hinweise. Lizenzliste aus einer generierten Datei (Kotlin-Bibliotheken aus AboutLibraries-Export, SKIE, Schriften, Material Symbols, Luther 1912). Datenschutz zeigt dieselbe `site/datenschutz.md` (D46).
+- F09: iOS sichert die App-Daten über das normale iCloud-/Geräte-Backup. Zusätzlich Export/Import als JSON über die Dateien-App (`fileExporter`/`fileImporter`), gleiches Format wie Android mit `platform: "ios"` und ohne `lockedPackages`. Ein Android-Export lässt sich auf dem iPhone importieren und umgekehrt; gesperrte Apps werden nie übertragen (D73).
+
+### Tageswechsel auf iOS
+
+Im Vordergrund: Timer bis 00:00 plus `UIApplication.significantTimeChangeNotification` und `NSSystemTimeZoneDidChange` → `LockStateHolder` neu berechnen (R19–R21). Im Hintergrund braucht es nur den Shield (RI02). Beim Start und bei jeder Rückkehr in den Vordergrund wird der Zustand neu berechnet.
+
+## Datenschutz und Berechtigungen
+
+- Keine Netzwerkzugriffe. Prüfung in CI: Das gebaute App-Binary und die Erweiterungen dürfen keine Symbole aus `URLSession`/`Network.framework`/`CFNetwork` referenzieren (`nm`-Test), und `Info.plist` enthält keine `NSAppTransportSecurity`-Ausnahmen (D74).
+- Entitlements nur: `com.apple.developer.family-controls`, `com.apple.security.application-groups`. Keine weiteren Capabilities.
+- `PrivacyInfo.xcprivacy` in App und Erweiterungen: keine Tracking-Domains, `NSPrivacyTracking = false`, keine erfassten Daten, Required-Reason-APIs mit Begründung (UserDefaults in App Group: `1C8F.1`; weitere, falls der Build sie meldet).
+- `ITSAppUsesNonExemptEncryption = NO`.
+
+## Tests und Prüfung ohne Mac (D58)
+
+- `./gradlew check` lokal (Windows) prüft Android und den gemeinsamen Code auf der JVM.
+- CI-Job `ios` (macOS-Runner, nur bei Änderungen unter `core/`, `shared/`, `ios/`, `tools/ios-resources/`, `design/`): `iosSimulatorArm64Test` der KMP-Module, XCFramework bauen, XcodeGen, SwiftLint, Generator-Diff, `xcodebuild test` (Unit, Snapshot, UI-Tests im Simulator), `nm`-Netzwerktest. Snapshot-PNGs kommen als Artefakt; Claude lädt sie mit `gh run download` und schaut sie an, bevor eine UI-Aufgabe abgehakt wird.
+- Die Screen-Time-Frameworks funktionieren im Simulator nicht zuverlässig. Deshalb liegt alles hinter dem Protokoll `LockController` (echt: ManagedSettings/DeviceActivity; Test: `FakeLockController`). Die Swift-Tests prüfen RI01–RI07 gegen den Fake; das echte Verhalten steht im `docs/testplan.md` unter »iOS · Manuell offen« und prüft André auf seinem iPhone über TestFlight.
+- Kriterien, die ein Gerät brauchen (Shield-Aussehen, Mitternacht, Pausenende, Benachrichtigung, VoiceOver-Durchlauf, Speicher der Erweiterungen), hakt Claude nicht ab, sondern trägt sie in den Testplan ein.
+
+## Build, Signierung, Release (D75)
+
+- Signierung: fastlane `match` (Speicher: privates Repo `medem100/taeglichbrot-ios-certs`, verschlüsselt mit `MATCH_PASSWORD`), Zugriff auf App Store Connect über einen API-Schlüssel (Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `MATCH_GIT_URL`, `MATCH_PASSWORD`, `MATCH_DEPLOY_KEY`).
+- Lanes in `fastlane/Fastfile` (Plattform `ios`): `ios beta` (Build, Upload nach TestFlight, nur interne Tester), `ios release` (Metadaten + Build zur Prüfung, nicht automatisch veröffentlichen).
+- Workflow `ios-release.yml`: Tag `ios-v*` → `ios beta`. Zusätzlich manuell startbar (`workflow_dispatch`) für Meilenstein-Builds. Der Android-Workflow reagiert weiter nur auf `v*` und muss Tags `ios-v*` ignorieren.
+- Version: `CFBundleShortVersionString` folgt der App-Version (1.0.0), Build-Nummer = `github.run_number`.
+- Solange das Distribution-Entitlement für Family Controls fehlt, kann TestFlight die Sperre nicht enthalten. Dann baut `ios beta` die Variante `NoLock` (Konfiguration ohne Family-Controls-Entitlement, ohne Erweiterungen, `LockController` = »nicht verfügbar«, Sperre-Bereiche zeigen einen Hinweis). So kann André Lesen, Startseite und Einstellungen trotzdem testen.
+
+## App Store (D71)
+
+- Metadaten de-DE unter `fastlane/metadata/ios/de-DE/` (Name, Untertitel, Beschreibung, Schlüsselwörter, Support- und Datenschutz-URL, Prüfnotiz). Texte aus `docs/08-play-store.md` übernommen und an iOS angepasst (Bildschirmzeit statt Bedienungshilfe).
+- Screenshots 6,9 Zoll automatisiert per UI-Test mit Demo-Daten im Simulator. Den Shield kann der Simulator nicht zeigen; dafür macht André einen Screenshot auf dem iPhone (Manuell offen).
+- Altersfreigabe: Fragebogen ehrlich beantworten (ergibt voraussichtlich 4+); da Android 13+ hat, wird die Freigabe in App Store Connect auf 13+ angehoben (D71).
+- App-Datenschutz: »Keine Daten erfasst«. Datenschutzerklärung `site/datenschutz.md` bekommt einen iOS-Abschnitt (Bildschirmzeit-Erlaubnis, App Group, iCloud-Backup durch Apple, eine lokale Benachrichtigung).
+- Prüfnotiz für Apple: wozu Family Controls dient, dass nichts das Gerät verlässt, wie man die Sperre ausschaltet.

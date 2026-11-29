@@ -49,7 +49,7 @@ Querschnitt: Barrierefreiheit, Datenschutz (kein Konto, kein Server, keine Werbu
 
 ## Nicht in Version 1.0
 
-- iOS (Schritt 2, siehe `10-ios-ausblick.md`)
+- iOS (Schritt 2, siehe `10-ios.md`)
 - Andere Übersetzungen als Luther 1912, andere Sprachen als Deutsch (Code ist i18n-fähig)
 - Erinnerungs-Benachrichtigungen (bewusst nicht)
 - Lesepläne, Notizen, Markierungen, Verse merken/teilen, Suche im Bibeltext
