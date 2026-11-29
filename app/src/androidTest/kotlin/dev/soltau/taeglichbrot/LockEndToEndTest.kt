@@ -76,14 +76,16 @@ class LockEndToEndTest {
         launch(APP_B)
         assertThat(waitFor("Testapp B")).isTrue()
         assertThat(appears(LOCK_TITLE)).isFalse()
-        device.wait(Until.findObject(By.text("Eingabe")), WAIT_MS)?.click() // Tastatur
+        device.wait(Until.findObject(By.text("Eingabe")), WAIT_MS)?.click() // Tastatur (falls der Emulator eine zeigt)
         device.waitForIdle()
         assertThat(appears(LOCK_TITLE)).isFalse()
-        device.pressBack()
-        tap("Dialog zeigen")
-        assertThat(waitFor("OK")).isTrue()
+        // Nur schließen, wenn sie offen ist: Ohne Bildschirmtastatur würde »Zurück« die Testapp verlassen.
+        if (keyboardShown()) device.pressBack()
+        assertWithMessage("Dialog-Knopf in Testapp B").that(tap("Dialog zeigen")).isTrue()
+        val ok = device.wait(Until.findObject(By.res("android", "button1")), WAIT_MS)
+        assertWithMessage("Dialog offen").that(ok).isNotNull()
         assertThat(appears(LOCK_TITLE)).isFalse()
-        tap("OK")
+        ok?.click()
         device.openNotification()
         device.waitForIdle()
         device.pressBack()
@@ -196,6 +198,9 @@ class LockEndToEndTest {
      */
     private fun maxLatencyMs(): Long =
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) MAX_LEGACY_LATENCY_MS else MAX_CI_LATENCY_MS
+
+    private fun keyboardShown(): Boolean =
+        device.executeShellCommand("dumpsys input_method").contains("mInputShown=true")
 
     private fun launch(packageName: String) {
         val intent = requireNotNull(context.packageManager.getLaunchIntentForPackage(packageName)) {
