@@ -1,6 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 import com.android.build.api.artifact.SingleArtifact
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.tb.android.application)
@@ -17,6 +18,20 @@ val appVersionCode: Int = appVersionName.split(".").map { it.toInt() }.let { (ma
     major * 10_000 + minor * 100 + patch
 } + providers.gradleProperty("versionCodeOffset").getOrElse("0").toInt()
 
+// Upload-Key (docs/09, Signierung): keystore.properties (lokal) oder Gradle-Properties/Umgebung (CI).
+// Fehlt etwas, baut bundleRelease unsigniert (F-Droid, Reproduzierbarkeit).
+val keystoreProperties = Properties().apply {
+    rootProject.file("keystore.properties").takeIf { it.isFile }?.reader()?.use { load(it) }
+}
+
+fun uploadSigning(key: String): String? = keystoreProperties.getProperty(key)
+    ?: providers.gradleProperty(key).orNull
+    ?: providers.environmentVariable(key).orNull
+
+val uploadStoreFile: String? = uploadSigning("UPLOAD_KEYSTORE_FILE")
+val uploadSigningComplete: Boolean = uploadStoreFile != null &&
+    listOf("UPLOAD_KEYSTORE_PASSWORD", "UPLOAD_KEY_ALIAS", "UPLOAD_KEY_PASSWORD").all { uploadSigning(it) != null }
+
 android {
     namespace = "dev.soltau.taeglichbrot"
     defaultConfig {
@@ -27,6 +42,16 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    signingConfigs {
+        if (uploadSigningComplete) {
+            create("upload") {
+                storeFile = rootProject.file(requireNotNull(uploadStoreFile))
+                storePassword = uploadSigning("UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias = uploadSigning("UPLOAD_KEY_ALIAS")
+                keyPassword = uploadSigning("UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -35,6 +60,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (uploadSigningComplete) signingConfig = signingConfigs.getByName("upload")
         }
     }
     // T51: Die Varianten des Baseline-Profile-Plugins laufen nur lokal auf Emulator/Gerät und brauchen eine Signatur.
