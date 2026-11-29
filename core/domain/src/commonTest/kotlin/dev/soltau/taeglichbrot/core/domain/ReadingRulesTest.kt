@@ -2,14 +2,13 @@
 
 package dev.soltau.taeglichbrot.core.domain
 
-import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.domain.TestClock.Companion.BERLIN
 import dev.soltau.taeglichbrot.core.model.DayRecord
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
+import kotlin.test.Test
+import kotlin.test.assertFailsWith
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toInstant
-import org.junit.Assert.assertThrows
-import org.junit.Test
 
 class ReadingRulesTest {
     /** Kapitelzahlen Luther 1912 (1. Mose 50 … Offenbarung 22), gekürzt auf die Werte, die die Tests brauchen. */
@@ -74,7 +73,7 @@ class ReadingRulesTest {
         assertThat(ReadingRules.shouldSavePosition(lastSaveElapsedMs = 1_000, nowElapsedMs = 1_999)).isFalse()
         assertThat(ReadingRules.shouldSavePosition(lastSaveElapsedMs = 1_000, nowElapsedMs = 2_000)).isTrue()
         assertThat(ReadingRules.scrolledTo(ReadingPosition(43, 3), 16)).isEqualTo(ReadingPosition(43, 3, 16))
-        assertThrows(IllegalArgumentException::class.java) { ReadingRules.scrolledTo(ReadingPosition(43, 3), 0) }
+        assertFailsWith<IllegalArgumentException> { ReadingRules.scrolledTo(ReadingPosition(43, 3), 0) }
     }
 
     @Test
@@ -99,10 +98,10 @@ class ReadingRulesTest {
 
     @Test
     fun R25_unknownPositionIsRejected() {
-        assertThrows(IllegalArgumentException::class.java) {
+        assertFailsWith<IllegalArgumentException> {
             ReadingRules.nextChapter(ReadingPosition(1, 51), chapterCounts)
         }
-        assertThrows(IllegalArgumentException::class.java) {
+        assertFailsWith<IllegalArgumentException> {
             ReadingRules.nextChapter(ReadingPosition(67, 1), chapterCounts)
         }
     }

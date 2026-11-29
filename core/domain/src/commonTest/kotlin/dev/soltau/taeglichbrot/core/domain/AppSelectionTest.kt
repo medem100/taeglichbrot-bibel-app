@@ -2,8 +2,7 @@
 
 package dev.soltau.taeglichbrot.core.domain
 
-import com.google.common.truth.Truth.assertThat
-import org.junit.Test
+import kotlin.test.Test
 
 class AppSelectionTest {
     private val roles = SystemRoles(

@@ -27,5 +27,5 @@ indent_size = 2
 end_of_line = crlf
 
 # Testnamen tragen die Regel-ID vorne, z. B. R07_jokerBridgesSingleMissedDay (docs/05-geschaeftsregeln.md).
-[**/src/{test,androidTest}/**.kt]
+[**/src/{test,androidTest,commonTest,jvmTest,iosTest,androidHostTest}/**.kt]
 ktlint_standard_function-naming = disabled

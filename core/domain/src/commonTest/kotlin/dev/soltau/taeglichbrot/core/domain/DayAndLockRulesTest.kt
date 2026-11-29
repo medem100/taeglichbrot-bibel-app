@@ -2,20 +2,19 @@
 
 package dev.soltau.taeglichbrot.core.domain
 
-import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.domain.TestClock.Companion.BERLIN
 import dev.soltau.taeglichbrot.core.domain.TestClock.Companion.NEW_YORK
 import dev.soltau.taeglichbrot.core.domain.TestClock.Companion.TOKYO
 import dev.soltau.taeglichbrot.core.model.DayRecord
 import dev.soltau.taeglichbrot.core.model.DeviceState
 import dev.soltau.taeglichbrot.core.model.Settings
+import kotlin.test.Test
+import kotlin.test.assertFailsWith
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toInstant
-import org.junit.Assert.assertThrows
-import org.junit.Test
 
 class DayAndLockRulesTest {
     private val nov28 = LocalDate(2026, 11, 28)
@@ -86,7 +85,7 @@ class DayAndLockRulesTest {
 
     @Test
     fun R02_negativeReadingIsRejected() {
-        assertThrows(IllegalArgumentException::class.java) {
+        assertFailsWith<IllegalArgumentException> {
             DayRules.addReading(DayRecord(nov28, 300), -1, noon)
         }
     }

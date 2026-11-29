@@ -35,14 +35,14 @@ Alles zu iOS lebt zunächst im langlebigen Branch `ios`. `main` bleibt die reine
 | --- | --- | --- | --- |
 | `:core:model` | alles | – | – |
 | `:core:domain` | alles (Regeln R01–R26) | – | – |
-| `:core:data` | Room `app.db` (Room KMP + `BundledSQLiteDriver`), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
+| `:core:data` | Room `app.db` (Room KMP; Android wie bisher über das System-SQLite, iOS `NativeSQLiteDriver` mit dem System-SQLite von iOS), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
 | `:core:bible` | Room-DB `luther1912.db` (nur lesen), `BibleRepository`, Vers des Tages | `createFromAsset` | `createFromFile` aus dem App-Bundle (kopiert nach Application Support, vom Backup ausgenommen) |
 
 Regeln:
 
-- `commonMain` kennt keine Android- und keine iOS-Typen. Paketnamen (`lockedPackages`) sind Android-Sache: `LockState` bekommt statt `lockedPackages: Set<String>` ein plattformneutrales `hasLockedApps: Boolean`; die Paketliste hält Android in `androidMain` (Repository-Erweiterung), iOS die `FamilyActivitySelection` in Swift.
+- `commonMain` kennt keine Android- und keine iOS-Typen. `LockState.lockedPackages` bleibt ein einfaches `Set<String>` (Paketnamen, nur Android befüllt es); auf iOS ist es leer, und `enabled` sagt, ob eine Auswahl existiert. Die Auswahl selbst hält iOS als `FamilyActivitySelection` in Swift. So bleibt Android unverändert.
 - Hilt bleibt nur auf Android. Geteilte Klassen haben einfache Konstruktoren ohne Annotationen; die Android-Bindungen (`@Provides`) liegen in `androidMain` bzw. `:app`. Auf iOS baut ein handgeschriebener Graph (`IosGraph` in `:shared:ios`) die Objekte zusammen. Kein DI-Framework auf iOS.
-- Die bestehenden Tests wandern nach `commonTest`, soweit sie keine Android-Typen brauchen, und laufen dann auf JVM **und** im iOS-Simulator (`iosSimulatorArm64Test`). Room- und DataStore-Tests nutzen `BundledSQLiteDriver` bzw. ein temporäres Verzeichnis statt Robolectric.
+- Die bestehenden Tests wandern nach `commonTest`, soweit sie keine Android-Typen brauchen, und laufen dann auf JVM **und** im iOS-Simulator (`iosSimulatorArm64Test`). Room-Tests in `commonTest` nutzen `BundledSQLiteDriver` (nur Test-Abhängigkeit), DataStore-Tests ein temporäres Verzeichnis statt Robolectric.
 - Room-Schema-Export bleibt (`schemas/`), `app.db` behält Version und Migrationen. Das Schema ist auf beiden Plattformen identisch.
 
 ### Brücke zu Swift (`:shared:ios`)
