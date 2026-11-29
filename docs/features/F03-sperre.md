@@ -63,7 +63,7 @@ onAccessibilityEvent(e):
 
 - [ ] Instrumentierter Test mit zwei Test-Apps (`:testapps:blocked`): gesperrte App öffnen → LockActivity sichtbar in < 300 ms (Median über 10 Läufe auf Emulator). → manuell, `docs/testplan.md`
 - [x] Nicht gesperrte App öffnen → kein Sperrbildschirm. *(Nachweis: `LockEndToEndTest` (CI, API 26 und 34))*
-- [x] In einer nicht gesperrten App die Tastatur öffnen, einen Dialog öffnen, die Benachrichtigungsleiste herunterziehen → kein Sperrbildschirm, und das zuletzt gesehene Paket bleibt die nicht gesperrte App (Testapp B zeigt Dialog/Tastatur). *(Nachweis: `LockEndToEndTest`: Tastatur, Dialog und Benachrichtigungsleiste in Testapp B)*
+- [ ] In einer nicht gesperrten App die Tastatur öffnen, einen Dialog öffnen, die Benachrichtigungsleiste herunterziehen → kein Sperrbildschirm, und das zuletzt gesehene Paket bleibt die nicht gesperrte App (Testapp B zeigt Dialog/Tastatur). → Benachrichtigungsleiste automatisch (`LockEndToEndTest`), Tastatur und Dialog manuell, `docs/testplan.md`
 - [ ] Nach »geschafft« → gesperrte App öffnet direkt. → manuell, `docs/testplan.md`
 - [ ] Um 00:00 (Uhr im Test über `Clock` verstellt) → eine gesperrte App, die schon vor Mitternacht frei offen war, zeigt innerhalb von 5 s den Sperrbildschirm, ohne App-Wechsel (R14a). → manuell, `docs/testplan.md`
 - [ ] Service aus → Startseite zeigt innerhalb von 1 s nach Rückkehr die Fehler-Karte. → manuell, `docs/testplan.md`

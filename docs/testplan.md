@@ -66,6 +66,7 @@ Manueller Testplan vor jedem Release (aus `docs/07-qualitaet.md`). Was automatis
 | F07 | »Im Browser öffnen« und »Link kopieren« beim Quellcode | Beides antippen; Link einfügen |
 | F02 | Liste mit 150 Apps in < 500 ms, Scrollen ohne Frames > 32 ms | Auf einem Gerät mit vielen Apps »Gesperrte Apps« öffnen; Macrobenchmark für die Liste fehlt noch |
 | F03 | Sperrbildschirm < 300 ms nach Öffnen der gesperrten App (Median) | Gerät: `adb logcat -s ActivityTaskManager` (START App → START LockActivity); CI prüft nur ≤ 1,5 s, unter API 29 ≤ 5,5 s (D55) |
+| F03 | Tastatur und Dialog in einer nicht gesperrten App lösen keinen Sperrbildschirm aus | Testapp B (oder Notizen-App): ins Feld tippen, Tastatur offen; »Dialog zeigen« |
 | F03 | Nach »Geschafft« öffnet die gesperrte App direkt | Gesperrte App öffnen, »Jetzt lesen«, Ziel 1 Minute lesen, Zurück-Link im Banner |
 | F03 | Service aus → Startseite zeigt binnen 1 s die Fehler-Karte | Bedienungshilfe in Android ausschalten, zurück zur App |
 | F04 | Alle drei Aktionen; Zurück wirkt wie »Zum Startbildschirm«; TalkBack-Reihenfolge; hell/dunkel abgenommen | Sperrbildschirm in beiden Modi, mit TalkBack durchwischen |
