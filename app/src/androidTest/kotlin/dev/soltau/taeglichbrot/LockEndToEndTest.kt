@@ -55,18 +55,19 @@ class LockEndToEndTest {
         if (!waitFor("1 App wartet")) lockTestAppAInSettings()
         assertWithMessage("Startseite: Testapp A ist gesperrt").that(waitFor("1 App wartet")).isTrue()
 
-        // F03: Gesperrte App → Sperrbildschirm. Latenz über 10 Läufe (Kriterium < 300 ms gilt für den Emulator lokal).
+        // F03: Gesperrte App → Sperrbildschirm. Latenz über 10 Läufe, gemessen am Systemlog
+        // (START Testapp → START LockActivity), damit die UiAutomator-Abfragen nicht mitzählen.
         val latencies = List(RUNS) {
             device.pressHome()
             device.waitForIdle()
-            val start = SystemClock.elapsedRealtime()
+            device.executeShellCommand("logcat -c")
             launch(APP_A)
             assertWithMessage("Sperrbildschirm vor Testapp A").that(waitFor(LOCK_TITLE)).isTrue()
-            SystemClock.elapsedRealtime() - start
+            startLatencyMs()
         }
         val median = latencies.sorted()[RUNS / 2]
         Log.i(TAG, "Sperrbildschirm-Latenz: Median $median ms, Läufe $latencies")
-        assertWithMessage("Median der Latenz (ms)").that(median).isLessThan(MAX_CI_LATENCY_MS)
+        assertWithMessage("Median der Latenz laut Systemlog (ms)").that(median).isLessThan(MAX_CI_LATENCY_MS)
 
         // F03: Nicht gesperrte App → kein Sperrbildschirm, auch nicht mit Benachrichtigungsleiste.
         device.pressHome()
@@ -156,6 +157,20 @@ class LockEndToEndTest {
             .isTrue()
     }
 
+    /**
+     * Abstand zwischen dem Start von Testapp A und dem Start der LockActivity laut Systemlog (ms).
+     * API 26–28 loggen unter `ActivityManager`, neuere unter `ActivityTaskManager`.
+     */
+    private fun startLatencyMs(): Long {
+        val log = device.executeShellCommand("logcat -d -v epoch -s ActivityManager:I ActivityTaskManager:I")
+        val starts = log.lines().filter { "START u0" in it }
+        fun timeOf(marker: String): Long? = starts.firstOrNull { marker in it }
+            ?.trim()?.substringBefore(' ')?.toDoubleOrNull()?.let { (it * MS_PER_S).toLong() }
+        val app = requireNotNull(timeOf(APP_A)) { "Kein START für $APP_A im Systemlog: $log" }
+        val lock = requireNotNull(timeOf("LockActivity")) { "Kein START für LockActivity im Systemlog: $log" }
+        return lock - app
+    }
+
     private fun launch(packageName: String) {
         val intent = requireNotNull(context.packageManager.getLaunchIntentForPackage(packageName)) {
             "$packageName ist nicht installiert (CI: :testapps:blocked:installADebug installBDebug)"
@@ -204,10 +219,12 @@ class LockEndToEndTest {
         const val SETTLE_MS = 1_000L
         const val ONBOARDING_ROUNDS = 20
 
+        const val MS_PER_S = 1_000
+
         /**
-         * Grenze inklusive UiAutomator-Abfragen (~0,7 s). Die 300 ms aus F03 misst man am Systemlog
-         * (START Testapp → START LockActivity), lokal am 28.11.2026: 280–320 ms.
+         * Grenze für die langsamen CI-Emulatoren (Software-Rendering). Das Kriterium < 300 ms aus F03 gilt für einen
+         * schnellen Emulator bzw. das Gerät (lokal am 28.11.2026: 280–320 ms) und steht in docs/testplan.md.
          */
-        const val MAX_CI_LATENCY_MS = 3_000L
+        const val MAX_CI_LATENCY_MS = 1_500L
     }
 }
