@@ -65,8 +65,9 @@ class LockEndToEndTest {
             launch(APP_A)
             assertWithMessage("Sperrbildschirm vor Testapp A").that(waitFor(LOCK_TITLE)).isTrue()
             startLatencyMs()
-        }
-        val median = latencies.sorted()[RUNS / 2]
+        }.filterNotNull()
+        assertWithMessage("Läufe mit Messwert im Systemlog").that(latencies.size).isAtLeast(RUNS / 2)
+        val median = latencies.sorted()[latencies.size / 2]
         Log.i(TAG, "Sperrbildschirm-Latenz: Median $median ms, Läufe $latencies")
         assertWithMessage("Median der Latenz laut Systemlog (ms)").that(median).isLessThan(maxLatencyMs())
 
@@ -160,15 +161,16 @@ class LockEndToEndTest {
 
     /**
      * Abstand zwischen dem Start von Testapp A und dem Start der LockActivity laut Systemlog (ms).
-     * API 26–28 loggen unter `ActivityManager`, neuere unter `ActivityTaskManager`.
+     * API 26–28 loggen unter `ActivityManager`, neuere unter `ActivityTaskManager`. `null`, wenn das System die
+     * gesperrte App samt schon offenem Sperrbildschirm nur nach vorn holt (dann gibt es keinen START der LockActivity).
      */
-    private fun startLatencyMs(): Long {
+    private fun startLatencyMs(): Long? {
         val log = device.executeShellCommand("logcat -d -v epoch -s ActivityManager:I ActivityTaskManager:I")
         val starts = log.lines().filter { "START u0" in it }
         fun timeOf(marker: String): Long? = starts.firstOrNull { marker in it }
             ?.trim()?.substringBefore(' ')?.toDoubleOrNull()?.let { (it * MS_PER_S).toLong() }
         val app = requireNotNull(timeOf(APP_A)) { "Kein START für $APP_A im Systemlog: $log" }
-        val lock = requireNotNull(timeOf("LockActivity")) { "Kein START für LockActivity im Systemlog: $log" }
+        val lock = timeOf("LockActivity") ?: return null
         return lock - app
     }
 
@@ -220,7 +222,7 @@ class LockEndToEndTest {
         const val APP_B = "dev.soltau.taeglichbrot.testapp.b"
         const val LOCK_TITLE = "Dein Brot für heute wartet."
         const val RUNS = 10
-        const val WAIT_MS = 5_000L
+        const val WAIT_MS = 10_000L // Android 8/9: bis zu 5 s App-Wechsel-Sperre (D55)
         const val NEGATIVE_WAIT_MS = 2_000L
         const val POLL_MS = 20L
         const val ATTEMPTS = 3
