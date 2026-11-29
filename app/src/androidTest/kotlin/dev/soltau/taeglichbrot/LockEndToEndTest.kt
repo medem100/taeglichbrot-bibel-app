@@ -79,9 +79,11 @@ class LockEndToEndTest {
         device.wait(Until.findObject(By.text("Eingabe")), WAIT_MS)?.click() // Tastatur (falls der Emulator eine zeigt)
         device.waitForIdle()
         assertThat(appears(LOCK_TITLE)).isFalse()
-        // Nur schließen, wenn sie offen ist: Ohne Bildschirmtastatur würde »Zurück« die Testapp verlassen.
-        if (keyboardShown()) device.pressBack()
-        assertWithMessage("Dialog-Knopf in Testapp B").that(tap("Dialog zeigen")).isTrue()
+        // Tastatur offen lassen: Ohne Bildschirmtastatur würde »Zurück« die Testapp verlassen. Der Knopf liegt oben.
+        // Über den Typ suchen, weil Android ihn je nach Version in Großbuchstaben zeigt.
+        val dialogButton = device.wait(Until.findObject(By.clazz("android.widget.Button")), WAIT_MS)
+        assertWithMessage("Dialog-Knopf in Testapp B").that(dialogButton).isNotNull()
+        dialogButton?.click()
         val ok = device.wait(Until.findObject(By.res("android", "button1")), WAIT_MS)
         assertWithMessage("Dialog offen").that(ok).isNotNull()
         assertThat(appears(LOCK_TITLE)).isFalse()
@@ -90,7 +92,7 @@ class LockEndToEndTest {
         device.waitForIdle()
         device.pressBack()
         assertThat(appears(LOCK_TITLE)).isFalse()
-        assertWithMessage("Testapp B bleibt vorne").that(waitFor("Dialog zeigen")).isTrue()
+        assertWithMessage("Testapp B bleibt vorne").that(waitFor("Testapp B")).isTrue()
 
         // F08: Notfall-Pause → Testapp A ist frei.
         device.pressHome()
@@ -165,14 +167,15 @@ class LockEndToEndTest {
         device.wait(Until.hasObject(By.text("Testapp A")), WAIT_MS)
         val checked = By.checked(true).hasDescendant(By.text("Testapp A"))
         // Mehrere Versuche: Direkt nach der Suche kann die Liste noch neu aufbauen und den ersten Klick verlieren.
+        // Nur klicken, solange die Zeile sichtbar nicht angehakt ist; ein zweiter Klick würde den Haken wieder entfernen.
         repeat(ATTEMPTS) {
-            if (device.hasObject(checked)) return@repeat
+            if (device.wait(Until.hasObject(checked), WAIT_MS / ATTEMPTS)) return@repeat
             try {
-                device.findObject(By.checkable(true).hasDescendant(By.text("Testapp A")))?.click()
+                val row = device.findObject(By.checkable(true).hasDescendant(By.text("Testapp A")))
+                if (row != null && !row.isChecked) row.click()
             } catch (_: StaleObjectException) {
                 // Liste wurde neu aufgebaut; im nächsten Versuch neu suchen.
             }
-            device.wait(Until.hasObject(checked), WAIT_MS / ATTEMPTS)
         }
         assertWithMessage("Testapp A angehakt").that(device.wait(Until.hasObject(checked), WAIT_MS)).isTrue()
     }
@@ -198,9 +201,6 @@ class LockEndToEndTest {
      */
     private fun maxLatencyMs(): Long =
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) MAX_LEGACY_LATENCY_MS else MAX_CI_LATENCY_MS
-
-    private fun keyboardShown(): Boolean =
-        device.executeShellCommand("dumpsys input_method").contains("mInputShown=true")
 
     private fun launch(packageName: String) {
         val intent = requireNotNull(context.packageManager.getLaunchIntentForPackage(packageName)) {
