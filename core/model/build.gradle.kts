@@ -1,13 +1,12 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
 plugins {
-    alias(libs.plugins.tb.kotlin.jvm)
+    alias(libs.plugins.tb.kotlin.multiplatform)
 }
 
 kotlin {
     explicitApi()
-}
-
-dependencies {
-    api(libs.kotlinx.datetime)
+    sourceSets.commonMain.dependencies {
+        api(libs.kotlinx.datetime)
+    }
 }

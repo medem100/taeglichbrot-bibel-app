@@ -2,12 +2,11 @@
 
 package dev.soltau.taeglichbrot.core.domain
 
-import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.model.StreakState
+import kotlin.test.Test
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
-import org.junit.Test
 
 /**
  * Serie und Joker (R07–R12) mit den Beispielen A–I aus docs/05-geschaeftsregeln.md.
