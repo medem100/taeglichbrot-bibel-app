@@ -6,9 +6,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
-import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import dev.soltau.taeglichbrot.core.data.db.AppDatabase
 import dev.soltau.taeglichbrot.core.model.AppClock
 import java.io.File
 import kotlin.time.Instant
@@ -29,9 +27,6 @@ internal class TestClock(var instant: Instant, var zone: TimeZone = BERLIN) : Ap
 }
 
 internal fun context(): Context = ApplicationProvider.getApplicationContext()
-
-internal fun inMemoryDatabase(): AppDatabase =
-    Room.inMemoryDatabaseBuilder(context(), AppDatabase::class.java).allowMainThreadQueries().build()
 
 /** DataStore in einer eigenen Datei pro Test. */
 internal fun testDataStore(scope: CoroutineScope, name: String): DataStore<Preferences> {

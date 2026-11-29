@@ -55,7 +55,7 @@ class ProgressRepositoryTest {
 
     @Test
     fun R12_streakIsComputedAndBestStreakStoredNeverSinks() = runTest {
-        (25..28).forEach { day ->
+        for (day in 25..28) {
             repository.addReading(LocalDate(2026, 11, day), 300, at(2026, 11, day), goalMinutes = 5)
         }
         assertThat(repository.streak(nov28).current).isEqualTo(4)

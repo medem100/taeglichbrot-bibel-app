@@ -25,6 +25,8 @@ class KotlinMultiplatformConventionPlugin : Plugin<Project> {
             iosSimulatorArm64()
             compilerOptions {
                 allWarningsAsErrors.set(true)
+                // Room KMP erzeugt ein actual object (AppDatabaseConstructor).
+                freeCompilerArgs.add("-Xexpect-actual-classes")
             }
             sourceSets.getByName("commonTest").dependencies {
                 implementation(libs.lib("kotlin-test"))

@@ -29,20 +29,20 @@ Alles zu iOS lebt zunächst im langlebigen Branch `ios`. `main` bleibt die reine
 
 ### Geteilter Code (Kotlin Multiplatform, D59)
 
-`:core:model`, `:core:domain`, `:core:data` und `:core:bible` werden KMP-Module mit den Zielen `android` (bzw. `jvm` für model/domain), `iosArm64` und `iosSimulatorArm64`.
+`:core:model` und `:core:domain` sind KMP-Module mit den Zielen `jvm`, `iosArm64` und `iosSimulatorArm64`. Der teilbare Teil von Daten und Bibel liegt in eigenen KMP-Modulen `:shared:data` und `:shared:bible` mit den Zielen `android`, `iosArm64`, `iosSimulatorArm64` (D79). `:core:data` und `:core:bible` bleiben Android-Module mit Hilt und den Android-Systemteilen und hängen per `api` von den `shared`-Modulen ab. Das Paket bleibt `dev.soltau.taeglichbrot.core.data` bzw. `…core.bible`, deshalb ändern sich in den Features keine Importe.
 
 | Modul | `commonMain` | `androidMain` | `iosMain` |
 | --- | --- | --- | --- |
 | `:core:model` | alles | – | – |
 | `:core:domain` | alles (Regeln R01–R26) | – | – |
-| `:core:data` | Room `app.db` (Room KMP; Android wie bisher über das System-SQLite, iOS `NativeSQLiteDriver` mit dem System-SQLite von iOS), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
-| `:core:bible` | Room-DB `luther1912.db` (nur lesen), `BibleRepository`, Vers des Tages | `createFromAsset` | `createFromFile` aus dem App-Bundle (kopiert nach Application Support, vom Backup ausgenommen) |
+| `:shared:data` (+ `:core:data` für Android) | Room `app.db` (Room KMP; Android wie bisher über das System-SQLite, iOS `NativeSQLiteDriver` mit dem System-SQLite von iOS), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
+| `:shared:bible` (+ `:core:bible` für Android) | Room-DB `luther1912.db` (nur lesen), `BibleRepository`, Vers des Tages | `createFromAsset` | `createFromFile` aus dem App-Bundle (kopiert nach Application Support, vom Backup ausgenommen) |
 
 Regeln:
 
 - `commonMain` kennt keine Android- und keine iOS-Typen. `LockState.lockedPackages` bleibt ein einfaches `Set<String>` (Paketnamen, nur Android befüllt es); auf iOS ist es leer, und `enabled` sagt, ob eine Auswahl existiert. Die Auswahl selbst hält iOS als `FamilyActivitySelection` in Swift. So bleibt Android unverändert.
-- Hilt bleibt nur auf Android. Geteilte Klassen haben einfache Konstruktoren ohne Annotationen; die Android-Bindungen (`@Provides`) liegen in `androidMain` bzw. `:app`. Auf iOS baut ein handgeschriebener Graph (`IosGraph` in `:shared:ios`) die Objekte zusammen. Kein DI-Framework auf iOS.
-- Die bestehenden Tests wandern nach `commonTest`, soweit sie keine Android-Typen brauchen, und laufen dann auf JVM **und** im iOS-Simulator (`iosSimulatorArm64Test`). Room-Tests in `commonTest` nutzen `BundledSQLiteDriver` (nur Test-Abhängigkeit), DataStore-Tests ein temporäres Verzeichnis statt Robolectric.
+- Hilt bleibt nur auf Android, in `:core:data`/`:core:bible` (`DataModule`, `BibleModule`, Receiver). Geteilte Klassen haben einfache Konstruktoren ohne Annotationen; die Implementierungen bleiben `internal`, nach außen gibt es Fabriken (`settingsRepository(store)`, `AndroidStorage`). Auf iOS baut ein handgeschriebener Graph (`IosGraph` in `:shared:ios`) die Objekte zusammen. Kein DI-Framework auf iOS.
+- Die Regel-Tests von `:core:domain` liegen in `commonTest` und laufen auf der JVM **und** im iOS-Simulator (`iosSimulatorArm64Test`). Die Speicher-Tests von `:shared:data` laufen zunächst weiter mit Robolectric in `androidHostTest`; mit I15 kommen Tests in `commonTest` dazu, die Room und DataStore auch auf iOS prüfen. Room-Tests in `commonTest` nutzen `BundledSQLiteDriver` (nur Test-Abhängigkeit), DataStore-Tests ein temporäres Verzeichnis statt Robolectric.
 - Room-Schema-Export bleibt (`schemas/`), `app.db` behält Version und Migrationen. Das Schema ist auf beiden Plattformen identisch.
 
 ### Brücke zu Swift (`:shared:ios`)

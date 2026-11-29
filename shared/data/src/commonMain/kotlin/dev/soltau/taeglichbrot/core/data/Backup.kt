@@ -9,15 +9,17 @@ import dev.soltau.taeglichbrot.core.model.DayRecord
 import dev.soltau.taeglichbrot.core.model.FontStep
 import dev.soltau.taeglichbrot.core.model.GoalMinutes
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
-import java.time.OffsetDateTime
-import java.time.ZoneId
-import java.time.format.DateTimeParseException
 import kotlin.time.Instant
-import kotlin.time.toJavaInstant
-import kotlin.time.toKotlinInstant
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.UtcOffset
+import kotlinx.datetime.format.DateTimeComponents
+import kotlinx.datetime.format.char
+import kotlinx.datetime.format.format
+import kotlinx.datetime.format.optional
+import kotlinx.datetime.format.parse
+import kotlinx.datetime.offsetAt
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -47,7 +49,6 @@ public data class BackupData(
 public object BackupCodec {
     public const val FORMAT: String = "dev.soltau.taeglichbrot.backup"
     public const val VERSION: Int = 1
-    private const val PLATFORM = "android"
     private const val BOOKS = 66
 
     private val json = Json {
@@ -62,7 +63,7 @@ public object BackupCodec {
         BackupJson(
             format = FORMAT,
             version = VERSION,
-            platform = PLATFORM,
+            platform = backupPlatform,
             exportedAt = data.exportedAt.toOffsetString(timeZone),
             settings = SettingsJson(
                 lockEnabled = data.lockEnabled,
@@ -99,8 +100,6 @@ public object BackupCodec {
     } catch (e: IllegalArgumentException) {
         // SerializationException ist eine IllegalArgumentException.
         throw ImportException(error, e)
-    } catch (e: DateTimeParseException) {
-        throw ImportException(ImportError.Broken, e)
     }
 
     private fun BackupJson.toData(): BackupData {
@@ -124,11 +123,39 @@ public object BackupCodec {
         )
     }
 
-    private fun parseInstant(text: String): Instant = OffsetDateTime.parse(text).toInstant().toKotlinInstant()
+    /**
+     * ISO 8601 mit Offset wie `2026-11-28T08:15+01:00` oder `2026-11-28T08:15:30Z`. Sekunden und Bruchteile
+     * sind optional und werden beim Schreiben weggelassen, wenn sie 0 sind (wie `OffsetDateTime.toString()`,
+     * mit dem Android vor dem KMP-Umbau exportiert hat).
+     */
+    private val offsetDateTime = DateTimeComponents.Format {
+        date(LocalDate.Formats.ISO)
+        char('T')
+        hour()
+        char(':')
+        minute()
+        optional {
+            char(':')
+            second()
+            optional {
+                char('.')
+                secondFraction(1, 9)
+            }
+        }
+        offset(UtcOffset.Formats.ISO)
+    }
 
-    private fun Instant.toOffsetString(timeZone: TimeZone): String =
-        toJavaInstant().atZone(ZoneId.of(timeZone.id)).toOffsetDateTime().withNano(0).toString()
+    private fun parseInstant(text: String): Instant =
+        DateTimeComponents.parse(text, offsetDateTime).toInstantUsingOffset()
+
+    private fun Instant.toOffsetString(timeZone: TimeZone): String {
+        val whole = Instant.fromEpochSeconds(epochSeconds)
+        return offsetDateTime.format { setDateTimeOffset(whole, timeZone.offsetAt(whole)) }
+    }
 }
+
+/** `platform` im Export: `android` oder `ios` (docs/03, D73). */
+internal expect val backupPlatform: String
 
 /**
  * Export und Import (F09). Der Import prüft die Datei vollständig, bevor er etwas ändert; dann werden die
