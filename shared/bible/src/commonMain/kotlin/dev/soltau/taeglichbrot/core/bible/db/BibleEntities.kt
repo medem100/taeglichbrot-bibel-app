@@ -8,7 +8,7 @@ import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 
 // Schema der schreibgeschützten Bibel-Datenbank (docs/03-datenmodell.md). Diese Entities sind die Quelle:
-// Room exportiert daraus core/bible/schemas/…/1.json, und :tools:bible-import legt die Tabellen mit genau diesem SQL an.
+// Room exportiert daraus shared/bible/schemas/…/1.json, und :tools:bible-import legt die Tabellen mit genau diesem SQL an.
 
 @Entity(tableName = "book")
 internal data class BookEntity(

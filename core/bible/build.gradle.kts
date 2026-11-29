@@ -3,7 +3,6 @@
 plugins {
     alias(libs.plugins.tb.android.library)
     alias(libs.plugins.tb.hilt)
-    alias(libs.plugins.androidx.room)
 }
 
 android {
@@ -17,17 +16,10 @@ kotlin {
     explicitApi()
 }
 
-// Das exportierte Schema ist die Vorlage für :tools:bible-import (docs/03-datenmodell.md, L8).
-room {
-    schemaDirectory("$projectDir/schemas")
-}
-
 dependencies {
-    api(project(":core:model"))
+    // Geteilte Bibel-Datenbank und Repository (D79). Die Assets (luther1912.db, Vers des Tages) liegen hier.
+    api(project(":shared:bible"))
     implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit4)
     testImplementation(libs.truth)
