@@ -13,6 +13,6 @@ Folie 5: »5 Minuten frei, einmal am Tag. Danach sperrt die App von selbst wiede
 
 ## Akzeptanzkriterien
 
-- [ ] Unit-Tests R13–R15 (inkl. Pause über Mitternacht).
-- [ ] Instrumentiert: Pause starten → gesperrte App 5 min frei (im Test über Fake-Clock auf 2 s verkürzbar) → danach Sperrbildschirm innerhalb von 5 s, auch ohne App-Wechsel.
-- [ ] Zweiter Versuch am selben Tag ist nicht möglich.
+- [x] Unit-Tests R13–R15 (inkl. Pause über Mitternacht). *(Nachweis: `DayAndLockRulesTest.R13_…`, `R14_…`, `R15_…`)*
+- [ ] Instrumentiert: Pause starten → gesperrte App 5 min frei (im Test über Fake-Clock auf 2 s verkürzbar) → danach Sperrbildschirm innerhalb von 5 s, auch ohne App-Wechsel. → manuell, `docs/testplan.md`
+- [x] Zweiter Versuch am selben Tag ist nicht möglich. *(Nachweis: `DayAndLockRulesTest.R13_…`, `LockScreenTest.usedPauseIsDisabledUntilTomorrow`)*

@@ -71,14 +71,24 @@ class LockEndToEndTest {
         Log.i(TAG, "Sperrbildschirm-Latenz: Median $median ms, Läufe $latencies")
         assertWithMessage("Median der Latenz laut Systemlog (ms)").that(median).isLessThan(maxLatencyMs())
 
-        // F03: Nicht gesperrte App → kein Sperrbildschirm, auch nicht mit Benachrichtigungsleiste.
+        // F03: Nicht gesperrte App → kein Sperrbildschirm, auch nicht mit Tastatur, Dialog oder Benachrichtigungsleiste.
         device.pressHome()
         launch(APP_B)
         assertThat(waitFor("Testapp B")).isTrue()
+        assertThat(appears(LOCK_TITLE)).isFalse()
+        device.wait(Until.findObject(By.text("Eingabe")), WAIT_MS)?.click() // Tastatur
+        device.waitForIdle()
+        assertThat(appears(LOCK_TITLE)).isFalse()
+        device.pressBack()
+        tap("Dialog zeigen")
+        assertThat(waitFor("OK")).isTrue()
+        assertThat(appears(LOCK_TITLE)).isFalse()
+        tap("OK")
         device.openNotification()
         device.waitForIdle()
         device.pressBack()
         assertThat(appears(LOCK_TITLE)).isFalse()
+        assertWithMessage("Testapp B bleibt vorne").that(waitFor("Dialog zeigen")).isTrue()
 
         // F08: Notfall-Pause → Testapp A ist frei.
         device.pressHome()
@@ -151,12 +161,18 @@ class LockEndToEndTest {
         device.pressBack() // Tastatur schließen (sie ist nach dem Tippen offen)
         device.waitForIdle()
         device.wait(Until.hasObject(By.text("Testapp A")), WAIT_MS)
-        val toggle = device.findObject(By.checkable(true).hasDescendant(By.text("Testapp A")))
-        if (toggle != null && !toggle.isChecked) toggle.click()
-        device.waitForIdle()
-        assertWithMessage("Testapp A angehakt")
-            .that(device.wait(Until.hasObject(By.checked(true).hasDescendant(By.text("Testapp A"))), WAIT_MS))
-            .isTrue()
+        val checked = By.checked(true).hasDescendant(By.text("Testapp A"))
+        // Mehrere Versuche: Direkt nach der Suche kann die Liste noch neu aufbauen und den ersten Klick verlieren.
+        repeat(ATTEMPTS) {
+            if (device.hasObject(checked)) return@repeat
+            try {
+                device.findObject(By.checkable(true).hasDescendant(By.text("Testapp A")))?.click()
+            } catch (_: StaleObjectException) {
+                // Liste wurde neu aufgebaut; im nächsten Versuch neu suchen.
+            }
+            device.wait(Until.hasObject(checked), WAIT_MS / ATTEMPTS)
+        }
+        assertWithMessage("Testapp A angehakt").that(device.wait(Until.hasObject(checked), WAIT_MS)).isTrue()
     }
 
     /**

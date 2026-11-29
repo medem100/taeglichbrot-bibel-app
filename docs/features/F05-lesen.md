@@ -30,10 +30,10 @@ Folie 6: »Du liest der Reihe nach durch die ganze Bibel. Wenn der Timer voll is
 
 ## Akzeptanzkriterien
 
-- [ ] R05: Timer läuft nur, solange die Ansicht sichtbar ist; App in den Hintergrund → Timer steht (UI-Test mit `ActivityScenario.moveToState`).
-- [ ] R06: Sitzung über Mitternacht zählt zum Starttag (Unit-Test mit Fake-Clock).
-- [ ] Ziel 1 Minute: nach 60 s Lesen erscheint der Banner und gesperrte Apps sind frei.
-- [ ] Kapitelende-Button wechselt korrekt, auch über Buchgrenzen (Maleachi 3 → Matthäus 1) und vom Ende zum Anfang (Offenbarung 22 → 1. Mose 1).
-- [ ] Nach Neustart der App öffnet die Ansicht am zuletzt sichtbaren Vers (±1 Vers).
-- [ ] Alle vier Schriftgrößen ändern nur den Bibeltext; bei 200 % System-Schrift wird nichts abgeschnitten.
-- [ ] Ganze Bibel ohne Netz lesbar (App hat keine INTERNET-Permission).
+- [ ] R05: Timer läuft nur, solange die Ansicht sichtbar ist; App in den Hintergrund → Timer steht (UI-Test mit `ActivityScenario.moveToState`). → manuell, `docs/testplan.md`
+- [x] R06: Sitzung über Mitternacht zählt zum Starttag (Unit-Test mit Fake-Clock). *(Nachweis: `ReadingRulesTest.R06_…`, `ReaderViewModelTest.R06_…`)*
+- [x] Ziel 1 Minute: nach 60 s Lesen erscheint der Banner und gesperrte Apps sind frei. *(Nachweis: `ReaderViewModelTest.goalOfOneMinuteShowsBannerAndEmitsEventAfterSixtySeconds`)*
+- [x] Kapitelende-Button wechselt korrekt, auch über Buchgrenzen (Maleachi 3 → Matthäus 1) und vom Ende zum Anfang (Offenbarung 22 → 1. Mose 1). *(Nachweis: `ChapterNavigationTest`, `ReaderViewModelTest.R24_R25_…`)*
+- [x] Nach Neustart der App öffnet die Ansicht am zuletzt sichtbaren Vers (±1 Vers). *(Nachweis: `ReaderViewModelTest.R23_R26_…`, `ProgressRepositoryTest.R23_…`)*
+- [ ] Alle vier Schriftgrößen ändern nur den Bibeltext; bei 200 % System-Schrift wird nichts abgeschnitten. → manuell, `docs/testplan.md`
+- [x] Ganze Bibel ohne Netz lesbar (App hat keine INTERNET-Permission). *(Nachweis: `ManifestPermissionsTest`, Bibel als Asset (`BibleDatabaseTest`))*

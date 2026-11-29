@@ -64,11 +64,20 @@ Manueller Testplan vor jedem Release (aus `docs/07-qualitaet.md`). Was automatis
 | F07 | Erscheinungsbild »System« folgt dem Systemwechsel live; Schriftgröße wirkt in der Lese-Ansicht | Einstellung »System«, Dunkelmodus in Android umschalten; Schriftgröße ändern und Kapitel öffnen |
 | F07 | Alle Einträge ≥ 56 dp, ganze Zeile antippbar, TalkBack liest Titel + Wert | TalkBack durch die Einstellungen; Accessibility Scanner |
 | F07 | »Im Browser öffnen« und »Link kopieren« beim Quellcode | Beides antippen; Link einfügen |
+| F02 | Liste mit 150 Apps in < 500 ms, Scrollen ohne Frames > 32 ms | Auf einem Gerät mit vielen Apps »Gesperrte Apps« öffnen; Macrobenchmark für die Liste fehlt noch |
+| F03 | Sperrbildschirm < 300 ms nach Öffnen der gesperrten App (Median) | Gerät: `adb logcat -s ActivityTaskManager` (START App → START LockActivity); CI prüft nur ≤ 1,5 s, unter API 29 ≤ 5,5 s (D55) |
+| F03 | Nach »Geschafft« öffnet die gesperrte App direkt | Gesperrte App öffnen, »Jetzt lesen«, Ziel 1 Minute lesen, Zurück-Link im Banner |
+| F03 | Service aus → Startseite zeigt binnen 1 s die Fehler-Karte | Bedienungshilfe in Android ausschalten, zurück zur App |
+| F04 | Alle drei Aktionen; Zurück wirkt wie »Zum Startbildschirm«; TalkBack-Reihenfolge; hell/dunkel abgenommen | Sperrbildschirm in beiden Modi, mit TalkBack durchwischen |
+| F05 | R05: App in den Hintergrund → Timer steht | Lesen, Home drücken, nach 30 s zurück: Timer hat nicht weitergezählt (Unit-Tests R05 vorhanden, UI-Test mit `moveToState` fehlt) |
+| F05 | Vier Schriftgrößen ändern nur den Bibeltext; 200 % System-Schrift schneidet nichts ab | Schriftgröße in den Einstellungen und in Android ändern |
+| F07 | Leseposition ändern wirkt auf Startseite und Lese-Ansicht | Leseposition auf Psalm 23 setzen, Startseite und »Jetzt lesen« prüfen |
+| F08 | Pausenende nach 5 min: Sperrbildschirm binnen 5 s ohne App-Wechsel | Pause starten, gesperrte App offen lassen (instrumentierter Test mit Fake-Clock fehlt) |
 | F09 | Export → App-Daten löschen → Import ergibt dieselbe Serie, Position und Einstellungen | Instrumentierter Test fehlt noch (im Projekt gibt es noch keinen androidx-Test-Runner, siehe M4-Zusammenfassung). Auf dem Gerät: exportieren, App-Daten löschen, Onboarding durchlaufen, importieren |
 | F09 | Auto Backup nach Gerätewechsel | `adb shell bmgr backupnow dev.soltau.taeglichbrot.debug`, App-Daten löschen, `adb shell bmgr restore …` |
 | F10 | Icon in allen Masken (Kreis, Squircle, Quadrat) vollständig, Themed Icon ab Android 13 | Launcher-Form wechseln; »Designsymbole« einschalten |
 | F10 | Splash: Ring füllt sich von 0° bis 250° um das stehende Korn; mit »Animationen entfernen« das Endbild | Kaltstart nach `adb shell am force-stop`, ggf. Bildschirmaufnahme |
-| F10 | Kaltstart bis erster Frame < 800 ms (Macrobenchmark `StartupBenchmark`) | Kommt mit T51 |
+| F10 | Kaltstart bis erster Frame < 800 ms (Macrobenchmark `StartupBenchmark`) | `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` auf einem Mittelklasse-Gerät (D51) |
 | Alle (T50) | Accessibility Scanner auf dem Gerät ohne Befund; TalkBack-Durchlauf; System-Schrift 200 %; Anzeigegröße groß | Auf der JVM prüfen die ATF-Regeln jeden Screen-Screenshot (D50); der Scanner-Durchlauf auf dem Gerät bleibt manuell |
 | T51 | Kaltstart < 800 ms und flüssiges Scrollen auf einem Mittelklasse-Gerät | `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` mit Gerät. Emulator (28.11.2026, API 37): Kaltstart Median 654 ms mit Baseline Profile, 726 ms ohne |
 | T52 | Release-Build mit R8 | Erledigt auf dem Emulator mit `benchmarkRelease` (minifiziert, Debug-Schlüssel): Onboarding, Startseite, Lese-Ansicht, Einstellungen, Lizenzen, Datenschutz, Export, Import. Gefunden und behoben: leere Lizenzliste (Resource Shrinking), Bedienungshilfe wurde nicht als »an« erkannt |

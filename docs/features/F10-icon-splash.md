@@ -24,6 +24,6 @@ Die Logo-Dateien liegen in `brand/` (siehe `brand/README.md`). Sie werden **nich
 
 ## Akzeptanzkriterien
 
-- [ ] Icon in allen Masken (Kreis, Squircle, Quadrat) vollständig sichtbar, Ring nicht beschnitten.
-- [ ] Themed Icon ab Android 13 zeigt das einfarbige Zeichen.
-- [ ] Kaltstart bis erster Frame der Startseite < 800 ms auf Mittelklasse-Gerät (Macrobenchmark `StartupBenchmark`).
+- [ ] Icon in allen Masken (Kreis, Squircle, Quadrat) vollständig sichtbar, Ring nicht beschnitten. → manuell, `docs/testplan.md`
+- [ ] Themed Icon ab Android 13 zeigt das einfarbige Zeichen. → manuell, `docs/testplan.md`
+- [ ] Kaltstart bis erster Frame der Startseite < 800 ms auf Mittelklasse-Gerät (Macrobenchmark `StartupBenchmark`). → manuell, `docs/testplan.md`

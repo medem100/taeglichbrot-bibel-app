@@ -36,8 +36,8 @@ Aus einer festen Liste `core/bible/src/main/assets/bible/verses_of_the_day.txt` 
 
 ## Akzeptanzkriterien
 
-- [ ] Alle drei Aktionen funktionieren; Zurück wirkt wie »Zum Startbildschirm«.
-- [ ] Restzeit stimmt mit dem Timer überein (Test mit 2 Min 10 s gelesen bei Ziel 5 → »Noch 3 Minuten lesen«).
-- [ ] Notfall-Pause-Button ist nach Benutzung bis Mitternacht deaktiviert.
-- [ ] TalkBack-Reihenfolge: App-Hinweis, Überschrift, Vers, Restzeit, Buttons.
-- [ ] Screenshot-Vergleich hell/dunkel manuell abgenommen (siehe `07-qualitaet.md`).
+- [ ] Alle drei Aktionen funktionieren; Zurück wirkt wie »Zum Startbildschirm«. → manuell, `docs/testplan.md`
+- [x] Restzeit stimmt mit dem Timer überein (Test mit 2 Min 10 s gelesen bei Ziel 5 → »Noch 3 Minuten lesen«). *(Nachweis: `LockScreenTest.progressTextAfterTwoMinutesTenSeconds`)*
+- [x] Notfall-Pause-Button ist nach Benutzung bis Mitternacht deaktiviert. *(Nachweis: `LockScreenTest.usedPauseIsDisabledUntilTomorrow`)*
+- [ ] TalkBack-Reihenfolge: App-Hinweis, Überschrift, Vers, Restzeit, Buttons. → manuell, `docs/testplan.md`
+- [ ] Screenshot-Vergleich hell/dunkel manuell abgenommen (siehe `07-qualitaet.md`). → manuell, `docs/testplan.md`

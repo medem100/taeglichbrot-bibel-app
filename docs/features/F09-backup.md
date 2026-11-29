@@ -21,6 +21,6 @@ Kein Konto, kein Server (Folie 9). Damit der Fortschritt einen Handywechsel übe
 
 ## Akzeptanzkriterien
 
-- [ ] Export → App-Daten löschen → Import ergibt dieselbe Serie, Position und Einstellungen (instrumentierter Test).
-- [ ] Import-Regeln aus `03-datenmodell.md` als Unit-Tests (Zusammenführen, Zukunftstage übernehmen, aber erst ab Erreichen zählen, Pakete filtern, Rekord-Maximum).
-- [ ] Kaputte Datei verändert nichts.
+- [ ] Export → App-Daten löschen → Import ergibt dieselbe Serie, Position und Einstellungen (instrumentierter Test). → manuell, `docs/testplan.md`
+- [x] Import-Regeln aus `03-datenmodell.md` als Unit-Tests (Zusammenführen, Zukunftstage übernehmen, aber erst ab Erreichen zählen, Pakete filtern, Rekord-Maximum). *(Nachweis: `BackupTest`, `ProgressRepositoryTest.importMerges…`)*
+- [x] Kaputte Datei verändert nichts. *(Nachweis: `BackupTest.brokenFilesAreRejectedBeforeAnythingChanges`)*

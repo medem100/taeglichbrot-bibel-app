@@ -51,9 +51,9 @@ Diese Regel liegt als reine Funktion `isSelectable(packageName, systemRoles)` in
 
 ## Akzeptanzkriterien
 
-- [ ] Mit 150 installierten Apps erscheint die Liste in < 500 ms (Pixel 6 oder vergleichbar), Scrollen ohne Ruckeln (keine Frames > 32 ms im Macrobenchmark).
-- [ ] Bekannte ablenkende Apps stehen oben, keine ist vorausgewählt.
-- [ ] Suche »insta« findet Instagram; »tik« findet TikTok; »yöu« findet nichts, »you« findet YouTube.
-- [ ] Ausgeschlossene Pakete erscheinen nie.
-- [ ] Deinstallierte Apps verschwinden aus `locked_packages` beim nächsten Öffnen der Liste und beim App-Start.
-- [ ] TalkBack liest »Instagram, Kontrollkästchen, nicht aktiviert«.
+- [ ] Mit 150 installierten Apps erscheint die Liste in < 500 ms (Pixel 6 oder vergleichbar), Scrollen ohne Ruckeln (keine Frames > 32 ms im Macrobenchmark). → manuell, `docs/testplan.md`
+- [x] Bekannte ablenkende Apps stehen oben, keine ist vorausgewählt. *(Nachweis: `AppsTest.distractingFirstNothingPreselectedAndSearchFilters`)*
+- [x] Suche »insta« findet Instagram; »tik« findet TikTok; »yöu« findet nichts, »you« findet YouTube. *(Nachweis: `AppSelectionTest.searchIgnoresCaseButNotUmlauts`)*
+- [x] Ausgeschlossene Pakete erscheinen nie. *(Nachweis: `AppSelectionTest.excludedPackagesAreNeverSelectable`)*
+- [x] Deinstallierte Apps verschwinden aus `locked_packages` beim nächsten Öffnen der Liste und beim App-Start. *(Nachweis: `AppsTest.toggleAppliesImmediatelyAndUninstalledAppsAreRemoved`, `LockedPackagesCleanupTest`, Aufruf in `TaeglichBrotApp`)*
+- [x] TalkBack liest »Instagram, Kontrollkästchen, nicht aktiviert«. *(Nachweis: `AppsTest.rowIsCheckboxForTalkBackAndScreenshot` (Semantik); TalkBack selbst: Testplan)*
