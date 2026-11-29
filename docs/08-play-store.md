@@ -62,7 +62,7 @@ Texte liegen in `fastlane/metadata/android/de-DE/` (F-Droid-kompatibel):
 - `full_description.txt` (≤ 4000 Zeichen)
 - `images/icon.png` 512 × 512, `images/featureGraphic.png` 1024 × 500 (Gold auf Waldgrün, Sekundärlogo + Slogan), `images/phoneScreenshots/` 4–8 Bilder (echte Screens aus der App, echte Verse, echte Zahlen; Reihenfolge wie die Folien: Sperrbildschirm, Lesen, Startseite, Einrichten, Einstellungen)
 
-Screenshots automatisiert erzeugen mit Roborazzi und Demo-Daten (Serie 8, Johannes 3). **Keine fremden Marken (P3):** Auf dem Sperrbildschirm und in der App-Auswahl stehen in Store-Bildern nur Fantasie-Apps mit neutralen Icons (z. B. »Feed«, »Clips«, »Chat« aus `:testapps:blocked`), nie Instagram, TikTok oder deren Logos. In der Beschreibung bleiben Markennamen nur beschreibend (»Apps wie Instagram«).
+Screenshots automatisiert erzeugen mit Roborazzi und Demo-Daten (Serie 8, Johannes 3): `StoreScreenshotTest` je Feature, neu aufnehmen mit `./gradlew recordRoborazziDebug --tests "*StoreScreenshotTest*"`. Feature-Grafik: `tools/store/feature-graphic.sh` (ffmpeg). **Keine fremden Marken (P3):** Auf dem Sperrbildschirm und in der App-Auswahl stehen in Store-Bildern nur Fantasie-Apps mit neutralen Icons (z. B. »Feed«, »Clips«, »Chat« aus `:testapps:blocked`), nie Instagram, TikTok oder deren Logos. In der Beschreibung bleiben Markennamen nur beschreibend (»Apps wie Instagram«).
 
 ## Ablauf bis zur Veröffentlichung
 

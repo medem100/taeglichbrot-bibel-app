@@ -54,7 +54,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 ## M6 · Release
 
 - [x] **T60 Release-Workflow + Fastlane** (`docs/09-release-ci.md`), Signierung über Secrets, Changelog `fastlane/metadata/android/de-DE/changelogs/10000.txt`.
-- [ ] **T61 Store-Grafiken**: Screenshots automatisiert mit Demo-Daten, Feature-Grafik, Icon 512 px (`docs/08-play-store.md`).
+- [x] **T61 Store-Grafiken**: Screenshots automatisiert mit Demo-Daten, Feature-Grafik, Icon 512 px (`docs/08-play-store.md`).
 - [ ] **T62 GitHub Pages** `site/` + `pages.yml`.
 - [ ] **T63 Abschluss-Check**: Alle Feature-Akzeptanzkriterien abgehakt, `TASKS.md` vollständig, Tag `v1.0.0` vorbereiten (nicht pushen ohne André).
 
