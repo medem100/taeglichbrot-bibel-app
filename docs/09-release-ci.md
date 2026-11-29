@@ -16,7 +16,7 @@
 `.github/workflows/ci.yml` – bei Pull Request und Push auf `main`:
 1. Checkout, JDK 17 (Temurin), Gradle-Cache (`gradle/actions/setup-gradle`).
 2. `./gradlew check assembleDebug`
-3. Instrumentierte Tests auf Emulator (`reactivecircus/android-emulator-runner`, API 34, `x86_64`, KVM aktivieren), `connectedDebugAndroidTest`.
+3. Instrumentierte Tests auf Emulator (`reactivecircus/android-emulator-runner`, API 26 und 34, `x86_64`, KVM aktivieren), `connectedDebugAndroidTest` – nur bei Pull Requests, nicht nach dem Merge auf `main` (D56).
 4. Testberichte als Artefakt.
 
 `.github/workflows/release.yml` – bei Tag `v*`:
