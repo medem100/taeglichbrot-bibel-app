@@ -1,0 +1,74 @@
+# Projektseite, Impressum und Datenschutz (docs/09-release-ci.md, D54). Solange dieses Repo privat ist, liefert das
+# öffentliche Repo medem100/impressum die Seite über GitHub Pages aus (Jekyll, Branch main). Dieser Workflow spiegelt
+# site/ dorthin und legt die Logos aus brand/ unverändert unter assets/ ab. Quelle bleibt site/ (D20, D46).
+#
+# Einmalig (André): Deploy-Key mit Schreibrecht im Repo medem100/impressum anlegen, den privaten Schlüssel hier als
+# Secret IMPRESSUM_DEPLOY_KEY hinterlegen, im Repo impressum Pages aus »main / (root)« einschalten.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'brand/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: site/ nach medem100/impressum
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Deploy-Key vorhanden?
+        id: key
+        env:
+          KEY: ${{ secrets.IMPRESSUM_DEPLOY_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::notice::Secret IMPRESSUM_DEPLOY_KEY fehlt – Seite wird nicht veröffentlicht (siehe Kopf von pages.yml)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.ready == 'true'
+        with:
+          path: source
+
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.ready == 'true'
+        with:
+          repository: medem100/impressum
+          ssh-key: ${{ secrets.IMPRESSUM_DEPLOY_KEY }}
+          path: public
+
+      - name: Spiegeln
+        if: steps.key.outputs.ready == 'true'
+        run: |
+          rsync -a --delete --exclude .git --exclude CNAME --exclude assets/ source/site/ public/
+          rm -rf public/assets && mkdir -p public/assets
+          cp source/brand/1-Primaerlogo/taeglich-brot-primaer-plakette.svg public/assets/logo.svg
+          cp source/brand/4-Mikro/favicon.svg source/brand/4-Mikro/favicon.ico \
+             source/brand/4-Mikro/apple-touch-icon-180.png public/assets/
+          cp source/brand/LICENSE public/assets/LOGO-LICENSE.txt
+
+      - name: Veröffentlichen
+        if: steps.key.outputs.ready == 'true'
+        working-directory: public
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+          else
+            git commit -m "Seite aktualisiert (Quelle: site/ @ ${GITHUB_SHA::7})"
+            git push
+          fi

@@ -2,6 +2,8 @@
 title: Täglich Brot
 ---
 
+![Täglich Brot]({{ '/assets/logo.svg' | relative_url }}){: width="320" }
+
 # Täglich Brot
 
 **Was wirklich satt macht.**

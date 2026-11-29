@@ -55,7 +55,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 - [x] **T60 Release-Workflow + Fastlane** (`docs/09-release-ci.md`), Signierung über Secrets, Changelog `fastlane/metadata/android/de-DE/changelogs/10000.txt`.
 - [x] **T61 Store-Grafiken**: Screenshots automatisiert mit Demo-Daten, Feature-Grafik, Icon 512 px (`docs/08-play-store.md`).
-- [ ] **T62 GitHub Pages** `site/` + `pages.yml`.
+- [x] **T62 GitHub Pages** `site/` + `pages.yml`.
 - [ ] **T63 Abschluss-Check**: Alle Feature-Akzeptanzkriterien abgehakt, `TASKS.md` vollständig, Tag `v1.0.0` vorbereiten (nicht pushen ohne André).
 
 ## Für André (außerhalb von Claude Code)
@@ -63,6 +63,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 - [ ] Leeres GitHub-Repo anlegen, Spec hineinlegen, Pages aktivieren.
 - [x] Logo-Paket (`Taeglich-Brot-Logo.zip` aus dem Design System) nach `brand/` entpacken.
 - [ ] Impressum-Angaben in `site/impressum.md` eintragen.
+- [ ] Projektseite (D54): im Repo `medem100/impressum` einen Deploy-Key mit Schreibrecht anlegen, den privaten Schlüssel hier als Secret `IMPRESSUM_DEPLOY_KEY` hinterlegen, `Pages`-Workflow einmal von Hand starten, dann im Repo `impressum` Pages aus `main` / `(root)` einschalten.
 - [ ] Play-Entwicklerkonto anlegen, Upload-Keystore erzeugen, Secrets in GitHub eintragen.
 - [ ] 20–25 Tester für den geschlossenen Test organisieren (Jugendkreis; mindestens 12 müssen 14 Tage am Stück eingetragen bleiben und die App wirklich nutzen).
 - [ ] Zielgruppe in der Play Console: 13+ (D38). Länder: DE, AT, CH (D37).
