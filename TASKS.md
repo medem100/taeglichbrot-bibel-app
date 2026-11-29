@@ -62,7 +62,7 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 - [ ] Leeres GitHub-Repo anlegen, Spec hineinlegen, Pages aktivieren.
 - [x] Logo-Paket (`Taeglich-Brot-Logo.zip` aus dem Design System) nach `brand/` entpacken.
-- [ ] Impressum-Angaben in `site/impressum.md` eintragen.
+- [x] Impressum-Angaben in `site/impressum.md` eintragen.
 - [ ] Projektseite (D54): im Repo `medem100/impressum` einen Deploy-Key mit Schreibrecht anlegen, den privaten Schlüssel hier als Secret `IMPRESSUM_DEPLOY_KEY` hinterlegen, `Pages`-Workflow einmal von Hand starten, dann im Repo `impressum` Pages aus `main` / `(root)` einschalten.
 - [ ] Play-Entwicklerkonto anlegen, Upload-Keystore erzeugen, Secrets in GitHub eintragen.
 - [ ] 20–25 Tester für den geschlossenen Test organisieren (Jugendkreis; mindestens 12 müssen 14 Tage am Stück eingetragen bleiben und die App wirklich nutzen).

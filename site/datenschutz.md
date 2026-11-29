@@ -5,7 +5,7 @@ permalink: /datenschutz/
 
 # Datenschutzerklärung für die App »Täglich Brot«
 
-Stand: [DATUM EINSETZEN]
+Stand: 29. November 2026
 
 ## Kurz gesagt
 
@@ -13,7 +13,7 @@ Täglich Brot erhebt keine personenbezogenen Daten. Alles, was die App speichert
 
 ## Verantwortlicher
 
-[NAME, ANSCHRIFT, E-MAIL – wie im Impressum]
+André Soltau, Straßburger Str. 18, 21423 Winsen (Luhe), Deutschland. E-Mail: entwicklung@soltau.dev
 
 ## Welche Daten die App auf deinem Gerät speichert
 
