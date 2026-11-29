@@ -80,4 +80,5 @@ Festgelegt am 28.11.2026 mit dem Product Owner (André). Status »fest« heißt:
 | D74 | Kein Netz auf iOS | Kein Netzwerkcode; CI prüft die Binaries per `nm` auf Netzwerk-Symbole und `Info.plist` auf ATS-Ausnahmen | fest |
 | D75 | iOS-Release | fastlane `match` (privates Zertifikats-Repo) + App-Store-Connect-API-Schlüssel, Tag `ios-v*` → TestFlight. Ohne Distribution-Entitlement Variante `NoLock` | vorläufig |
 | D76 | Öffentliches Repo | Das Code-Repo wird öffentlich (nach Geheimnis-Prüfung der ganzen Historie). GitHub Pages kommt wieder aus `site/` im Code-Repo; ersetzt D54. URLs in App, Store-Einträgen und `site/` werden angepasst | fest |
-| D77 | Android-Release und KMP | Der KMP-Umbau (I1) kommt vor dem Tag `v1.0.0`; Android wird danach mit dem geteilten Code veröffentlicht | fest |
+| D77 | Android-Release und KMP | Android wird unabhängig von iOS veröffentlicht: `v1.0.0` kann jederzeit von `main` getaggt werden, ohne KMP-Umbau. Der KMP-Umbau (I1) lebt im Branch `ios` (D78) und kommt erst mit dessen Merge nach `main` | fest |
+| D78 | iOS-Branch | Alles zu iOS (inkl. KMP-Umbau) im langlebigen Branch `ios`; `task/Ixx`-PRs gehen nach `ios`, `main` wird regelmäßig nach `ios` gemergt, nie umgekehrt bis zu Andrés Freigabe (frühestens Ende I4). Ausnahme: I01/I02 gehen nach `main`. Details in `docs/10-ios.md`, »Branches« | fest |

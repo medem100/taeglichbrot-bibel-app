@@ -60,13 +60,13 @@ Von oben nach unten abarbeiten. Jede Aufgabe: Akzeptanzkriterien erfüllen, `./g
 
 # iOS (Schritt 2)
 
-Spec: `docs/10-ios.md`, Entscheidungen D57–D77. Ablauf wie bei Android: ein Branch `task/Ixx` und ein PR pro Aufgabe (kleine zusammengehörige Aufgaben teilen sich einen PR, D56). Fertig heißt `./gradlew check` lokal grün **und** alle CI-Jobs grün (auch der macOS-Job `ios`). Halt nach jedem Meilenstein mit Zusammenfassung; statt einer Debug-APK nennt sie den TestFlight-Build, den André installieren soll. Aufgaben mit ⏳ warten auf einen Schritt von André (Abschnitt »Für André · iOS«); bis dahin mit der nächsten freien Aufgabe weitermachen.
+Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branch `ios`, nicht auf `main`** (D78, `docs/10-ios.md` → »Branches«); Ausnahme I01/I02. Ablauf wie bei Android: ein Branch `task/Ixx` von `ios` und ein PR nach `ios` pro Aufgabe (kleine zusammengehörige Aufgaben teilen sich einen PR, D56). Fertig heißt `./gradlew check` lokal grün **und** alle CI-Jobs grün (auch der macOS-Job `ios`). Halt nach jedem Meilenstein mit Zusammenfassung; statt einer Debug-APK nennt sie den TestFlight-Build, den André installieren soll. Aufgaben mit ⏳ warten auf einen Schritt von André (Abschnitt »Für André · iOS«); bis dahin mit der nächsten freien Aufgabe weitermachen.
 
 ## I0 · Vorbereitung
 
-- [x] **I00 Plan**: `docs/10-ios.md`, D57–D77, diese Aufgabenliste, iOS-Abschnitt in `CLAUDE.md`.
-- [ ] **I01 Repo veröffentlichen vorbereiten**: ganze Git-Historie auf Geheimnisse prüfen (gitleaks als einmaliges Werkzeug, nicht im Build), prüfen, dass keine Keystores, `local.properties`, ZIPs oder Design-System-Dateien ohne Lizenz eingecheckt sind; Befund in den PR. Danach schaltet André das Repo öffentlich (D76).
-- [ ] **I02 Pages zurück ins Code-Repo** (D76): `pages.yml` veröffentlicht `site/` mit `actions/deploy-pages` aus diesem Repo; Projekt-, Impressum- und Datenschutz-URLs in `site/`, F07-Links, `docs/08-play-store.md` und Fastlane-Metadaten anpassen; D54-Spiegelung entfernen. ⏳ Repo öffentlich.
+- [x] **I00 Plan**: `docs/10-ios.md`, D57–D78, diese Aufgabenliste, iOS-Abschnitt in `CLAUDE.md`, Branch `ios`, CI auch für `ios`.
+- [ ] **I01 Repo veröffentlichen vorbereiten**: ganze Git-Historie auf Geheimnisse prüfen (gitleaks als einmaliges Werkzeug, nicht im Build), prüfen, dass keine Keystores, `local.properties`, ZIPs oder Design-System-Dateien ohne Lizenz eingecheckt sind; Befund in den PR (nach `main`). Danach schaltet André das Repo öffentlich (D76).
+- [ ] **I02 Pages zurück ins Code-Repo** (D76): `pages.yml` veröffentlicht `site/` mit `actions/deploy-pages` aus diesem Repo; Projekt-, Impressum- und Datenschutz-URLs in `site/`, F07-Links, `docs/08-play-store.md` und Fastlane-Metadaten anpassen; D54-Spiegelung entfernen. PR nach `main`, danach `main` → `ios` mergen. ⏳ Repo öffentlich.
 
 ## I1 · Geteilter Code (KMP), Android bleibt grün
 
@@ -74,7 +74,7 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D77. Ablauf wie bei Android: ein Br
 - [ ] **I11 `:core:model` + `:core:domain` nach KMP**: Quellen nach `commonMain`, Tests nach `commonTest` (Truth → `kotlin.test`, wo Truth nicht multiplatform ist). Regel-IDs in den Testnamen bleiben, 100 % Abdeckung bleibt. `LockState` plattformneutral (`hasLockedApps` statt `lockedPackages`, `docs/10-ios.md`).
 - [ ] **I12 `:core:data` nach KMP**: Room-Datenbank, DAOs, DataStore, Repositories, `LockStateHolder`, Backup nach `commonMain`; AlarmManager, Receiver, `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup` und Paketnamen nach `androidMain`. Hilt-Bindungen nur in `androidMain`/`:app`. Schema-Version und Migrationen unverändert, Schema-Export identisch (Test). Tests nach `commonTest` mit `BundledSQLiteDriver`.
 - [ ] **I13 `:core:bible` nach KMP**: Room-DB und `BibleRepository` in `commonMain`, Öffnen der Datei je Plattform (`createFromAsset` / `createFromFile`), Vers des Tages in `commonMain`.
-- [ ] **I14 Android-Regression**: alle Unit-, Screenshot-, instrumentierten und End-to-End-Tests unverändert grün, Release-Build mit R8 (Keep-Regeln für Room KMP/Bundled-SQLite) durchgetestet, Baseline Profile neu erzeugt, APK-Größe vorher/nachher im PR. Danach kann `v1.0.0` getaggt werden (D77, nur mit Andrés Okay).
+- [ ] **I14 Android-Regression**: alle Unit-, Screenshot-, instrumentierten und End-to-End-Tests unverändert grün, Release-Build mit R8 (Keep-Regeln für Room KMP/Bundled-SQLite) durchgetestet, Baseline Profile neu erzeugt, APK-Größe vorher/nachher im PR. `v1.0.0` wird davon unabhängig von `main` getaggt (D77).
 - [ ] **I15 CI-Job `ios` (Teil 1)**: macOS-Runner, `./gradlew iosSimulatorArm64Test` für alle KMP-Module, Pfadfilter wie in `docs/10-ios.md`, Timeout 45 min.
 - [ ] **I16 `:shared:ios`**: XCFramework `TbShared` (statisch, Release + Debug), SKIE oder Wrapper (D62), `IosGraph` als Swift-Fassade (Pfade in Application Support, Bibel-DB aus dem Bundle, `AppClock`, `ElapsedTimeSource`). Kotlin-Test in `iosTest`, der den Graphen startet und einen Tag schafft.
 
@@ -121,6 +121,7 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D77. Ablauf wie bei Android: ein Br
 - [ ] **I61 Screenshots 6,9 Zoll** automatisiert mit Demo-Daten (UI-Test), Shield-Screenshot als »Manuell offen« für André.
 - [ ] **I62 Release-Lane** `ios release` (Upload von Metadaten und Build zur Prüfung, kein automatisches Veröffentlichen), Changelog.
 - [ ] **I63 Abschluss-Check iOS**: alle iOS-Kriterien abgehakt oder im Testplan, `TASKS.md` vollständig, Tag `ios-v1.0.0` vorbereiten (nicht pushen ohne André).
+- [ ] **I64 `ios` nach `main`** (D78): nur nach Andrés ausdrücklicher Freigabe (frühestens nach I4). Vorher `main` → `ios` mergen, im PR `ios` → `main` alle Android-Tests, instrumentierten Tests und den Release-Build grün; danach arbeiten Android und iOS gemeinsam auf `main`, `ios` wird eingefroren.
 
 ## Für André (außerhalb von Claude Code)
 
@@ -148,3 +149,4 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D77. Ablauf wie bei Android: ein Br
 - [ ] Nach I01: das Code-Repo öffentlich schalten (Settings → General → Danger Zone) und Pages auf »GitHub Actions« stellen; nach I02 in der Play Console die neue Datenschutz-URL eintragen.
 - [ ] Auf dem iPhone die TestFlight-App installieren; nach jedem iOS-Meilenstein den genannten Build testen und Claude Code das Okay geben.
 - [ ] App-Icon (I25) freigeben, Shield-Screenshot (I61) auf dem iPhone aufnehmen.
+- [ ] Entscheiden, wann `ios` nach `main` darf (I64, frühestens nach I4). Bis dahin bleibt Android auf `main` unabhängig.
