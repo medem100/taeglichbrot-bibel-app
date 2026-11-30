@@ -14,6 +14,7 @@ import org.gradle.api.Project
 import org.gradle.api.plugins.ExtensionAware
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 /**
  * Kotlin-Multiplatform-Modul mit Android-Ziel (D59, D79, docs/10-ios.md): `android` statt `jvm`, dazu
@@ -38,6 +39,10 @@ class KotlinMultiplatformAndroidConventionPlugin : Plugin<Project> {
                 allWarningsAsErrors.set(true)
                 // Room KMP erzeugt ein actual object (AppDatabaseConstructor).
                 freeCompilerArgs.add("-Xexpect-actual-classes")
+            }
+            // Room auf iOS nutzt das System-SQLite (NativeSQLiteDriver, D59): jede iOS-Binärdatei linkt libsqlite3.
+            targets.withType(KotlinNativeTarget::class.java).configureEach {
+                binaries.all { linkerOpts("-lsqlite3") }
             }
             sourceSets.getByName("commonTest").dependencies {
                 implementation(libs.lib("kotlin-test"))

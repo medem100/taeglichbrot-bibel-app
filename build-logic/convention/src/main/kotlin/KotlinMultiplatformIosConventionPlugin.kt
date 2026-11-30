@@ -8,6 +8,7 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 
 /**
  * Kotlin-Multiplatform-Modul nur für iOS (`iosArm64`, `iosSimulatorArm64`), z. B. :shared:ios mit dem XCFramework
@@ -22,6 +23,10 @@ class KotlinMultiplatformIosConventionPlugin : Plugin<Project> {
             compilerOptions {
                 allWarningsAsErrors.set(true)
                 freeCompilerArgs.add("-Xexpect-actual-classes")
+            }
+            // Room auf iOS nutzt das System-SQLite (NativeSQLiteDriver, D59): jede iOS-Binärdatei linkt libsqlite3.
+            targets.withType(KotlinNativeTarget::class.java).configureEach {
+                binaries.all { linkerOpts("-lsqlite3") }
             }
             sourceSets.getByName("commonTest").dependencies {
                 implementation(libs.lib("kotlin-test"))
