@@ -35,7 +35,7 @@ Alles zu iOS lebt zunächst im langlebigen Branch `ios`. `main` bleibt die reine
 | --- | --- | --- | --- |
 | `:core:model` | alles | – | – |
 | `:core:domain` | alles (Regeln R01–R26) | – | – |
-| `:shared:data` (+ `:core:data` für Android) | Room `app.db` (Room KMP; Android wie bisher über das System-SQLite, iOS `NativeSQLiteDriver` mit dem System-SQLite von iOS), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
+| `:shared:data` (+ `:core:data` für Android) | Room `app.db` (Room KMP; Android wie bisher über das System-SQLite, iOS `BundledSQLiteDriver` mit mitgeliefertem SQLite, D80), DataStore `settings` (KMP, Okio-Pfad), Repositories, `LockStateHolder`, Backup (Export/Import, Merge-Regeln) | `DayRolloverScheduler` (AlarmManager), `AccessibilityStatus`, `SystemRestrictions`, `LockedPackagesCleanup`, Dateipfade über `Context` | Dateipfade (Application Support), `ElapsedTimeSource` über `systemUptime`, Tageswechsel-Auslöser (Benachrichtigungen des Systems, siehe »Tageswechsel«) |
 | `:shared:bible` (+ `:core:bible` für Android) | Room-DB `luther1912.db` (nur lesen), `BibleRepository`, Vers des Tages | `createFromAsset` | `createFromFile` aus dem App-Bundle (kopiert nach Application Support, vom Backup ausgenommen) |
 
 Regeln:
@@ -48,7 +48,7 @@ Regeln:
 ### Brücke zu Swift (`:shared:ios`)
 
 - Neues Modul `:shared:ios` (nur iOS-Ziele), exportiert `:core:model`, `:core:domain`, `:core:data`, `:core:bible` als ein statisches XCFramework `TbShared`.
-- SKIE (Touchlab, Apache 2.0) macht `Flow` zu `AsyncSequence` und `suspend` zu `async` (D62). Unterstützt SKIE die Kotlin-Version im Version Catalog nicht, wird Kotlin nicht zurückgedreht; stattdessen schreibt `:shared:ios` kleine Wrapper (`watch(flow, callback): Closeable`, Callback-Varianten der `suspend`-Funktionen) und SKIE fällt weg. Eintrag in `01-entscheidungen.md`.
+- Flows kommen über `IosGraph.watch(flow) { wert in … }` nach Swift (Callback auf dem Main-Thread, Ende mit `Watch.cancel()`), `suspend`-Funktionen ruft Swift mit `await` auf (eingebauter Export von Kotlin/Native). Kein SKIE (D62).
 - Die Swift-Seite sieht nur eine schmale Fassade (`TbShared.graph.settings`, `.progress`, `.bible`, `.lockState`, `.backup`, `.clock`), keine Room-DAOs.
 
 ### iOS-App (`ios/`)
@@ -71,7 +71,7 @@ ios/
 
 - Swift (aktuelle stabile Version mit Xcode-Release), SwiftUI, `@Observable`-ViewModels, `NavigationStack` mit typsicheren Routen. Abhängigkeitsrichtung wie Android: Features hängen nicht voneinander ab.
 - **Die Erweiterungen linken `TbShared` nicht.** Sie haben enge Speichergrenzen (DeviceActivityMonitor wenige MB). Sie lesen nur `LockShared` und die App-Group-Daten (siehe »Sperre«).
-- Swift-Abhängigkeiten (Swift Package Manager): nur `swift-snapshot-testing` (MIT, nur Test-Target, D64). Sonst nichts außer Apple-Frameworks und `TbShared`.
+- Swift-Abhängigkeiten (Swift Package Manager): nur `swift-snapshot-testing` (MIT, nur Test-Target, D64). Sonst nichts außer Apple-Frameworks und `TbShared`. SQLite bringt `TbShared` selbst mit (D80).
 - Jede Swift-Datei beginnt mit dem MPL-Kopf als `//`-Kommentar; SwiftLint (`file_header`) prüft das (D65).
 
 ### Generierte Ressourcen (D66)
@@ -147,7 +147,7 @@ Nur `FamilyActivityPicker`, keine Liste »Oft ablenkend« (D22 gilt nicht). Die 
 
 - F05: Timer zählt nur bei `scenePhase == .active` (R05). Monotone Zeit über `ElapsedTimeSource` (iOS: `ProcessInfo.systemUptime`). Speichern alle 5 s und bei `.inactive` (R06a). Alle anderen Regeln unverändert aus `:core:domain`.
 - F06: Alle Zustände wie Android; »Bedienungshilfe aus« heißt auf iOS »Bildschirmzeit nicht erlaubt« (RI05).
-- F07: Wie Android ohne die Android-Hinweise. Lizenzliste aus einer generierten Datei (Kotlin-Bibliotheken aus AboutLibraries-Export, SKIE, Schriften, Material Symbols, Luther 1912). Datenschutz zeigt dieselbe `site/datenschutz.md` (D46).
+- F07: Wie Android ohne die Android-Hinweise. Lizenzliste aus einer generierten Datei (Kotlin-Bibliotheken aus AboutLibraries-Export, SQLite, Schriften, Material Symbols, Luther 1912). Datenschutz zeigt dieselbe `site/datenschutz.md` (D46).
 - F09: iOS sichert die App-Daten über das normale iCloud-/Geräte-Backup. Zusätzlich Export/Import als JSON über die Dateien-App (`fileExporter`/`fileImporter`), gleiches Format wie Android mit `platform: "ios"` und ohne `lockedPackages`. Ein Android-Export lässt sich auf dem iPhone importieren und umgekehrt; gesperrte Apps werden nie übertragen (D73).
 
 ### Tageswechsel auf iOS

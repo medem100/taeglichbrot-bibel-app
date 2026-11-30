@@ -174,7 +174,8 @@ public class BackupRepository(
             BackupData(
                 exportedAt = clock.now(),
                 lockEnabled = s.lockEnabled,
-                lockedPackages = s.lockedPackages,
+                // Paketnamen gibt es nur auf Android; ein iOS-Export lässt das Feld weg (docs/03, D73).
+                lockedPackages = s.lockedPackages.takeIf { backupPlatform == "android" },
                 goalMinutes = s.goalMinutes,
                 fontStep = s.fontStep,
                 theme = s.theme,

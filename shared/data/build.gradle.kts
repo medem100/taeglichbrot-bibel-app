@@ -27,6 +27,10 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.datastore.preferences)
         }
+        iosMain.dependencies {
+            implementation(libs.androidx.sqlite.bundled)
+            implementation(libs.okio)
+        }
         getByName("androidHostTest").dependencies {
             implementation(libs.junit4)
             implementation(libs.truth)

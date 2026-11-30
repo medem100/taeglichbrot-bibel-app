@@ -1,0 +1,87 @@
+# iOS-Teil der CI (docs/10-ios.md, D58): Alles, was Xcode oder Kotlin/Native für iOS braucht, läuft hier auf macOS.
+# I15/I16: KMP-Module für iOS kompilieren, ihre Tests im iOS-Simulator ausführen und das XCFramework TbShared bauen. Ab I21 kommen XcodeGen, SwiftLint und
+# xcodebuild dazu. Nur bei Änderungen, die iOS betreffen können.
+name: iOS
+
+on:
+  pull_request:
+    paths:
+      - 'core/model/**'
+      - 'core/domain/**'
+      - 'shared/**'
+      - 'ios/**'
+      - 'tools/ios-resources/**'
+      - 'design/**'
+      - 'build-logic/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/ios.yml'
+  push:
+    branches: [ios]
+    paths:
+      - 'core/model/**'
+      - 'core/domain/**'
+      - 'shared/**'
+      - 'ios/**'
+      - 'tools/ios-resources/**'
+      - 'design/**'
+      - 'build-logic/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kmp:
+    name: KMP für iOS (Simulator-Tests)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            17
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - uses: actions/cache@v5
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - name: iOS-Ziele bauen und im Simulator testen
+        run: >
+          ./gradlew --continue
+          :core:model:iosSimulatorArm64Test
+          :core:domain:iosSimulatorArm64Test
+          :shared:data:iosSimulatorArm64Test
+          :shared:bible:iosSimulatorArm64Test
+          :shared:ios:iosSimulatorArm64Test
+          :core:model:compileKotlinIosArm64
+          :core:domain:compileKotlinIosArm64
+          :shared:data:compileKotlinIosArm64
+          :shared:bible:compileKotlinIosArm64
+          :shared:ios:assembleTbSharedXCFramework
+
+      - name: Berichte
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-ios-kmp
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
+          if-no-files-found: ignore
