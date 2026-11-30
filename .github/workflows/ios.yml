@@ -1,5 +1,5 @@
 # iOS-Teil der CI (docs/10-ios.md, D58): Alles, was Xcode oder Kotlin/Native für iOS braucht, läuft hier auf macOS.
-# I15: KMP-Module für iOS kompilieren und ihre Tests im iOS-Simulator ausführen. Ab I21 kommen XcodeGen, SwiftLint und
+# I15/I16: KMP-Module für iOS kompilieren, ihre Tests im iOS-Simulator ausführen und das XCFramework TbShared bauen. Ab I21 kommen XcodeGen, SwiftLint und
 # xcodebuild dazu. Nur bei Änderungen, die iOS betreffen können.
 name: iOS
 
@@ -69,10 +69,12 @@ jobs:
           :core:domain:iosSimulatorArm64Test
           :shared:data:iosSimulatorArm64Test
           :shared:bible:iosSimulatorArm64Test
+          :shared:ios:iosSimulatorArm64Test
           :core:model:compileKotlinIosArm64
           :core:domain:compileKotlinIosArm64
           :shared:data:compileKotlinIosArm64
           :shared:bible:compileKotlinIosArm64
+          :shared:ios:assembleTbSharedXCFramework
 
       - name: Berichte
         if: always()

@@ -50,6 +50,10 @@ gradlePlugin {
             id = "tb.kotlin.multiplatform.android"
             implementationClass = "KotlinMultiplatformAndroidConventionPlugin"
         }
+        register("kotlinMultiplatformIos") {
+            id = "tb.kotlin.multiplatform.ios"
+            implementationClass = "KotlinMultiplatformIosConventionPlugin"
+        }
         register("compose") {
             id = "tb.compose"
             implementationClass = "ComposeConventionPlugin"
