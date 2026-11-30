@@ -8,8 +8,8 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import dev.soltau.taeglichbrot.core.data.db.AppDatabase
-import kotlinx.coroutines.Dispatchers
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import okio.Path.Companion.toPath
 import platform.Foundation.NSFileManager
