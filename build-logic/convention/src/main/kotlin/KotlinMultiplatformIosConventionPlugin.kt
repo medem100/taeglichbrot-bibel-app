@@ -25,8 +25,9 @@ class KotlinMultiplatformIosConventionPlugin : Plugin<Project> {
                 freeCompilerArgs.add("-Xexpect-actual-classes")
             }
             // Room auf iOS nutzt das System-SQLite (NativeSQLiteDriver, D59): jede iOS-Binärdatei linkt libsqlite3.
+            // sqlite3_load_extension fehlt im iOS-SQLite; der Treiber verweist darauf, ruft es aber nie auf.
             targets.withType(KotlinNativeTarget::class.java).configureEach {
-                binaries.all { linkerOpts("-lsqlite3") }
+                binaries.all { linkerOpts("-lsqlite3", "-Wl,-U,_sqlite3_load_extension") }
             }
             sourceSets.getByName("commonTest").dependencies {
                 implementation(libs.lib("kotlin-test"))
