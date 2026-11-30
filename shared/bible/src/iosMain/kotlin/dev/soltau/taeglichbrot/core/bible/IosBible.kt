@@ -3,7 +3,7 @@
 package dev.soltau.taeglichbrot.core.bible
 
 import androidx.room.Room
-import androidx.sqlite.driver.NativeSQLiteDriver
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import dev.soltau.taeglichbrot.core.bible.db.BibleDatabase
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.Dispatchers
@@ -32,7 +32,7 @@ public object IosBible {
         val refs = parseVerseRefs(versesOfTheDay)
         return RoomBibleRepository(
             dao = Room.databaseBuilder<BibleDatabase>(name = target)
-                .setDriver(NativeSQLiteDriver())
+                .setDriver(BundledSQLiteDriver())
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build()
                 .dao(),

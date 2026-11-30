@@ -21,7 +21,7 @@ kotlin {
             implementation(libs.androidx.room.runtime)
         }
         iosMain.dependencies {
-            implementation(libs.androidx.sqlite.framework)
+            implementation(libs.androidx.sqlite.bundled)
         }
         getByName("androidHostTest").dependencies {
             implementation(libs.junit4)

@@ -6,7 +6,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
-import androidx.sqlite.driver.NativeSQLiteDriver
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import dev.soltau.taeglichbrot.core.data.db.AppDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -14,7 +14,7 @@ import okio.Path.Companion.toPath
 
 /**
  * Speicherorte auf iOS (docs/10-ios.md): alles unter [directory] (Application Support der App), wie auf Android
- * `datastore/<name>.preferences_pb` und `app.db`. Room nutzt das System-SQLite von iOS (`NativeSQLiteDriver`, D59).
+ * `datastore/<name>.preferences_pb` und `app.db`. Room nutzt das mitgelieferte SQLite (`BundledSQLiteDriver`, D80).
  * iCloud-/Geräte-Backup sichert den Ordner automatisch (D73).
  */
 public object IosStorage {
@@ -26,7 +26,7 @@ public object IosStorage {
 
     public fun progressRepository(directory: String): ProgressRepository = RoomProgressRepository(
         Room.databaseBuilder<AppDatabase>(name = "$directory/${StorageFiles.APP_DB}")
-            .setDriver(NativeSQLiteDriver())
+            .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
             .build(),
     )
