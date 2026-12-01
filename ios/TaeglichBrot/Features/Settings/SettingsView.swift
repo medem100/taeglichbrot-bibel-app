@@ -108,8 +108,8 @@ struct SettingsView: View {
                 .padding(.horizontal, TbSpace.space4)
             TbListItem(
                 headline: L10n.setPosition,
-                trailing: L10n.chapterTitle(snapshot.positionBookName, Int(snapshot.positionChapter)),
                 icon: .bookmark,
+                trailing: L10n.chapterTitle(snapshot.positionBookName, Int(snapshot.positionChapter)),
                 showChevron: true
             ) { showChooser = true }
             TbListHeader(text: L10n.setTheme)
