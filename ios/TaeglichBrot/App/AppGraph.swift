@@ -19,10 +19,15 @@ final class AppGraph {
     }
 
     /// Echte Speicherorte: Application Support der App, Bibel aus dem App-Bundle. Mit `-uiTestFakeLock` (UI-Tests)
-    /// läuft die Sperre über `FakeLockController`.
+    /// läuft die Sperre über `FakeLockController`, `-uiTestReset` löscht vorher alle Daten.
     static func live(bundle: Bundle = .main, arguments: [String] = ProcessInfo.processInfo.arguments) -> AppGraph {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let directory = support.appendingPathComponent("TaeglichBrot", isDirectory: true)
+        if arguments.contains("-uiTestReset") {
+            // UI-Tests beginnen mit einer frischen Installation (Onboarding, Ziel, Serie).
+            try? FileManager.default.removeItem(at: directory)
+            LockStore().snapshot = nil
+        }
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let bible = bundle.path(forResource: "luther1912", ofType: "db", inDirectory: "Bundled/Bible") ?? ""
         let versesPath = bundle.path(forResource: "verses_of_the_day", ofType: "txt", inDirectory: "Bundled/Bible")

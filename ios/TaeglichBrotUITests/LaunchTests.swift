@@ -6,7 +6,7 @@ import XCTest
 final class LaunchTests: XCTestCase {
     func testOnboardingThenHomeOpensReader() {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTestFakeLock"]
+        app.launchArguments = ["-uiTestFakeLock", "-uiTestReset"]
         app.launch()
         if app.buttons["onbNext"].waitForExistence(timeout: 15) {
             app.buttons["onbNext"].tap()

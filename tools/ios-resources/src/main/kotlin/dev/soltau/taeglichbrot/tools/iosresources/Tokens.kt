@@ -27,16 +27,24 @@ object Tokens {
     /** Dynamic-Type-Bezug je Stil, damit die Schrift mit der Systemeinstellung wächst (docs/10-ios.md). */
     private fun textStyle(name: String): String = when {
         name.startsWith("display") -> ".largeTitle"
-        name == "headline-large" || name == "headline-medium" -> ".title"
-        name == "headline-small" -> ".title2"
         name.startsWith("verse") -> ".body"
-        name == "title-large" -> ".title3"
-        name.startsWith("title") -> ".headline"
-        name == "body-small" -> ".footnote"
-        name.startsWith("body") -> ".body"
-        name == "label-large" -> ".subheadline"
-        else -> ".caption"
+        else -> TEXT_STYLES[name] ?: ".caption2"
     }
+
+    /** iOS-Textstile, deren Größe dem Token am nächsten liegt (Abweichung höchstens 1 pt). */
+    private val TEXT_STYLES = mapOf(
+        "headline-large" to ".title",
+        "headline-medium" to ".title",
+        "headline-small" to ".title2",
+        "title-large" to ".title2",
+        "title-medium" to ".callout",
+        "title-small" to ".subheadline",
+        "body-large" to ".callout",
+        "body-medium" to ".subheadline",
+        "body-small" to ".caption",
+        "label-large" to ".subheadline",
+        "label-medium" to ".caption",
+    )
 
     fun swift(tokensJson: String): String {
         val root = Json.parseToJsonElement(tokensJson).jsonObject
@@ -157,12 +165,13 @@ object Tokens {
                 self.relativeTo = relativeTo
             }
 
-            /// Schrift, die mit Dynamic Type skaliert.
+            /// Schrift, die mit Dynamic Type skaliert: Markenschriften relativ zum Textstil, UI-Text als iOS-Textstil
+            /// (die Größen entsprechen den Tokens bis auf 1 pt, D67).
             public var font: Font {
                 if let family {
                     return Font.custom(family, size: size, relativeTo: relativeTo).weight(weight)
                 }
-                return Font.system(size: size, weight: weight).leading(.standard)
+                return Font.system(relativeTo, weight: weight)
             }
 
             /// Zusätzlicher Zeilenabstand, damit die Zeilenhöhe aus den Tokens erreicht wird.

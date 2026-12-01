@@ -26,6 +26,8 @@ struct ReaderView: View {
         }
         .background(TbColor.surface)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(TbColor.surface, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar { toolbar }
         .sheet(isPresented: $showChooser) {
             ChapterChooser(books: books) { book, chapter in
@@ -60,8 +62,12 @@ struct ReaderView: View {
                     Text(L10n.chapterTitle(snapshot.bookName, Int(snapshot.chapter)))
                         .tbText(TbType.titleMedium)
                         .foregroundStyle(TbColor.onSurface)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .accessibilityHint(L10n.readerChooseTitle)
+                .accessibilityLabel(
+                    "\(L10n.readerChooseTitle): \(L10n.chapterTitle(snapshot.bookName, Int(snapshot.chapter)))"
+                )
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -94,6 +100,7 @@ struct ReaderView: View {
                         .tbText(TbType.verseTitle)
                         .foregroundStyle(TbColor.onSurface)
                         .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("chapterHeading")
                     ForEach(snapshot.verses, id: \.number) { verse in
                         verseRow(verse, style: style)
                             .id(Int(verse.number))
@@ -137,6 +144,8 @@ struct ReaderView: View {
         guard scrolledTo != key else { return }
         scrolledTo = key
         let verse = Int(snapshot.initialVerse)
+        // Bei Vers 1 oben bleiben, damit die Kapitelüberschrift sichtbar ist (nicht unter der Leiste).
+        guard verse > 1 else { return }
         DispatchQueue.main.async { proxy.scrollTo(verse, anchor: .top) }
     }
 

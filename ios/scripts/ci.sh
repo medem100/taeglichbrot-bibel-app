@@ -35,16 +35,17 @@ echo "Simulator: $DEVICE_ID"
 
 echo "== Bauen und testen"
 mkdir -p build
-set -o pipefail
-xcodebuild test \
-  -project TaeglichBrot.xcodeproj \
-  -scheme TaeglichBrot \
-  -destination "id=$DEVICE_ID" \
-  -derivedDataPath build/DerivedData \
-  -resultBundlePath build/TaeglichBrot.xcresult \
-  CODE_SIGNING_ALLOWED=NO \
-  | tee build/xcodebuild.log | grep -E "(error|warning:|Test Case|Executed|\*\* )" || true
-test "${PIPESTATUS[0]}" -eq 0
+# Den Exit-Code von xcodebuild festhalten: Mit `|| true` hinter der Pipeline ginge er verloren und ein
+# fehlgeschlagener Test liefe grün durch.
+set +e
+xcodebuild test   -project TaeglichBrot.xcodeproj   -scheme TaeglichBrot   -destination "id=$DEVICE_ID"   -derivedDataPath build/DerivedData   -resultBundlePath build/TaeglichBrot.xcresult   CODE_SIGNING_ALLOWED=NO   > build/xcodebuild.log 2>&1
+status=$?
+set -e
+grep -E "(error|warning:|Test Case|Executed|AUDIT:|\*\* )" build/xcodebuild.log || true
+if [ "$status" -ne 0 ]; then
+  echo "::error::xcodebuild test ist fehlgeschlagen (Exit-Code $status)"
+  exit "$status"
+fi
 
 echo "== Kein Netzwerkcode (D74)"
 APP=build/DerivedData/Build/Products/Debug-iphonesimulator/TaeglichBrot.app

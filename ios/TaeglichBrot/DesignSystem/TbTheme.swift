@@ -13,9 +13,13 @@ typealias TbRadius = TbTokens.Radius
 extension View {
     /// Setzt Schrift, Zeilenabstand und Laufweite eines Textstils aus den Tokens. Alle Stile wachsen mit Dynamic Type;
     /// Titel ab 22 pt höchstens bis AX1, damit sie nicht mitten im Wort umbrechen (I50).
+    @ViewBuilder
     func tbText(_ style: TbTextStyle) -> some View {
-        modifier(TbTextModifier(style: style))
-            .dynamicTypeSize(...(style.size >= 22 ? DynamicTypeSize.accessibility1 : DynamicTypeSize.accessibility5))
+        if style.size >= 22 {
+            modifier(TbTextModifier(style: style)).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        } else {
+            modifier(TbTextModifier(style: style))
+        }
     }
 
     /// Fläche mit Ecken aus den Tokens, ohne Schatten (M3 arbeitet mit Tonwerten).
@@ -24,26 +28,22 @@ extension View {
     }
 }
 
-/// Schrift aus den Tokens, skaliert mit Dynamic Type (`@ScaledMetric` relativ zum Textstil).
+/// Schrift aus den Tokens mit Dynamic Type (`TbTextStyle.font`); der Zeilenabstand wächst mit.
 struct TbTextModifier: ViewModifier {
     let style: TbTextStyle
-    @ScaledMetric private var size: CGFloat
+    @ScaledMetric private var lineSpacing: CGFloat
 
     init(style: TbTextStyle) {
         self.style = style
-        _size = ScaledMetric(wrappedValue: style.size, relativeTo: style.relativeTo)
+        _lineSpacing = ScaledMetric(wrappedValue: style.lineSpacing, relativeTo: style.relativeTo)
     }
 
     func body(content: Content) -> some View {
-        let font: Font
-        if let family = style.family {
-            font = Font.custom(family, fixedSize: size).weight(style.weight)
-        } else {
-            font = Font.system(size: size, weight: style.weight)
-        }
-        return content
-            .font(font)
-            .lineSpacing(style.lineSpacing * size / style.size)
+        content
+            .font(style.font)
+            .lineSpacing(lineSpacing)
             .tracking(style.tracking)
+            // Text wächst mit der Schrift in die Höhe und wird nie abgeschnitten (I50).
+            .fixedSize(horizontal: false, vertical: true)
     }
 }

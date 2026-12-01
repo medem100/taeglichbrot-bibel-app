@@ -34,7 +34,7 @@ final class DesignSystemSnapshotTests: XCTestCase {
             .environment(\.dynamicTypeSize, size)
         let controller = UIHostingController(rootView: view)
         controller.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light
-        controller.view.frame = CGRect(x: 0, y: 0, width: 393, height: size.isAccessibilitySize ? 3600 : 1800)
+        controller.view.frame = CGRect(x: 0, y: 0, width: 393, height: size.isAccessibilitySize ? 6000 : 1800)
         return controller
     }
 }
