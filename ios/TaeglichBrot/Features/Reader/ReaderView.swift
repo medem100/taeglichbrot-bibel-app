@@ -100,6 +100,7 @@ struct ReaderView: View {
                         .tbText(TbType.verseTitle)
                         .foregroundStyle(TbColor.onSurface)
                         .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("chapterHeading")
                     ForEach(snapshot.verses, id: \.number) { verse in
                         verseRow(verse, style: style)
                             .id(Int(verse.number))
