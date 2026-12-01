@@ -48,7 +48,9 @@ struct TbListItem: View {
                 Text(headline).tbText(TbType.bodyLarge).foregroundStyle(TbColor.onSurface)
                 let below = [supporting, valueBelow ? trailing : nil].compactMap { $0 }
                 if !below.isEmpty {
-                    Text(below.joined(separator: "\n")).tbText(TbType.bodyMedium).foregroundStyle(TbColor.onSurfaceVariant)
+                    Text(below.joined(separator: "\n"))
+                        .tbText(TbType.bodyMedium)
+                        .foregroundStyle(TbColor.onSurfaceVariant)
                 }
             }
             Spacer(minLength: 0)

@@ -37,7 +37,9 @@ struct TbCatalogView: View {
                 TbSegmentedButton(labels: ["1", "5", "10", "25"], selectedIndex: 1) { _ in }
                 TbListHeader(text: L10n.appName)
                 TbSwitchListItem(headline: L10n.statusOff, isOn: $lockOn, supporting: L10n.slogan, icon: .lock)
-                TbListItem(headline: L10n.appName, supporting: L10n.slogan, icon: .menuBook, trailing: "5", showChevron: true)
+                TbListItem(
+                    headline: L10n.appName, supporting: L10n.slogan, icon: .menuBook, trailing: "5", showChevron: true
+                )
                 TbChapterEnd(nextText: L10n.actionContinue) {}
             }
             .padding(TbSpace.space4)
