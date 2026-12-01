@@ -31,6 +31,7 @@ class IosResources(private val root: File) {
         write("TbTokens.swift", Tokens.swift(root.resolve("design/tokens.json").readText()))
         icons()
         brand()
+        write("licenses.json", Licenses.json(root))
         copies()
         println(
             "iOS-Ressourcen erzeugt: ${strings.size} Texte, ${iconFiles().size} Icons → ${generated.relativeTo(root)}",
@@ -115,6 +116,8 @@ class IosResources(private val root: File) {
         listOf("bricolage_grotesque.ttf", "newsreader.ttf").forEach {
             fonts.resolve(it).copyTo(bundled.resolve("Fonts/$it"))
         }
+        // Datenschutzerklärung: dieselbe Fassung wie auf GitHub Pages (D46).
+        root.resolve("site/datenschutz.md").copyTo(bundled.resolve("Legal/datenschutz.md"))
         val assets = root.resolve("core/bible/src/main/assets/bible")
         listOf("luther1912.db", "verses_of_the_day.txt").forEach {
             assets.resolve(it).copyTo(bundled.resolve("Bible/$it"))

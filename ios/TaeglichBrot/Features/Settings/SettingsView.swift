@@ -164,6 +164,16 @@ struct SettingsView: View {
                     TbListItem(headline: L10n.setSource, supporting: L10n.setSourceBody, icon: .code, showChevron: true)
                 }
             }
+            NavigationLink {
+                PrivacyView()
+            } label: {
+                TbListItem(headline: L10n.setPrivacy, icon: .policy, showChevron: true)
+            }
+            NavigationLink {
+                LicensesView()
+            } label: {
+                TbListItem(headline: L10n.setLicenses, icon: .description, showChevron: true)
+            }
             TbListItem(headline: L10n.setVersion(Bundle.main.marketingVersion, Bundle.main.buildNumber))
         }
     }
