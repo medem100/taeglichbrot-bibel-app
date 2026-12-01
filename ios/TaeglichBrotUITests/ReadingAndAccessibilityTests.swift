@@ -31,10 +31,10 @@ final class ReadingAndAccessibilityTests: XCTestCase {
 
     func testI50_accessibilityAudit() throws {
         let app = launchHome()
-        try app.performAccessibilityAudit(issueHandler: report)
+        try app.performAccessibilityAudit { issue in self.report(issue) }
         app.buttons["readNow"].tap()
         XCTAssertTrue(app.staticTexts["1. Mose 1"].waitForExistence(timeout: 10))
-        try app.performAccessibilityAudit(issueHandler: report)
+        try app.performAccessibilityAudit { issue in self.report(issue) }
     }
 
     /// Schreibt jeden Befund mit Element ins Log (CI hat nur das Log); der Test schlägt trotzdem fehl.
