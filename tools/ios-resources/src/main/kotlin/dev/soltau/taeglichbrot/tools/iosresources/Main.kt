@@ -67,6 +67,7 @@ class IosResources(private val root: File) {
             set.resolve("$name.svg").writeText(Icons.svg(file.readText()))
             set.resolve("Contents.json").writeText(Icons.contentsJson("$name.svg"))
         }
+        write("TbIcon.swift", Icons.swiftEnum(iconFiles().map { it.nameWithoutExtension }))
     }
 
     /**

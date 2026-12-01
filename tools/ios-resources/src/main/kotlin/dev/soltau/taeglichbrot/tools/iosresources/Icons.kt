@@ -1,5 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
+@file:Suppress("MaxLineLength") // Erzeugter Swift-Quelltext
+
 package dev.soltau.taeglichbrot.tools.iosresources
 
 import javax.xml.parsers.DocumentBuilderFactory
@@ -28,6 +30,23 @@ object Icons {
             }
             append("</svg>\n")
         }
+    }
+
+    /** `TbIcon.swift`: ein Fall je Icon, damit Swift nur vorhandene Icons benutzen kann. */
+    fun swiftEnum(names: List<String>): String = buildString {
+        appendLine(SWIFT_HEADER)
+        appendLine(
+            "// Generiert von :tools:ios-resources aus core/designsystem/res/drawable (D66). Nicht von Hand ändern.",
+        )
+        appendLine()
+        appendLine("import SwiftUI")
+        appendLine()
+        appendLine("/// Icons aus der Icon-Liste in docs/04 (Material Symbols Rounded), als Template eingefärbt.")
+        appendLine("enum TbIcon: String, CaseIterable {")
+        names.forEach { appendLine("    case ${Names.camel(it.removePrefix("ic_"))} = \"$it\"") }
+        appendLine()
+        appendLine("    var image: Image { Image(rawValue).renderingMode(.template) }")
+        appendLine("}")
     }
 
     fun contentsJson(fileName: String): String = """
