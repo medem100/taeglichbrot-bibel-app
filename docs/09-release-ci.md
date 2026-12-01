@@ -25,7 +25,7 @@
 3. AAB und `mapping.txt` als Release-Artefakt an das GitHub-Release hängen.
 4. Hochstufen in geschlossenen Test/Produktion erfolgt **manuell** in der Play Console.
 
-`.github/workflows/pages.yml` – veröffentlicht `site/` über GitHub Pages (Jekyll, Standard-Theme oder minimal eigenes CSS in den Markenfarben). Solange das Code-Repo privat ist, schiebt der Workflow `site/` in das öffentliche Repo `medem100/impressum`, das die Seite ausliefert (D54).
+`.github/workflows/pages.yml` – veröffentlicht `site/` über GitHub Pages (Jekyll, Standard-Theme oder minimal eigenes CSS in den Markenfarben). Das Repo ist öffentlich; Pages liefert `site/` direkt aus diesem Repo aus, Adresse `https://medem100.github.io/taeglichbrot-bibel-app/` (D76, ersetzt D54).
 
 Secrets zusätzlich: `PLAY_SERVICE_ACCOUNT_JSON`.
 

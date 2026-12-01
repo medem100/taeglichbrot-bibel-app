@@ -12,7 +12,7 @@ Stand der Vorgaben: November 2026. Vor dem Einreichen gegen die aktuellen Richtl
 | Accessibility-Erklärung | Formular »Accessibility API« in der Play Console (App ist **kein** Accessibility Tool) | André, Texte unten |
 | Prominent Disclosure | In der App vor dem Einschalten (F01), Video davon für die Erklärung | Code + André |
 | Datensicherheit | Formular ausfüllen (unten) | André |
-| Datenschutzerklärung | Öffentliche URL `https://medem100.github.io/impressum/datenschutz/` (GitHub Pages aus `site/datenschutz.md`, D54) | Code + André |
+| Datenschutzerklärung | Öffentliche URL `https://medem100.github.io/taeglichbrot-bibel-app/datenschutz/` (GitHub Pages aus `site/datenschutz.md`, D76) | Code + André |
 | Inhaltsbewertung | IARC-Fragebogen: keine Gewalt, kein Glücksspiel, keine Nutzerinteraktion → USK 0 / PEGI 3 erwartet | André |
 | Zielgruppe | **13 Jahre und älter** (13–15, 16–17, 18+). Nicht »unter 13« wählen, sonst gilt die Familien-Richtlinie mit zusätzlichen Auflagen | André (D38, fest) |
 | Länder | Nur **Deutschland, Österreich, Schweiz** (D37). Keine USA (dort Altersgesetze für App Stores, die eine Google-Play-Bibliothek erfordern würden, siehe D16) | André |
