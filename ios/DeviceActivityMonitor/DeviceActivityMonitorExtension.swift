@@ -2,6 +2,7 @@
 
 import DeviceActivity
 import FamilyControls
+import Foundation
 import LockShared
 import ManagedSettings
 
