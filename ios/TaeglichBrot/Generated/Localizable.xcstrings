@@ -1,0 +1,1908 @@
+{
+    "sourceLanguage": "de",
+    "strings": {
+        "a11y_howto": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Tippe auf »Installierte Apps« (oder »Heruntergeladene Apps«), dann auf »Täglich Brot« und schalte es ein."
+                    }
+                }
+            }
+        },
+        "a11y_howto_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Zu den Einstellungen"
+                    }
+                }
+            }
+        },
+        "a11y_service_description": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Erkennt, wenn du eine von dir gesperrte App öffnest, und zeigt dann zuerst den Sperrbildschirm. Täglich Brot liest keine Bildschirminhalte und sendet keine Daten."
+                    }
+                }
+            }
+        },
+        "a11y_service_label": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot"
+                    }
+                }
+            }
+        },
+        "a11y_service_summary": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Zeigt den Sperrbildschirm vor gesperrten Apps."
+                    }
+                }
+            }
+        },
+        "action_back": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Zurück"
+                    }
+                }
+            }
+        },
+        "action_cancel": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Abbrechen"
+                    }
+                }
+            }
+        },
+        "action_close": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Schließen"
+                    }
+                }
+            }
+        },
+        "action_continue": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Weiter"
+                    }
+                }
+            }
+        },
+        "action_ok": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "OK"
+                    }
+                }
+            }
+        },
+        "advanced_protection": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Die Sperre ist auf diesem Handy nicht möglich, weil der erweiterte Schutz von Android aktiv ist."
+                    }
+                }
+            }
+        },
+        "advanced_protection_revoked": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Android hat die Sperre ausgeschaltet, weil der erweiterte Schutz aktiv ist. Täglich Brot funktioniert weiter zum Lesen."
+                    }
+                }
+            }
+        },
+        "app_name": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot"
+                    }
+                }
+            }
+        },
+        "apps_all": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Alle Apps"
+                    }
+                }
+            }
+        },
+        "apps_distracting": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Oft ablenkend"
+                    }
+                }
+            }
+        },
+        "apps_empty_search": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Keine App gefunden."
+                    }
+                }
+            }
+        },
+        "apps_search": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Apps suchen"
+                    }
+                }
+            }
+        },
+        "apps_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Gesperrte Apps"
+                    }
+                }
+            }
+        },
+        "cd_apps_loading": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Apps werden geladen"
+                    }
+                }
+            }
+        },
+        "cd_choose_chapter": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Buch und Kapitel wählen"
+                    }
+                }
+            }
+        },
+        "cd_clear_search": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Suche leeren"
+                    }
+                }
+            }
+        },
+        "cd_dismiss_banner": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Hinweis schließen"
+                    }
+                }
+            }
+        },
+        "cd_logo": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot"
+                    }
+                }
+            }
+        },
+        "cd_settings": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Einstellungen"
+                    }
+                }
+            }
+        },
+        "chapter_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$@ %2$lld"
+                    }
+                }
+            }
+        },
+        "continue_at": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Weiter bei"
+                    }
+                }
+            }
+        },
+        "continue_tomorrow": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Morgen weiter bei"
+                    }
+                }
+            }
+        },
+        "disclosure_accept": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Zustimmen"
+                    }
+                }
+            }
+        },
+        "disclosure_body_1": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Damit Täglich Brot gesperrte Apps erkennen kann, nutzt die App die Bedienungshilfe-Schnittstelle (AccessibilityService) von Android."
+                    }
+                }
+            }
+        },
+        "disclosure_body_2": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm."
+                    }
+                }
+            }
+        },
+        "disclosure_body_3": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang."
+                    }
+                }
+            }
+        },
+        "disclosure_body_4": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Du kannst die Bedienungshilfe jederzeit in den Android-Einstellungen wieder ausschalten."
+                    }
+                }
+            }
+        },
+        "disclosure_decline": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Nicht jetzt"
+                    }
+                }
+            }
+        },
+        "disclosure_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot braucht die Bedienungshilfe"
+                    }
+                }
+            }
+        },
+        "export_done": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Gesichert."
+                    }
+                }
+            }
+        },
+        "export_error": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Die Datei konnte nicht gespeichert werden."
+                    }
+                }
+            }
+        },
+        "font_0": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Klein"
+                    }
+                }
+            }
+        },
+        "font_1": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Normal"
+                    }
+                }
+            }
+        },
+        "font_2": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Groß"
+                    }
+                }
+            }
+        },
+        "font_3": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Sehr groß"
+                    }
+                }
+            }
+        },
+        "font_letter": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "A"
+                    }
+                }
+            }
+        },
+        "goal_label": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Lesezeit pro Tag (Minuten)"
+                    }
+                }
+            }
+        },
+        "group_about": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Über die App"
+                    }
+                }
+            }
+        },
+        "group_data": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Daten"
+                    }
+                }
+            }
+        },
+        "group_lock": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Sperre"
+                    }
+                }
+            }
+        },
+        "group_reading": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Lesen"
+                    }
+                }
+            }
+        },
+        "home_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot"
+                    }
+                }
+            }
+        },
+        "import_confirm_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Deine Leseposition und Einstellungen werden ersetzt, gelesene Tage werden zusammengeführt."
+                    }
+                }
+            }
+        },
+        "import_confirm_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Importieren"
+                    }
+                }
+            }
+        },
+        "import_confirm_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Daten importieren?"
+                    }
+                }
+            }
+        },
+        "import_done": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Importiert: %1$lld Tage, Serie %2$lld."
+                    }
+                }
+            }
+        },
+        "import_error": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Diese Datei kann nicht importiert werden."
+                    }
+                }
+            }
+        },
+        "import_error_broken": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Die Datei ist beschädigt und kann nicht gelesen werden."
+                    }
+                }
+            }
+        },
+        "import_error_format": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Das ist keine Sicherung von Täglich Brot."
+                    }
+                }
+            }
+        },
+        "import_error_read": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Die Datei konnte nicht geöffnet werden."
+                    }
+                }
+            }
+        },
+        "import_error_version": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Die Sicherung stammt aus einer neueren Version. Aktualisiere zuerst Täglich Brot."
+                    }
+                }
+            }
+        },
+        "ios_action_allow": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Erlauben"
+                    }
+                }
+            }
+        },
+        "ios_action_not_now": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Nicht jetzt"
+                    }
+                }
+            }
+        },
+        "ios_apps_selected": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "%1$lld App oder Kategorie ausgewählt"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "%1$lld Apps oder Kategorien ausgewählt"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "ios_notification_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Tippe, um zu lesen."
+                    }
+                }
+            }
+        },
+        "ios_notification_permission": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Damit »Jetzt lesen« auf dem Sperrbildschirm die App öffnen kann, darf Täglich Brot dir genau dann eine Mitteilung schicken. Sonst nie."
+                    }
+                }
+            }
+        },
+        "ios_onb_apps_pick": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Apps auswählen"
+                    }
+                }
+            }
+        },
+        "ios_onb_screentime_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Damit Täglich Brot Apps sperren kann, nutzt die App die Bildschirmzeit von iOS. Du wählst die Apps selbst aus. Täglich Brot sieht nicht, welche Apps du wann nutzt, und nichts verlässt dein iPhone."
+                    }
+                }
+            }
+        },
+        "ios_onb_screentime_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Bildschirmzeit erlauben"
+                    }
+                }
+            }
+        },
+        "ios_onb_screentime_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot braucht die Bildschirmzeit"
+                    }
+                }
+            }
+        },
+        "ios_shield_open_app": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Öffne Täglich Brot, um zu lesen."
+                    }
+                }
+            }
+        },
+        "ios_shield_pause": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Notfall-Pause (5 Min.)"
+                    }
+                }
+            }
+        },
+        "ios_shield_read": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Jetzt lesen"
+                    }
+                }
+            }
+        },
+        "ios_status_no_permission": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Bildschirmzeit ist nicht erlaubt."
+                    }
+                }
+            }
+        },
+        "joker_ready": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Joker bereit: Ein verpasster Tag unterbricht die Serie nicht."
+                    }
+                }
+            }
+        },
+        "joker_used": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Joker genutzt · wieder bereit ab %1$@"
+                    }
+                }
+            }
+        },
+        "licenses_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Open-Source-Lizenzen"
+                    }
+                }
+            }
+        },
+        "lock_app_waiting": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$@ wartet"
+                    }
+                }
+            }
+        },
+        "lock_emergency": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Notfall-Pause"
+                    }
+                }
+            }
+        },
+        "lock_emergency_used": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Notfall-Pause morgen wieder"
+                    }
+                }
+            }
+        },
+        "lock_home": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Zum Startbildschirm"
+                    }
+                }
+            }
+        },
+        "lock_progress": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Heute schon %1$lld von %2$lld Minuten gelesen."
+                    }
+                }
+            }
+        },
+        "lock_read_now": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Jetzt lesen"
+                    }
+                }
+            }
+        },
+        "lock_remaining": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minute lesen, dann ist alles frei bis Mitternacht."
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minuten lesen, dann ist alles frei bis Mitternacht."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "lock_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Dein Brot für heute wartet."
+                    }
+                }
+            }
+        },
+        "oem_killed": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Android hat die Sperre beendet. Schalte sie wieder ein und nimm Täglich Brot von der Akku-Optimierung aus."
+                    }
+                }
+            }
+        },
+        "oem_killed_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Akku-Einstellungen öffnen"
+                    }
+                }
+            }
+        },
+        "off": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Aus"
+                    }
+                }
+            }
+        },
+        "on": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "An"
+                    }
+                }
+            }
+        },
+        "onb_apps_hint": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Du kannst das jederzeit ändern."
+                    }
+                }
+            }
+        },
+        "onb_apps_none": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Ohne gesperrte Apps ist die Sperre aus."
+                    }
+                }
+            }
+        },
+        "onb_apps_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Welche Apps sollen warten?"
+                    }
+                }
+            }
+        },
+        "onb_done_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Ab jetzt wartet dein Brot für heute, bevor Instagram öffnet."
+                    }
+                }
+            }
+        },
+        "onb_done_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Zur Startseite"
+                    }
+                }
+            }
+        },
+        "onb_done_later": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Du kannst die Sperre später in den Einstellungen einschalten."
+                    }
+                }
+            }
+        },
+        "onb_done_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Alles bereit."
+                    }
+                }
+            }
+        },
+        "onb_done_title_off": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Fast fertig."
+                    }
+                }
+            }
+        },
+        "onb_goal_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Wie lange willst du am Tag lesen?"
+                    }
+                }
+            }
+        },
+        "onb_start_beginning": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Am Anfang (1. Mose 1)"
+                    }
+                }
+            }
+        },
+        "onb_start_choose": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Selbst wählen"
+                    }
+                }
+            }
+        },
+        "onb_start_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Wo willst du anfangen?"
+                    }
+                }
+            }
+        },
+        "onb_step": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Schritt %1$lld von %2$lld"
+                    }
+                }
+            }
+        },
+        "onb_welcome_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Täglich Brot sperrt Apps wie Instagram, bis du heute in der Bibel gelesen hast."
+                    }
+                }
+            }
+        },
+        "onb_welcome_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Los geht's"
+                    }
+                }
+            }
+        },
+        "pause_dialog_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Alle Apps sind 5 Minuten frei. Das geht einmal am Tag."
+                    }
+                }
+            }
+        },
+        "pause_dialog_start": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Starten"
+                    }
+                }
+            }
+        },
+        "pause_dialog_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Notfall-Pause starten?"
+                    }
+                }
+            }
+        },
+        "privacy_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Datenschutz"
+                    }
+                }
+            }
+        },
+        "read_more": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Weiterlesen"
+                    }
+                }
+            }
+        },
+        "read_now": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Jetzt lesen"
+                    }
+                }
+            }
+        },
+        "reader_back_to_app": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Weiter zu %1$@"
+                    }
+                }
+            }
+        },
+        "reader_choose_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Buch und Kapitel"
+                    }
+                }
+            }
+        },
+        "reader_done_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Frei bis Mitternacht."
+                    }
+                }
+            }
+        },
+        "reader_done_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Geschafft!"
+                    }
+                }
+            }
+        },
+        "reader_next": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Weiter zu %1$@"
+                    }
+                }
+            }
+        },
+        "reader_timer_a11y": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minute"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minuten"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "reader_timer_done": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Geschafft"
+                    }
+                }
+            }
+        },
+        "restricted_settings": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Android blockiert die Bedienungshilfe für Apps, die nicht aus dem Play Store kommen. Öffne die App-Info, tippe oben rechts auf ⋮ und dann auf »Eingeschränkte Einstellungen zulassen«."
+                    }
+                }
+            }
+        },
+        "restricted_settings_cta": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "App-Info öffnen"
+                    }
+                }
+            }
+        },
+        "set_a11y": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Bedienungshilfe"
+                    }
+                }
+            }
+        },
+        "set_apps": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Gesperrte Apps"
+                    }
+                }
+            }
+        },
+        "set_apps_selected": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "%1$lld ausgewählt"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "%1$lld ausgewählt"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "set_bible": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Bibeltext"
+                    }
+                }
+            }
+        },
+        "set_bible_info": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Lutherbibel 1912, gemeinfrei. Textquelle: Zefania XML über das Projekt »open-bibles« auf GitHub. Fußnoten der Vorlage wurden entfernt, Anführungszeichen vereinheitlicht."
+                    }
+                }
+            }
+        },
+        "set_export": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Daten exportieren"
+                    }
+                }
+            }
+        },
+        "set_export_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Leseposition, Serie und Einstellungen als Datei sichern."
+                    }
+                }
+            }
+        },
+        "set_font": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Schriftgröße"
+                    }
+                }
+            }
+        },
+        "set_goal_tomorrow": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Gilt ab morgen."
+                    }
+                }
+            }
+        },
+        "set_import": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Daten importieren"
+                    }
+                }
+            }
+        },
+        "set_licenses": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Open-Source-Lizenzen"
+                    }
+                }
+            }
+        },
+        "set_lock_switch": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Sperre"
+                    }
+                }
+            }
+        },
+        "set_lock_switch_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Gesperrte Apps warten, bis du gelesen hast."
+                    }
+                }
+            }
+        },
+        "set_position": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Leseposition"
+                    }
+                }
+            }
+        },
+        "set_privacy": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Datenschutz"
+                    }
+                }
+            }
+        },
+        "set_source": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Quellcode (MPL-2.0)"
+                    }
+                }
+            }
+        },
+        "set_source_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Der Quellcode ist frei verfügbar."
+                    }
+                }
+            }
+        },
+        "set_theme": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Erscheinungsbild"
+                    }
+                }
+            }
+        },
+        "set_version": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Version %1$@ (%2$lld)"
+                    }
+                }
+            }
+        },
+        "settings_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Einstellungen"
+                    }
+                }
+            }
+        },
+        "slogan": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Was wirklich satt macht."
+                    }
+                }
+            }
+        },
+        "source_copied": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Link kopiert."
+                    }
+                }
+            }
+        },
+        "source_copy": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Link kopieren"
+                    }
+                }
+            }
+        },
+        "source_open": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Im Browser öffnen"
+                    }
+                }
+            }
+        },
+        "source_url": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "https://github.com/medem100/taeglichbrot-bibel-app"
+                    }
+                }
+            }
+        },
+        "status_active": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Sperre ist aktiv"
+                    }
+                }
+            }
+        },
+        "status_choose_apps": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Apps auswählen"
+                    }
+                }
+            }
+        },
+        "status_free": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Frei bis Mitternacht"
+                    }
+                }
+            }
+        },
+        "status_free_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Heute %1$lld Minute gelesen"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Heute %1$lld Minuten gelesen"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "status_locked": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "1 App wartet"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "%1$lld Apps warten"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "status_locked_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minute lesen"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minuten lesen"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "status_off": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Sperre ist aus"
+                    }
+                }
+            }
+        },
+        "status_off_noapps": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Du hast noch keine Apps ausgewählt."
+                    }
+                }
+            }
+        },
+        "status_off_service": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Die Bedienungshilfe ist nicht eingeschaltet."
+                    }
+                }
+            }
+        },
+        "status_off_switch": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Du hast die Sperre ausgeschaltet."
+                    }
+                }
+            }
+        },
+        "status_pause": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Notfall-Pause"
+                    }
+                }
+            }
+        },
+        "status_pause_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minute frei"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Noch %1$lld Minuten frei"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "status_turn_on": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Einschalten"
+                    }
+                }
+            }
+        },
+        "streak_label": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Tag am Stück gelesen"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Tage am Stück gelesen"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "streak_record": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "variations": {
+                        "plural": {
+                            "one": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Rekord: %1$lld Tag"
+                                }
+                            },
+                            "other": {
+                                "stringUnit": {
+                                    "state": "translated",
+                                    "value": "Rekord: %1$lld Tage"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "streak_zero": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Lies heute und starte deine Serie."
+                    }
+                }
+            }
+        },
+        "testament_nt": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Neues Testament"
+                    }
+                }
+            }
+        },
+        "testament_ot": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Altes Testament"
+                    }
+                }
+            }
+        },
+        "theme_dark": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Dunkel"
+                    }
+                }
+            }
+        },
+        "theme_light": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Hell"
+                    }
+                }
+            }
+        },
+        "theme_system": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "System"
+                    }
+                }
+            }
+        },
+        "translation_name": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Luther 1912"
+                    }
+                }
+            }
+        },
+        "verse_reference": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$@ %2$lld,%3$lld · Luther 1912"
+                    }
+                }
+            }
+        }
+    },
+    "version": "1.0"
+}

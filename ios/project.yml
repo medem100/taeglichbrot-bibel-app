@@ -1,0 +1,218 @@
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# Xcode-Projekt für Täglich Brot auf iOS (docs/10-ios.md, D63). XcodeGen erzeugt daraus TaeglichBrot.xcodeproj;
+# die .xcodeproj wird nicht eingecheckt. Vorher müssen laufen:
+#   ./gradlew :tools:ios-resources:run :shared:ios:assembleTbSharedReleaseXCFramework
+# CI: ios/scripts/ci.sh
+
+name: TaeglichBrot
+
+options:
+  bundleIdPrefix: dev.soltau
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    DEVELOPMENT_LANGUAGE: de
+    SWIFT_EMIT_LOC_STRINGS: NO
+
+packages:
+  SnapshotTesting:
+    url: https://github.com/pointfreeco/swift-snapshot-testing
+    from: "1.17.0"
+
+targets:
+  TaeglichBrot:
+    type: application
+    platform: iOS
+    sources:
+      - path: TaeglichBrot
+        excludes:
+          - "Bundled/**"
+      - path: TaeglichBrot/Bundled
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot
+        PRODUCT_NAME: TaeglichBrot
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: TaeglichBrot/TaeglichBrot.entitlements
+        INFOPLIST_FILE: TaeglichBrot/Info.plist
+    info:
+      path: TaeglichBrot/Info.plist
+      properties:
+        CFBundleDisplayName: Täglich Brot
+        CFBundleDevelopmentRegion: de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
+          UIImageRespectsSafeAreaInsets: true
+        UIAppFonts:
+          - Bundled/Fonts/bricolage_grotesque.ttf
+          - Bundled/Fonts/newsreader.ttf
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSupportsIndirectInputEvents: true
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.soltau.taeglichbrot
+            CFBundleURLSchemes: [taeglichbrot]
+    entitlements:
+      path: TaeglichBrot/TaeglichBrot.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.dev.soltau.taeglichbrot]
+    dependencies:
+      - framework: ../shared/ios/build/XCFrameworks/release/TbShared.xcframework
+        embed: false
+      - target: LockShared
+      - target: ShieldConfiguration
+      - target: ShieldAction
+      - target: DeviceActivityMonitor
+
+  # Kleines Swift-Framework für App und Erweiterungen: App-Group-Speicher, Snapshot, Texte des Shields.
+  # Linkt TbShared nicht (Speichergrenzen der Erweiterungen, docs/10-ios.md).
+  LockShared:
+    type: framework
+    platform: iOS
+    sources: [LockShared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.lockshared
+        GENERATE_INFOPLIST_FILE: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+
+  ShieldConfiguration:
+    type: app-extension
+    platform: iOS
+    sources: [ShieldConfiguration]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.shield-config
+        CODE_SIGN_ENTITLEMENTS: ShieldConfiguration/ShieldConfiguration.entitlements
+    info:
+      path: ShieldConfiguration/Info.plist
+      properties:
+        CFBundleDisplayName: Täglich Brot
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension
+    entitlements:
+      path: ShieldConfiguration/ShieldConfiguration.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.dev.soltau.taeglichbrot]
+    dependencies:
+      - target: LockShared
+
+  ShieldAction:
+    type: app-extension
+    platform: iOS
+    sources: [ShieldAction]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.shield-action
+        CODE_SIGN_ENTITLEMENTS: ShieldAction/ShieldAction.entitlements
+    info:
+      path: ShieldAction/Info.plist
+      properties:
+        CFBundleDisplayName: Täglich Brot
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldActionExtension
+    entitlements:
+      path: ShieldAction/ShieldAction.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.dev.soltau.taeglichbrot]
+    dependencies:
+      - target: LockShared
+
+  DeviceActivityMonitor:
+    type: app-extension
+    platform: iOS
+    sources: [DeviceActivityMonitor]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.monitor
+        CODE_SIGN_ENTITLEMENTS: DeviceActivityMonitor/DeviceActivityMonitor.entitlements
+    info:
+      path: DeviceActivityMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: Täglich Brot
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).DeviceActivityMonitorExtension
+    entitlements:
+      path: DeviceActivityMonitor/DeviceActivityMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.dev.soltau.taeglichbrot]
+    dependencies:
+      - target: LockShared
+
+  TaeglichBrotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TaeglichBrotTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/TaeglichBrot.app/TaeglichBrot
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: TaeglichBrot
+      - package: SnapshotTesting
+
+  TaeglichBrotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TaeglichBrotUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: TaeglichBrot
+    dependencies:
+      - target: TaeglichBrot
+
+schemes:
+  TaeglichBrot:
+    build:
+      targets:
+        TaeglichBrot: all
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - TaeglichBrotTests
+        - TaeglichBrotUITests
+    run:
+      config: Debug
+    archive:
+      config: Release

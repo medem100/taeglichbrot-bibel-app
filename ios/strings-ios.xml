@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texte, die es nur auf iOS gibt (docs/06-texte.md, Abschnitt »iOS«). Gleiches Format wie die Android-strings.xml;
+  :tools:ios-resources übernimmt sie zusammen mit allen Android-Texten in Localizable.xcstrings (D66).
+-->
+<resources>
+    <!-- Onboarding: Bildschirmzeit statt Bedienungshilfe (docs/10-ios.md, »Onboarding«). -->
+    <string name="ios_onb_screentime_title">Täglich Brot braucht die Bildschirmzeit</string>
+    <string name="ios_onb_screentime_body">Damit Täglich Brot Apps sperren kann, nutzt die App die Bildschirmzeit von iOS. Du wählst die Apps selbst aus. Täglich Brot sieht nicht, welche Apps du wann nutzt, und nichts verlässt dein iPhone.</string>
+    <string name="ios_onb_screentime_cta">Bildschirmzeit erlauben</string>
+    <string name="ios_onb_apps_pick">Apps auswählen</string>
+    <string name="ios_action_not_now">Nicht jetzt</string>
+    <plurals name="ios_apps_selected">
+        <item quantity="one">%1$d App oder Kategorie ausgewählt</item>
+        <item quantity="other">%1$d Apps oder Kategorien ausgewählt</item>
+    </plurals>
+
+    <!-- Status, wenn die Erlaubnis fehlt (RI05). -->
+    <string name="ios_status_no_permission">Bildschirmzeit ist nicht erlaubt.</string>
+    <string name="ios_action_allow">Erlauben</string>
+
+    <!-- Shield (RI03, RI04). -->
+    <string name="ios_shield_read">Jetzt lesen</string>
+    <string name="ios_shield_pause">Notfall-Pause (5 Min.)</string>
+    <string name="ios_shield_open_app">Öffne Täglich Brot, um zu lesen.</string>
+
+    <!-- Die eine Benachrichtigung (RI04, D70). -->
+    <string name="ios_notification_body">Tippe, um zu lesen.</string>
+    <string name="ios_notification_permission">Damit »Jetzt lesen« auf dem Sperrbildschirm die App öffnen kann, darf Täglich Brot dir genau dann eine Mitteilung schicken. Sonst nie.</string>
+</resources>

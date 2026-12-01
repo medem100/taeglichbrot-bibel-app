@@ -27,3 +27,9 @@ desktop.ini
 *.keystore
 keystore.properties
 .env
+
+# iOS: Kopien aus :tools:ios-resources (Schriften, Bibel) und das von XcodeGen erzeugte Projekt (D63, D66)
+ios/TaeglichBrot/Bundled/
+ios/*.xcodeproj/
+ios/build/
+ios/TaeglichBrot/Generated/Brand.xcassets/AppIcon.appiconset/*.png
