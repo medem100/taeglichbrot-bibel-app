@@ -5,7 +5,7 @@ permalink: /datenschutz/
 
 # Datenschutzerklärung für die App »Täglich Brot«
 
-Stand: 29. November 2026
+Stand: 1. Dezember 2026
 
 ## Kurz gesagt
 
@@ -38,6 +38,16 @@ Wenn du in Android die Gerätesicherung eingeschaltet hast, sichert Android die 
 ## Google Play
 
 Wenn du die App über Google Play lädst, verarbeitet Google Daten zum Download und gegebenenfalls anonymisierte Absturz- und Leistungsdaten (Android Vitals), sofern du das in deinem Gerät erlaubt hast. Darauf haben wir keinen Einfluss; es gilt die Datenschutzerklärung von Google.
+
+## iPhone (iOS)
+
+Auf dem iPhone gilt dasselbe: keine Erhebung personenbezogener Daten, kein Internetzugang, alles bleibt auf dem Gerät. Statt der Bedienungshilfe nutzt die App dort die Bildschirmzeit von iOS:
+
+- **Bildschirmzeit (Family Controls):** Nur wenn du es erlaubst, darfst du in der App Apps, Kategorien und Webseiten auswählen, die warten sollen. Die App erhält dabei von iOS nur verschlüsselte Kennungen (Tokens), keine App-Namen, und erfährt nicht, welche Apps du wann nutzt. iOS zeigt bei gesperrten Apps den Sperrbildschirm. Du kannst die Erlaubnis jederzeit in den iOS-Einstellungen entziehen.
+- **Gespeicherte Daten:** wie oben, statt der Paketnamen die Auswahl als Tokens. Ein kleiner Zwischenstand für den Sperrbildschirm (z. B. ob heute schon gelesen wurde) liegt in einem gemeinsamen Speicher der App und ihrer Erweiterungen auf dem Gerät.
+- **Mitteilung:** Tippst du auf dem Sperrbildschirm auf »Jetzt lesen«, schickt die App – nur wenn du es erlaubt hast – genau eine lokale Mitteilung, die die App öffnet. Sie wird auf dem Gerät erzeugt und nicht über einen Server verschickt.
+- **Sicherung:** Wenn du iCloud-Backup oder die Gerätesicherung nutzt, sichert iOS die App-Daten. Diese Sicherung führt Apple durch; es gelten die Datenschutzbestimmungen von Apple. Über »Daten exportieren« kannst du selbst eine Datei erstellen.
+- **App Store:** Wenn du die App über den App Store lädst, verarbeitet Apple Daten zum Download und gegebenenfalls Absturz- und Nutzungsdaten, sofern du das in den iOS-Einstellungen erlaubt hast. Darauf haben wir keinen Einfluss; es gilt die Datenschutzrichtlinie von Apple.
 
 ## Deine Rechte
 
