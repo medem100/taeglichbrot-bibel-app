@@ -65,7 +65,9 @@ struct ReaderView: View {
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
-                .accessibilityHint(L10n.readerChooseTitle)
+                .accessibilityLabel(
+                    "\(L10n.readerChooseTitle): \(L10n.chapterTitle(snapshot.bookName, Int(snapshot.chapter)))"
+                )
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
