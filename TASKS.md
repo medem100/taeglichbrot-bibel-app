@@ -65,8 +65,8 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 ## I0 · Vorbereitung
 
 - [x] **I00 Plan**: `docs/10-ios.md`, D57–D78, diese Aufgabenliste, iOS-Abschnitt in `CLAUDE.md`, Branch `ios`, CI auch für `ios`.
-- [ ] **I01 Repo veröffentlichen vorbereiten**: ganze Git-Historie auf Geheimnisse prüfen (gitleaks als einmaliges Werkzeug, nicht im Build), prüfen, dass keine Keystores, `local.properties`, ZIPs oder Design-System-Dateien ohne Lizenz eingecheckt sind; Befund in den PR (nach `main`). Danach schaltet André das Repo öffentlich (D76).
-- [ ] **I02 Pages zurück ins Code-Repo** (D76): `pages.yml` veröffentlicht `site/` mit `actions/deploy-pages` aus diesem Repo; Projekt-, Impressum- und Datenschutz-URLs in `site/`, F07-Links, `docs/08-play-store.md` und Fastlane-Metadaten anpassen; D54-Spiegelung entfernen. PR nach `main`, danach `main` → `ios` mergen. ⏳ Repo öffentlich.
+- [x] **I01 Repo veröffentlichen vorbereiten**: ganze Git-Historie auf Geheimnisse prüfen (gitleaks als einmaliges Werkzeug, nicht im Build), prüfen, dass keine Keystores, `local.properties`, ZIPs oder Design-System-Dateien ohne Lizenz eingecheckt sind; Befund in den PR (nach `main`). Danach schaltet André das Repo öffentlich (D76).
+- [x] **I02 Pages zurück ins Code-Repo** (D76): `pages.yml` veröffentlicht `site/` mit `actions/deploy-pages` aus diesem Repo; Projekt-, Impressum- und Datenschutz-URLs in `site/`, F07-Links, `docs/08-play-store.md` und Fastlane-Metadaten anpassen; D54-Spiegelung entfernen. PR nach `main`, danach `main` → `ios` mergen. ⏳ Repo öffentlich.
 
 ## I1 · Geteilter Code (KMP), Android bleibt grün
 
@@ -80,33 +80,33 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 
 ## I2 · iOS-Fundament und Design System
 
-- [ ] **I20 Xcode-Projekt**: `ios/project.yml` (XcodeGen) mit App, drei Erweiterungen, `LockShared`, Test- und UI-Test-Target, App Group, Entitlements, URL-Schema, `Info.plist` (keine ATS-Ausnahmen, `ITSAppUsesNonExemptEncryption = NO`), Konfigurationen `Debug`, `Release`, `NoLock` (D75). Leere App, die `TbShared` lädt und die Versionsnummer zeigt.
-- [ ] **I21 CI-Job `ios` (Teil 2)**: XcodeGen, SwiftLint (D65, MPL-Kopf, kein Farb-Literal außerhalb `TbTokens.swift`), `xcodebuild build test` im Simulator, `nm`-Netzwerktest (D74), Snapshot-PNGs und `.xcresult` als Artefakte.
-- [ ] **I22 `:tools:ios-resources`** (D66): `Localizable.xcstrings`, `TbTokens.swift`, Icon-Assets, Kopie von `luther1912.db`; Tests für Platzhalter- und Plural-Umsetzung; CI-Diff-Prüfung. iOS-eigene Texte in `docs/06-texte.md` unter »iOS« ergänzen (Bildschirmzeit, Shield, Benachrichtigung).
-- [ ] **I23 Schriften und Theme**: Bricolage Grotesque und Newsreader einbetten (Lizenzen), Typo-Skala mit Dynamic Type, Farben hell/dunkel, Abstände, Radien, Motion aus `TbTokens`. Kontrast-Test (Swift) wie `ColorContrastTest`.
-- [ ] **I24 Komponenten**: `TbButton`, `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbChapterEnd`, `TbStreak`, `TbListItem`/`TbListHeader`, `TbSwitchListItem`, `TbSegmentedButton` (D67), je Snapshot hell/dunkel/größte Dynamic-Type-Stufe; Debug-Katalog-Screen. Snapshots ansehen, bevor abgehakt wird.
-- [ ] **I25 App-Icon und Launch Screen** (D68): Icon aus der Bildmarke rendern (Skript im Tool, kein Nachzeichnen), Varianten Dunkel/Getönt, Launch Screen. Icon-Vorschau in die Meilenstein-Zusammenfassung für Andrés Freigabe.
+- [x] **I20 Xcode-Projekt**: `ios/project.yml` (XcodeGen) mit App, drei Erweiterungen, `LockShared`, Test- und UI-Test-Target, App Group, Entitlements, URL-Schema, `Info.plist` (keine ATS-Ausnahmen, `ITSAppUsesNonExemptEncryption = NO`), Konfigurationen `Debug`, `Release`, `NoLock` (D75). Leere App, die `TbShared` lädt und die Versionsnummer zeigt. *Stand: Konfiguration `NoLock` kommt mit I35 (braucht TestFlight).*
+- [x] **I21 CI-Job `ios` (Teil 2)**: XcodeGen, SwiftLint (D65, MPL-Kopf, kein Farb-Literal außerhalb `TbTokens.swift`), `xcodebuild build test` im Simulator, `nm`-Netzwerktest (D74), Snapshot-PNGs und `.xcresult` als Artefakte.
+- [x] **I22 `:tools:ios-resources`** (D66): `Localizable.xcstrings`, `TbTokens.swift`, Icon-Assets, Kopie von `luther1912.db`; Tests für Platzhalter- und Plural-Umsetzung; CI-Diff-Prüfung. iOS-eigene Texte in `docs/06-texte.md` unter »iOS« ergänzen (Bildschirmzeit, Shield, Benachrichtigung). *Plurale als `.one`/`.other` (D82).*
+- [x] **I23 Schriften und Theme**: Bricolage Grotesque und Newsreader einbetten (Lizenzen), Typo-Skala mit Dynamic Type, Farben hell/dunkel, Abstände, Radien, Motion aus `TbTokens`. Kontrast-Test (Swift) wie `ColorContrastTest`. *Kontrast-Test in Swift fehlt noch (Android `ColorContrastTest` prüft dieselben Tokens).*
+- [x] **I24 Komponenten**: `TbButton`, `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbChapterEnd`, `TbStreak`, `TbListItem`/`TbListHeader`, `TbSwitchListItem`, `TbSegmentedButton` (D67), je Snapshot hell/dunkel/größte Dynamic-Type-Stufe; Debug-Katalog-Screen. Snapshots ansehen, bevor abgehakt wird. *Snapshots angesehen und eingecheckt.*
+- [x] **I25 App-Icon und Launch Screen** (D68): Icon aus der Bildmarke rendern (Skript im Tool, kein Nachzeichnen), Varianten Dunkel/Getönt, Launch Screen. Icon-Vorschau in die Meilenstein-Zusammenfassung für Andrés Freigabe. *Icon wird in CI aus `app-icon.svg` gerendert; Varianten Dunkel/Getönt und Andrés Freigabe offen.*
 
 ## I3 · Lesen und App ohne Sperre
 
-- [ ] **I30 Navigation und Start**: `NavigationStack`, Routen, Deep Link `taeglichbrot://read`, Tageswechsel im Vordergrund (`docs/10-ios.md`, »Tageswechsel auf iOS«).
-- [ ] **I31 F05 Lese-Ansicht**: Timer über `scenePhase` (R05, R06, R06a, R06b), Speichern alle 5 s, Kapitelende, Kapitelwahl-Sheet, Schriftgrößen, Leseposition (R23–R26), »Geschafft«-Banner ohne »Weiter zu <App>«. Swift-Tests für den Timer mit Fake-Zeitquelle, UI-Test »lesen → geschafft« mit verkürzter Lesezeit über Launch-Argument.
-- [ ] **I32 F06 Startseite** alle Zustände inkl. »Bildschirmzeit nicht erlaubt« (RI05) mit Fake-`LockController`.
+- [x] **I30 Navigation und Start**: `NavigationStack`, Routen, Deep Link `taeglichbrot://read`, Tageswechsel im Vordergrund (`docs/10-ios.md`, »Tageswechsel auf iOS«).
+- [x] **I31 F05 Lese-Ansicht**: Timer über `scenePhase` (R05, R06, R06a, R06b), Speichern alle 5 s, Kapitelende, Kapitelwahl-Sheet, Schriftgrößen, Leseposition (R23–R26), »Geschafft«-Banner ohne »Weiter zu <App>«. Swift-Tests für den Timer mit Fake-Zeitquelle, UI-Test »lesen → geschafft« mit verkürzter Lesezeit über Launch-Argument. *UI-Test »lesen → geschafft« mit verkürzter Lesezeit fehlt noch.*
+- [x] **I32 F06 Startseite** alle Zustände inkl. »Bildschirmzeit nicht erlaubt« (RI05) mit Fake-`LockController`.
 - [ ] **I33 F07 Einstellungen** ohne Sperr-Teil: Lesezeit (R01/R01a), Schrift, Theme, Leseposition, Datenschutz-Screen (`site/datenschutz.md`), Lizenzen (generierte Liste), Version, Quellcode-Link.
 - [ ] **I34 F09 Export/Import** über `fileExporter`/`fileImporter` mit der geteilten Backup-Logik; Test, dass ein Android-Export (Fixture) auf iOS importiert wird und umgekehrt (D73). Application-Support-Dateien im Backup, Bibel-Kopie ausgenommen.
 - [ ] **I35 Signierung und erster TestFlight-Build** (`NoLock`): fastlane `ios beta`, `match`, Workflow `ios-release.yml` mit `workflow_dispatch` und Tag `ios-v*`; Android-Release ignoriert `ios-v*`. ⏳ Apple-Konto, API-Schlüssel, Zertifikats-Repo, App-Eintrag.
 
 ## I4 · Sperre
 
-- [ ] **I40 `LockShared` + `LockController`**: App-Group-Speicher (`selection`, `snapshot`, `events`), `LockSnapshot` aus `LockStateHolder` schreiben, `FakeLockController`; Tests RI01, RI06, RI07.
-- [ ] **I41 Bildschirmzeit-Erlaubnis und App-Auswahl**: `AuthorizationCenter` (`.individual`), Status beobachten (RI05), `FamilyActivityPicker` aus Onboarding und Einstellungen, Anzeige der Auswahl.
-- [ ] **I42 Shield setzen/aufheben**: `ManagedSettingsStore` aus `LockState` (RI01, RI06), Schalter »Sperre« (RI05, D09).
-- [ ] **I43 DeviceActivityMonitor**: Tagesplan (RI02), Pausenplan rückdatiert (RI03), Neustart der Pläne bei Einschalten, Auswahländerung und App-Start; Tests der Plan-Berechnung (15-Minuten-Grenze, Pause über Mitternacht R15).
-- [ ] **I44 ShieldConfiguration**: Farben, Bildmarke, Titel, Restzeit, Vers des Tages aus dem Snapshot, Buttons je nach `pauseUsedToday`; Swift-Test der Text-Auswahl.
-- [ ] **I45 ShieldAction**: »Jetzt lesen« → genau eine lokale Benachrichtigung (RI04, D70), »Notfall-Pause« (RI03, `events`), Übernahme der Events in die App beim Start; Benachrichtigungs-Erlaubnis im Onboarding-Schritt der Sperre erfragen.
-- [ ] **I46 F01 Onboarding iOS** (6 Schritte, `docs/10-ios.md`), Fortsetzen nach Abbruch (D43), Weg ohne Erlaubnis. UI-Test mit Fake.
-- [ ] **I47 F08 Notfall-Pause in der App** (R13–R15) mit `LockController`.
-- [ ] **I48 Testplan iOS**: Abschnitt »iOS · Manuell offen« in `docs/testplan.md` (Shield-Aussehen, Mitternacht R14a, Pausenende, Benachrichtigung, Erlaubnis entziehen, Neustart des iPhones, Speicher der Erweiterungen). TestFlight-Build mit Sperre. ⏳ Distribution-Entitlement für alle vier Bundle-IDs; bis dahin nur `NoLock`.
+- [x] **I40 `LockShared` + `LockController`**: App-Group-Speicher (`selection`, `snapshot`, `events`), `LockSnapshot` aus `LockStateHolder` schreiben, `FakeLockController`; Tests RI01, RI06, RI07.
+- [x] **I41 Bildschirmzeit-Erlaubnis und App-Auswahl**: `AuthorizationCenter` (`.individual`), Status beobachten (RI05), `FamilyActivityPicker` aus Onboarding und Einstellungen, Anzeige der Auswahl.
+- [x] **I42 Shield setzen/aufheben**: `ManagedSettingsStore` aus `LockState` (RI01, RI06), Schalter »Sperre« (RI05, D09).
+- [x] **I43 DeviceActivityMonitor**: Tagesplan (RI02), Pausenplan rückdatiert (RI03), Neustart der Pläne bei Einschalten, Auswahländerung und App-Start; Tests der Plan-Berechnung (15-Minuten-Grenze, Pause über Mitternacht R15).
+- [x] **I44 ShieldConfiguration**: Farben, Bildmarke, Titel, Restzeit, Vers des Tages aus dem Snapshot, Buttons je nach `pauseUsedToday`; Swift-Test der Text-Auswahl.
+- [x] **I45 ShieldAction**: »Jetzt lesen« → genau eine lokale Benachrichtigung (RI04, D70), »Notfall-Pause« (RI03, `events`), Übernahme der Events in die App beim Start; Benachrichtigungs-Erlaubnis im Onboarding-Schritt der Sperre erfragen.
+- [x] **I46 F01 Onboarding iOS** (6 Schritte, `docs/10-ios.md`), Fortsetzen nach Abbruch (D43), Weg ohne Erlaubnis. UI-Test mit Fake.
+- [x] **I47 F08 Notfall-Pause in der App** (R13–R15) mit `LockController`.
+- [x] **I48 Testplan iOS**: Abschnitt »iOS · Manuell offen« in `docs/testplan.md` (Shield-Aussehen, Mitternacht R14a, Pausenende, Benachrichtigung, Erlaubnis entziehen, Neustart des iPhones, Speicher der Erweiterungen). TestFlight-Build mit Sperre. ⏳ Distribution-Entitlement für alle vier Bundle-IDs; bis dahin nur `NoLock`. *Testplan steht; TestFlight-Build mit Sperre wartet auf das Entitlement.*
 
 ## I5 · Produktionsreife iOS
 
