@@ -207,3 +207,24 @@ Texte, die in den Feature-Specs vorkommen, aber noch keinen Schlüssel hatten. G
 | `export_error` | Die Datei konnte nicht gespeichert werden. |
 
 Fehlt trotzdem ein Text, darf Claude Code ihn im gleichen Ton ergänzen und muss ihn hier nachtragen (neue Zeile, Kommentar »ergänzt«).
+
+## iOS (docs/10-ios.md)
+
+Nur auf iOS. Quelle für die App ist `ios/strings-ios.xml` (gleiches Format wie `strings.xml`), :tools:ios-resources übernimmt sie in `Localizable.xcstrings` (D66). Alle anderen Texte gelten auf iOS unverändert.
+
+| Schlüssel | Text |
+| --- | --- |
+| `ios_onb_screentime_title` | Täglich Brot braucht die Bildschirmzeit |
+| `ios_onb_screentime_body` | Damit Täglich Brot Apps sperren kann, nutzt die App die Bildschirmzeit von iOS. Du wählst die Apps selbst aus. Täglich Brot sieht nicht, welche Apps du wann nutzt, und nichts verlässt dein iPhone. |
+| `ios_onb_screentime_cta` | Bildschirmzeit erlauben |
+| `ios_onb_apps_pick` | Apps auswählen |
+| `ios_action_not_now` | Nicht jetzt |
+| `ios_status_no_permission` | Bildschirmzeit ist nicht erlaubt. |
+| `ios_action_allow` | Erlauben |
+| `ios_shield_read` | Jetzt lesen |
+| `ios_shield_pause` | Notfall-Pause (5 Min.) |
+| `ios_shield_open_app` | Öffne Täglich Brot, um zu lesen. |
+| `ios_notification_body` | Tippe, um zu lesen. |
+| `ios_notification_permission` | Damit »Jetzt lesen« auf dem Sperrbildschirm die App öffnen kann, darf Täglich Brot dir genau dann eine Mitteilung schicken. Sonst nie. |
+| `ios_apps_selected (one)` | %1$d App oder Kategorie ausgewählt |
+| `ios_apps_selected (other)` | %1$d Apps oder Kategorien ausgewählt |

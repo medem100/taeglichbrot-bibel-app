@@ -11,15 +11,39 @@ typealias TbSpace = TbTokens.Spacing
 typealias TbRadius = TbTokens.Radius
 
 extension View {
-    /// Setzt Schrift, Zeilenabstand und Laufweite eines Textstils aus den Tokens.
+    /// Setzt Schrift, Zeilenabstand und Laufweite eines Textstils aus den Tokens. Alle Stile wachsen mit Dynamic Type;
+    /// Titel ab 22 pt höchstens bis AX1, damit sie nicht mitten im Wort umbrechen (I50).
     func tbText(_ style: TbTextStyle) -> some View {
-        font(style.font)
-            .lineSpacing(style.lineSpacing)
-            .tracking(style.tracking)
+        modifier(TbTextModifier(style: style))
+            .dynamicTypeSize(...(style.size >= 22 ? DynamicTypeSize.accessibility1 : DynamicTypeSize.accessibility5))
     }
 
     /// Fläche mit Ecken aus den Tokens, ohne Schatten (M3 arbeitet mit Tonwerten).
     func tbSurface(_ color: Color, radius: CGFloat = TbRadius.shapeLarge) -> some View {
         background(color, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+    }
+}
+
+/// Schrift aus den Tokens, skaliert mit Dynamic Type (`@ScaledMetric` relativ zum Textstil).
+struct TbTextModifier: ViewModifier {
+    let style: TbTextStyle
+    @ScaledMetric private var size: CGFloat
+
+    init(style: TbTextStyle) {
+        self.style = style
+        _size = ScaledMetric(wrappedValue: style.size, relativeTo: style.relativeTo)
+    }
+
+    func body(content: Content) -> some View {
+        let font: Font
+        if let family = style.family {
+            font = Font.custom(family, fixedSize: size).weight(style.weight)
+        } else {
+            font = Font.system(size: size, weight: style.weight)
+        }
+        return content
+            .font(font)
+            .lineSpacing(style.lineSpacing * size / style.size)
+            .tracking(style.tracking)
     }
 }

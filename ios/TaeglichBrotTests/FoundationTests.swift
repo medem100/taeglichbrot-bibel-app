@@ -38,8 +38,13 @@ final class FoundationTests: XCTestCase {
 
     @MainActor
     func testBibleOpensFromBundle() async throws {
-        let graph = AppGraph.live().shared
+        // Eigener Ordner: Die laufende App (Test-Host) hält die DataStores im echten Ordner offen.
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let path = Bundle.main.path(forResource: "luther1912", ofType: "db", inDirectory: "Bundled/Bible")
+        let bible = try XCTUnwrap(path)
+        let graph = IosGraph(directory: directory.path, bundledBiblePath: bible, versesOfTheDay: "1:1:1")
+        defer { graph.close() }
         let verse = try await graph.bible.verseOfTheDay(epochDay: 0)
-        XCTAssertFalse(verse.text.isEmpty)
+        XCTAssertEqual(verse.text, "Am Anfang schuf Gott Himmel und Erde.")
     }
 }
