@@ -60,6 +60,9 @@ public class IosGraph(directory: String, bundledBiblePath: String, versesOfTheDa
     /** Sperre (RI01–RI07): was der Shield tun soll und die Notfall-Pause. */
     public val lock: LockPresenter by lazy { LockPresenter(lockState, settings, device, bible, clock) }
 
+    /** Onboarding (F01 auf iOS). */
+    public val onboarding: OnboardingPresenter by lazy { OnboardingPresenter(scope, settings, device, bible) }
+
     /** Einstellungen (F07) mit Export/Import (F09). */
     public val settingsPresenter: SettingsPresenter by lazy {
         SettingsPresenter(scope, settings, progress, bible, lockState, clock, backup)

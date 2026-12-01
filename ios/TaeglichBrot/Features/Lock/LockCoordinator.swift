@@ -47,7 +47,10 @@ final class LockCoordinator {
     /// RI05: Bildschirmzeit erlauben, danach Benachrichtigungen für »Jetzt lesen« (RI04).
     func requestPermission() async {
         await controller.requestAuthorization()
-        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        // Nur mit echter Sperre: Der System-Dialog würde UI-Tests mit der Fake-Sperre blockieren.
+        if controller is ScreenTimeLockController {
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        }
         await refresh()
     }
 

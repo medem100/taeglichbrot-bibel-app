@@ -11,12 +11,35 @@ struct RootView: View {
     @Environment(AppGraph.self) private var graph
     @State private var path: [Route] = []
     @State private var settings: Watched<SettingsSnapshot>?
+    @State private var onboarding: Watched<OnboardingSnapshot>?
 
     enum Route: Hashable {
         case reader, settings
     }
 
     var body: some View {
+        Group {
+            if let state = onboarding?.value {
+                if state.done {
+                    main
+                } else {
+                    OnboardingView(snapshot: state)
+                }
+            }
+        }
+        .tint(TbColor.primary)
+        .preferredColorScheme(colorScheme)
+        .task {
+            if settings == nil { settings = Watched(graph.shared, graph.shared.settingsPresenter.snapshots) }
+            if onboarding == nil { onboarding = Watched(graph.shared, graph.shared.onboarding.snapshots) }
+            router.open = { url in if url.host() == "read" { path = [.reader] } }
+        }
+        .onOpenURL { url in
+            if url.host() == "read" { path = [.reader] }
+        }
+    }
+
+    private var main: some View {
         NavigationStack(path: $path) {
             HomeView(openReader: { path.append(.reader) }, openSettings: { path.append(.settings) })
                 .navigationDestination(for: Route.self) { route in
@@ -25,15 +48,6 @@ struct RootView: View {
                     case .settings: SettingsView()
                     }
                 }
-        }
-        .tint(TbColor.primary)
-        .preferredColorScheme(colorScheme)
-        .task {
-            if settings == nil { settings = Watched(graph.shared, graph.shared.settingsPresenter.snapshots) }
-            router.open = { url in if url.host() == "read" { path = [.reader] } }
-        }
-        .onOpenURL { url in
-            if url.host() == "read" { path = [.reader] }
         }
     }
 

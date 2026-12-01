@@ -10,7 +10,7 @@ import XCTest
 final class LockCoordinatorTests: XCTestCase {
     func testRI01_RI06_shieldOnUntilDayCompleted() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let shared = IosGraph(directory: directory.path, bundledBiblePath: "", versesOfTheDay: "")
+        let shared = Self.graph(directory)
         defer { shared.close() }
         let fake = FakeLockController(authorized: true, selectionCount: 2)
         let store = LockStore(defaults: UserDefaults(suiteName: "test-\(UUID().uuidString)"))
@@ -34,7 +34,7 @@ final class LockCoordinatorTests: XCTestCase {
 
     func testRI05_switchOffStopsEverything() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let shared = IosGraph(directory: directory.path, bundledBiblePath: "", versesOfTheDay: "")
+        let shared = Self.graph(directory)
         defer { shared.close() }
         let fake = FakeLockController(authorized: true, selectionCount: 1)
         let graph = AppGraph(shared: shared, controller: fake, store: LockStore(defaults: UserDefaults(suiteName: "t")))
@@ -42,6 +42,12 @@ final class LockCoordinatorTests: XCTestCase {
         try await waitUntil { fake.shieldOn }
         graph.shared.settingsPresenter.setLockEnabled(enabled: false)
         try await waitUntil { !fake.shieldOn }
+    }
+
+    /// Graph mit eigenem Ordner und der mitgelieferten Bibel (der Shield zeigt den Vers des Tages).
+    private static func graph(_ directory: URL) -> IosGraph {
+        let bible = Bundle.main.path(forResource: "luther1912", ofType: "db", inDirectory: "Bundled/Bible") ?? ""
+        return IosGraph(directory: directory.path, bundledBiblePath: bible, versesOfTheDay: "43:3:16")
     }
 
     private func waitUntil(timeout: TimeInterval = 10, _ condition: () -> Bool) async throws {

@@ -73,10 +73,13 @@ public class LockPresenter internal constructor(
         }
     }
 
+    /** Vers des Tages für den Shield; fehlt er, bleibt der Text leer, die Sperre gilt trotzdem. */
     private val verse = lockState.currentDay.mapLatest { day ->
-        bible.verseOfTheDay(day.toEpochDays()).let { v ->
-            Triple(v.text, bible.book(v.ref.bookId).name, v.ref.chapter to v.ref.verse)
-        }
+        runCatching {
+            bible.verseOfTheDay(day.toEpochDays()).let { v ->
+                Triple(v.text, bible.book(v.ref.bookId).name, v.ref.chapter to v.ref.verse)
+            }
+        }.getOrDefault(Triple("", "", 0 to 0))
     }
 
     public val decisions: Flow<LockDecision> = combine(

@@ -2,11 +2,26 @@
 
 import XCTest
 
-/// I20/I30: Die App startet im Simulator, zeigt die Startseite und öffnet die Lese-Ansicht.
+/// I30/I46: Onboarding mit der Fake-Sperre, danach Startseite und Lese-Ansicht.
 final class LaunchTests: XCTestCase {
-    func testHomeOpensReader() {
+    func testOnboardingThenHomeOpensReader() {
         let app = XCUIApplication()
+        app.launchArguments = ["-uiTestFakeLock"]
         app.launch()
+        if app.buttons["onbNext"].waitForExistence(timeout: 15) {
+            app.buttons["onbNext"].tap()
+            XCTAssertTrue(app.buttons["onbNext"].waitForExistence(timeout: 5))
+            app.buttons["onbNext"].tap()
+            let beginning = app.buttons["Am Anfang (1. Mose 1)"]
+            XCTAssertTrue(beginning.waitForExistence(timeout: 5))
+            beginning.tap()
+            XCTAssertTrue(app.buttons["onbAllow"].waitForExistence(timeout: 5))
+            app.buttons["onbAllow"].tap()
+            XCTAssertTrue(app.buttons["onbNext"].waitForExistence(timeout: 5))
+            app.buttons["onbNext"].tap()
+            XCTAssertTrue(app.buttons["onbDone"].waitForExistence(timeout: 5))
+            app.buttons["onbDone"].tap()
+        }
         let read = app.buttons["readNow"]
         XCTAssertTrue(read.waitForExistence(timeout: 15))
         read.tap()
