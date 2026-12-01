@@ -1,0 +1,39 @@
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import XCTest
+
+/// I31: eine Minute lesen, dann »Geschafft«. I50: Apples Barrierefreiheits-Prüfung auf den Hauptbildschirmen.
+final class ReadingAndAccessibilityTests: XCTestCase {
+    private func launchHome() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTestFakeLock", "-uiTestReset"]
+        app.launch()
+        if app.buttons["onbNext"].waitForExistence(timeout: 15) {
+            app.buttons["onbNext"].tap()
+            // Lesezeit 1 Minute für den Test.
+            let one = app.buttons["1"]
+            if one.waitForExistence(timeout: 5) { one.tap() }
+            app.buttons["onbNext"].tap()
+            app.buttons["Am Anfang (1. Mose 1)"].tap()
+            app.buttons["onbAllow"].tap()
+            app.buttons["onbNext"].tap()
+            app.buttons["onbDone"].tap()
+        }
+        XCTAssertTrue(app.buttons["readNow"].waitForExistence(timeout: 15))
+        return app
+    }
+
+    func testR02_readingOneMinuteCompletesTheDay() {
+        let app = launchHome()
+        app.buttons["readNow"].tap()
+        XCTAssertTrue(app.staticTexts["Geschafft!"].waitForExistence(timeout: 90))
+    }
+
+    func testI50_accessibilityAudit() throws {
+        let app = launchHome()
+        try app.performAccessibilityAudit()
+        app.buttons["readNow"].tap()
+        XCTAssertTrue(app.staticTexts["1. Mose 1"].waitForExistence(timeout: 10))
+        try app.performAccessibilityAudit()
+    }
+}
