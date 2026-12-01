@@ -70,7 +70,9 @@ struct HomeView: View {
     private func statusCard(_ snapshot: HomeSnapshot) -> some View {
         let status = snapshot.status
         if status == HomeStatus.free {
-            TbStatusCard(status: .free, title: L10n.statusFree, bodyText: L10n.statusFreeBody(Int(snapshot.readMinutes)))
+            TbStatusCard(
+                status: .free, title: L10n.statusFree, bodyText: L10n.statusFreeBody(Int(snapshot.readMinutes))
+            )
         } else if status == HomeStatus.pause {
             TbStatusCard(
                 status: .pause, title: L10n.statusPause, bodyText: L10n.statusPauseBody(Int(snapshot.pauseMinutesLeft))

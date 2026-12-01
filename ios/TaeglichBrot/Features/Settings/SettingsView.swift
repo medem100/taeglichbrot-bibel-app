@@ -98,8 +98,9 @@ struct SettingsView: View {
                 labels: Array(repeating: L10n.fontLetter, count: 4),
                 selectedIndex: Int(snapshot.fontStep),
                 accessibilityLabels: [L10n.font0, L10n.font1, L10n.font2, L10n.font3],
-                labelStyle: { ReaderView.verseStyle(step: $0) }
-            ) { presenter.setFontStep(step: Int32($0)) }
+                labelStyle: { ReaderView.verseStyle(step: $0) },
+                onSelect: { presenter.setFontStep(step: Int32($0)) }
+            )
                 .padding(.horizontal, TbSpace.space4)
             Text(previewVerse)
                 .tbText(ReaderView.verseStyle(step: Int(snapshot.fontStep)))
