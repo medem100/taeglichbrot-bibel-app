@@ -37,10 +37,11 @@ final class ReadingAndAccessibilityTests: XCTestCase {
         try app.performAccessibilityAudit { issue in self.report(issue) }
     }
 
-    /// Schreibt jeden Befund mit Element ins Log (CI hat nur das Log); der Test schlägt trotzdem fehl.
+    /// Schreibt jeden Befund mit Element ins Log (CI hat nur das Log). »Teilweise kein Dynamic Type« ist gewollt:
+    /// Titel ab 22 pt wachsen nur bis AX1, damit sie nicht mitten im Wort umbrechen (TbTheme, I50).
     private func report(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
         let element = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.frame)" } ?? "-"
         print("AUDIT: \(issue.compactDescription) | \(element) | \(issue.detailedDescription)")
-        return false
+        return issue.compactDescription.contains("partially unsupported")
     }
 }

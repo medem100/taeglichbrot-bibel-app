@@ -13,9 +13,13 @@ typealias TbRadius = TbTokens.Radius
 extension View {
     /// Setzt Schrift, Zeilenabstand und Laufweite eines Textstils aus den Tokens. Alle Stile wachsen mit Dynamic Type;
     /// Titel ab 22 pt höchstens bis AX1, damit sie nicht mitten im Wort umbrechen (I50).
+    @ViewBuilder
     func tbText(_ style: TbTextStyle) -> some View {
-        modifier(TbTextModifier(style: style))
-            .dynamicTypeSize(...(style.size >= 22 ? DynamicTypeSize.accessibility1 : DynamicTypeSize.accessibility5))
+        if style.size >= 22 {
+            modifier(TbTextModifier(style: style)).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        } else {
+            modifier(TbTextModifier(style: style))
+        }
     }
 
     /// Fläche mit Ecken aus den Tokens, ohne Schatten (M3 arbeitet mit Tonwerten).
@@ -39,5 +43,7 @@ struct TbTextModifier: ViewModifier {
             .font(style.font)
             .lineSpacing(lineSpacing)
             .tracking(style.tracking)
+            // Text wächst mit der Schrift in die Höhe und wird nie abgeschnitten (I50).
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
