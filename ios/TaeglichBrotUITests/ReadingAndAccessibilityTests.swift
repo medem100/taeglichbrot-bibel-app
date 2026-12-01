@@ -31,9 +31,16 @@ final class ReadingAndAccessibilityTests: XCTestCase {
 
     func testI50_accessibilityAudit() throws {
         let app = launchHome()
-        try app.performAccessibilityAudit()
+        try app.performAccessibilityAudit(issueHandler: report)
         app.buttons["readNow"].tap()
         XCTAssertTrue(app.staticTexts["1. Mose 1"].waitForExistence(timeout: 10))
-        try app.performAccessibilityAudit()
+        try app.performAccessibilityAudit(issueHandler: report)
+    }
+
+    /// Schreibt jeden Befund mit Element ins Log (CI hat nur das Log); der Test schlägt trotzdem fehl.
+    private func report(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
+        let element = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.frame)" } ?? "-"
+        print("AUDIT: \(issue.compactDescription) | \(element) | \(issue.detailedDescription)")
+        return false
     }
 }

@@ -24,26 +24,20 @@ extension View {
     }
 }
 
-/// Schrift aus den Tokens, skaliert mit Dynamic Type (`@ScaledMetric` relativ zum Textstil).
+/// Schrift aus den Tokens mit Dynamic Type (`TbTextStyle.font`); der Zeilenabstand wächst mit.
 struct TbTextModifier: ViewModifier {
     let style: TbTextStyle
-    @ScaledMetric private var size: CGFloat
+    @ScaledMetric private var lineSpacing: CGFloat
 
     init(style: TbTextStyle) {
         self.style = style
-        _size = ScaledMetric(wrappedValue: style.size, relativeTo: style.relativeTo)
+        _lineSpacing = ScaledMetric(wrappedValue: style.lineSpacing, relativeTo: style.relativeTo)
     }
 
     func body(content: Content) -> some View {
-        let font: Font
-        if let family = style.family {
-            font = Font.custom(family, fixedSize: size).weight(style.weight)
-        } else {
-            font = Font.system(size: size, weight: style.weight)
-        }
-        return content
-            .font(font)
-            .lineSpacing(style.lineSpacing * size / style.size)
+        content
+            .font(style.font)
+            .lineSpacing(lineSpacing)
             .tracking(style.tracking)
     }
 }
