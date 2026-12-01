@@ -5,20 +5,7 @@ name: iOS
 
 on:
   pull_request:
-    paths:
-      - 'core/model/**'
-      - 'core/domain/**'
-      - 'shared/**'
-      - 'ios/**'
-      - 'tools/ios-resources/**'
-      - 'design/**'
-      - 'build-logic/**'
-      - 'gradle/**'
-      - '*.gradle.kts'
-      - 'gradle.properties'
-      - '.github/workflows/ios.yml'
-  push:
-    branches: [ios]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'core/model/**'
       - 'core/domain/**'
@@ -43,6 +30,8 @@ permissions:
 jobs:
   kmp:
     name: KMP für iOS (Simulator-Tests)
+    # Entwürfe lösen keinen Lauf aus; nach dem Merge läuft nichts erneut (D56). Von Hand jederzeit startbar.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: macos-latest
     timeout-minutes: 45
     steps:

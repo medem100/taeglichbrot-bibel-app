@@ -56,6 +56,7 @@ Spec: `docs/10-ios.md`, Aufgaben I00 … I64 in `TASKS.md`. Zusätzlich zu den R
 
 - **Branch `ios` (D78):** Alles zu iOS, auch der KMP-Umbau, geht per PR nach `ios`, nie nach `main` (Ausnahme I01/I02). `task/Ixx` zweigt von `ios` ab. `main` bleibt reines Android und wird regelmäßig nach `ios` gemergt, nie umgekehrt ohne Andrés ausdrückliche Freigabe. Android-Tags `v*` nur von `main`. `ios` nie löschen.
 - Es gibt keinen Mac (D58). Alles mit Xcode läuft im CI-Job `ios` auf macOS-Runnern. Fertig heißt dort zusätzlich: Job `ios` grün, Snapshot-PNGs aus dem Artefakt (`gh run download`) angesehen.
+- CI-Ablauf (D56): als Entwurf pushen (keine CI), zum Prüfen »ready for review«. Am Meilensteinende `gh workflow run CI --ref ios` und `gh workflow run iOS --ref ios` und beide abwarten, bevor die Zusammenfassung an André geht.
 - Geteilte Logik nur in `commonMain` der KMP-Module, ohne Android- und iOS-Typen (D59). Android darf durch den Umbau nicht schlechter werden: alle bestehenden Tests bleiben grün.
 - Swift-Dateien beginnen mit dem MPL-Kopf als `//`-Kommentar (SwiftLint `file_header`). Texte nur aus `Localizable.xcstrings`, Farben, Schriften und Abstände nur aus `TbTokens.swift`; beide sind generiert (D66) und werden nie von Hand bearbeitet.
 - Die Shield- und Monitor-Erweiterungen linken `TbShared` nicht und lesen nur die App-Group-Daten.
