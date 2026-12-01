@@ -21,7 +21,7 @@ final class LockCoordinatorTests: XCTestCase {
 
         graph.shared.settingsPresenter.setGoal(minutes: 1)
         try await waitUntil { graph.lock.decision?.remainingSeconds == 60 }
-        let today = graph.shared.lockState.currentDay.value as! Kotlinx_datetimeLocalDate
+        let today = try XCTUnwrap(graph.shared.lockState.currentDay.value as? Kotlinx_datetimeLocalDate)
         _ = try await graph.shared.progress.addReading(
             date: today,
             seconds: 60,

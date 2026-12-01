@@ -26,7 +26,7 @@ opt_in_rules:
   - file_header
 
 identifier_name:
-  excluded: [id, ok, p1, p2, p3]
+  excluded: [id, ok, at, on, p1, p2, p3]
 
 custom_rules:
   no_color_literals:

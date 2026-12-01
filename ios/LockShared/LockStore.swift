@@ -50,7 +50,7 @@ public final class LockStore: @unchecked Sendable {
     }
 
     public func append(_ event: LockEvent) {
-        events = events + [event]
+        events += [event]
     }
 
     private func read<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
