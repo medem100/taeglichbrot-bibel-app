@@ -1,10 +1,15 @@
-# CI für Pull Requests und main (docs/09-release-ci.md).
+# CI für Pull Requests und main (docs/09-release-ci.md, D56).
+# Entwurfs-PRs lösen keinen Lauf aus; CI startet, sobald der PR »ready for review« ist. Die Android-Emulator-Tests
+# laufen nur, wenn der PR etwas außerhalb von iOS-Code und Doku ändert, und bei einem Start von Hand (Meilensteinende).
+# Nach dem Merge auf ios läuft nichts erneut: Der PR hat denselben Stand schon getestet.
 name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
-    branches: [main, ios]
+    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,8 +19,33 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Betroffene Teile
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.diff.outputs.android }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Android ist betroffen, sobald eine Datei außerhalb von iOS-Code, iOS-Werkzeug und Doku geändert ist.
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "android=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          other=$(git diff --name-only "$BASE"...HEAD | grep -Ev '^(ios/|tools/ios-resources/|docs/|fastlane/metadata/ios/|site/|\.github/workflows/ios\.yml$|[^/]+\.md$)' || true)
+          echo "Android-relevante Änderungen:"; echo "${other:-keine}"
+          if [ -n "$other" ]; then echo "android=true" >> "$GITHUB_OUTPUT"; else echo "android=false" >> "$GITHUB_OUTPUT"; fi
+
   check:
     name: Check und Debug-Build
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -60,9 +90,10 @@ jobs:
 
   instrumented:
     name: Instrumentierte Tests (API ${{ matrix.api-level }})
-    needs: check
-    # Nur im Pull Request: Nach dem Merge auf main liefe derselbe Code ein zweites Mal (D56).
-    if: github.event_name == 'pull_request'
+    needs: [changes, check]
+    # Nur im Pull Request mit Android-Änderungen oder von Hand (Meilensteinende). Nach dem Merge auf main liefe
+    # derselbe Code ein zweites Mal (D56).
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && needs.changes.outputs.android == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
