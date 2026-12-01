@@ -1,0 +1,45 @@
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SwiftLint für die iOS-App (D65). Läuft im CI-Job ios.
+
+included:
+  - TaeglichBrot
+  - LockShared
+  - ShieldConfiguration
+  - ShieldAction
+  - DeviceActivityMonitor
+  - TaeglichBrotTests
+  - TaeglichBrotUITests
+excluded:
+  - TaeglichBrot/Generated
+  - TaeglichBrot/Bundled
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_comments: true
+
+file_header:
+  required_pattern: |
+    \/\/ This Source Code Form is subject to the terms of the Mozilla Public License, v\. 2\.0\. If a copy of the MPL was not distributed with this file, You can obtain one at https:\/\/mozilla\.org\/MPL\/2\.0\/\.
+
+opt_in_rules:
+  - file_header
+
+identifier_name:
+  excluded: [id, ok, at, on, p1, p2, p3]
+
+custom_rules:
+  no_color_literals:
+    name: "Farben nur aus TbTokens"
+    message: "Farben kommen aus TbTokens (generiert aus design/tokens.json, D65)."
+    regex: '(Color\(\s*(red|\.sRGB|white|hex)|UIColor\(\s*(red|white|hue)|#colorLiteral|Color\(\s*hue)'
+    severity: error
+  no_raw_text:
+    name: "Texte nur aus L10n"
+    message: "Texte kommen aus Localizable.xcstrings über L10n (D66)."
+    regex: 'Text\(\s*"[^"]+"'
+    excluded: '.*Tests/.*'
+    severity: error
+
+reporter: xcode
+strict: true

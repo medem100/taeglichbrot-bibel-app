@@ -1,6 +1,6 @@
 # iOS-Teil der CI (docs/10-ios.md, D58): Alles, was Xcode oder Kotlin/Native für iOS braucht, läuft hier auf macOS.
-# I15/I16: KMP-Module für iOS kompilieren, ihre Tests im iOS-Simulator ausführen und das XCFramework TbShared bauen. Ab I21 kommen XcodeGen, SwiftLint und
-# xcodebuild dazu. Nur bei Änderungen, die iOS betreffen können.
+# KMP-Module für iOS bauen und im Simulator testen (I15/I16), dann die Swift-App: Ressourcen-Generator mit Diff-Prüfung,
+# SwiftLint, XcodeGen, xcodebuild test im Simulator, Netztest (I20–I22). Nur bei Änderungen, die iOS betreffen können.
 name: iOS
 
 on:
@@ -29,11 +29,11 @@ permissions:
 
 jobs:
   kmp:
-    name: KMP für iOS (Simulator-Tests)
+    name: iOS (KMP, Swift-App, Simulator-Tests)
     # Entwürfe lösen keinen Lauf aus; nach dem Merge läuft nichts erneut (D56). Von Hand jederzeit startbar.
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
@@ -63,14 +63,29 @@ jobs:
           :core:domain:compileKotlinIosArm64
           :shared:data:compileKotlinIosArm64
           :shared:bible:compileKotlinIosArm64
-          :shared:ios:assembleTbSharedXCFramework
+          :shared:ios:assembleTbSharedReleaseXCFramework
+          :tools:ios-resources:run
+
+      - name: Erzeugte iOS-Ressourcen sind eingecheckt und aktuell (D66)
+        run: |
+          if [ -n "$(git status --porcelain -- ios/TaeglichBrot/Generated)" ]; then
+            git status --porcelain -- ios/TaeglichBrot/Generated
+            echo "::error::ios/TaeglichBrot/Generated ist veraltet: ./gradlew :tools:ios-resources:run ausführen und einchecken."
+            exit 1
+          fi
+
+      - name: Swift-App bauen und testen
+        run: ios/scripts/ci.sh
 
       - name: Berichte
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: reports-ios-kmp
+          name: reports-ios
           path: |
             **/build/reports/tests/
             **/build/test-results/
+            ios/build/xcodebuild.log
+            ios/build/TaeglichBrot.xcresult
+            ios/TaeglichBrotTests/__Snapshots__/
           if-no-files-found: ignore

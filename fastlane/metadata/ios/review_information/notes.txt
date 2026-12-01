@@ -1,0 +1,7 @@
+Täglich Brot helps people read the Bible daily before using distracting apps.
+
+Family Controls / Screen Time: The user selects apps with FamilyActivityPicker during onboarding (individual authorization, the user restricts only their own device). The app shields those apps until today's reading time (1–25 minutes, set by the user) is complete; then the shield is removed until midnight. The shield offers "Jetzt lesen" (sends one local notification that opens the reading view) and a 5-minute emergency pause once a day.
+
+Privacy: No account, no server, no analytics, no network access at all. All data stays on the device. The app only sees opaque tokens of the selected apps, never app names or usage.
+
+How to test: Complete onboarding, allow Screen Time, select an app, then open that app. To turn the lock off: Settings (gear icon) → "Sperre". Shorten the test by choosing 1 minute reading time.
