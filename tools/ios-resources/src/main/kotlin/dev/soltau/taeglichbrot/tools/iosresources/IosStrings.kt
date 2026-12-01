@@ -15,6 +15,10 @@ data class Placeholder(val position: Int, val type: Char)
 /**
  * Wandelt Android-Texte in einen String Catalog (`Localizable.xcstrings`) und typsichere Swift-Zugriffe (`L10n`).
  * Platzhalter: `%1$s` → `%1$@`, `%1$d` → `%1$lld`, `%%` bleibt.
+ *
+ * Plurale werden zu zwei einfachen Texten `<key>.one` und `<key>.other`; `L10n` wählt anhand der Zahl (Deutsch:
+ * `one` genau bei 1). Pluralvarianten im String Catalog verlangen die Zahl in jeder Form, Android-Texte wie
+ * »1 App wartet« oder »Tag am Stück gelesen« haben sie aber nicht.
  */
 object IosStrings {
     private val placeholder = Regex("""%(\d+)\$([sd])""")
@@ -33,22 +37,12 @@ object IosStrings {
     fun catalog(strings: List<AndroidString>): JsonObject = buildJsonObject {
         put("sourceLanguage", "de")
         putJsonObject("strings") {
-            strings.sortedBy { it.key }.forEach { entry ->
+            flatten(strings).forEach { entry ->
                 putJsonObject(entry.key) {
                     put("extractionState", "manual")
                     putJsonObject("localizations") {
                         putJsonObject("de") {
-                            when (entry) {
-                                is AndroidString.Text -> unit(entry.value)
-
-                                is AndroidString.Plural -> putJsonObject("variations") {
-                                    putJsonObject("plural") {
-                                        entry.forms.toSortedMap().forEach { (quantity, value) ->
-                                            putJsonObject(quantity) { unit(value) }
-                                        }
-                                    }
-                                }
-                            }
+                            unit(entry.value)
                         }
                     }
                 }
@@ -56,6 +50,21 @@ object IosStrings {
         }
         put("version", "1.0")
     }
+
+    /** Plurale als `<key>.one`/`<key>.other`, sortiert nach Schlüssel. */
+    fun flatten(strings: List<AndroidString>): List<AndroidString.Text> = strings.flatMap { entry ->
+        when (entry) {
+            is AndroidString.Text -> listOf(entry)
+
+            is AndroidString.Plural -> {
+                val other = entry.forms["other"] ?: error("Plural ${entry.key} ohne other")
+                listOf(
+                    AndroidString.Text("${entry.key}.one", entry.forms["one"] ?: other),
+                    AndroidString.Text("${entry.key}.other", other),
+                )
+            }
+        }
+    }.sortedBy { it.key }
 
     private fun kotlinx.serialization.json.JsonObjectBuilder.unit(value: String) {
         putJsonObject("stringUnit") {
@@ -73,24 +82,7 @@ object IosStrings {
         appendLine()
         appendLine("// swiftlint:disable all")
         appendLine("public enum L10n {")
-        strings.sortedBy { it.key }.forEach { entry ->
-            val sample = when (entry) {
-                is AndroidString.Text -> entry.value
-                is AndroidString.Plural -> entry.forms["other"] ?: entry.forms.values.first()
-            }
-            val params = placeholders(sample)
-            val name = Names.camel(entry.key)
-            appendLine("    /// ${sample.replace("\n", " ")}")
-            if (params.isEmpty()) {
-                appendLine("    public static var $name: String { text(\"${entry.key}\") }")
-            } else {
-                val signature = params.joinToString(", ") {
-                    "_ p${it.position}: ${if (it.type == 's') "String" else "Int"}"
-                }
-                val args = params.joinToString(", ") { "p${it.position}" }
-                appendLine("    public static func $name($signature) -> String { format(\"${entry.key}\", $args) }")
-            }
-        }
+        strings.sortedBy { it.key }.forEach { appendLine(accessor(it)) }
         appendLine()
         appendLine("    /// Bundle mit `Localizable.xcstrings`; Erweiterungen setzen hier ihr eigenes Bundle.")
         appendLine("    public static var bundle: Bundle = .main")
@@ -104,5 +96,36 @@ object IosStrings {
         appendLine("    }")
         appendLine("}")
         appendLine("// swiftlint:enable all")
+    }
+
+    /**
+     * Plural-Zugriff: Ist `%1$d` die Zahl, steuert sie die Form (`statusLocked(3)`), sonst kommt `count:` davor
+     * (`streakLabel(count: 1)`).
+     */
+    private fun pluralAccessor(name: String, key: String, params: List<Placeholder>): String {
+        val countIsFirst = params.firstOrNull()?.let { it.position == 1 && it.type == 'd' } == true
+        val signature = buildList {
+            if (!countIsFirst) add("count: Int")
+            params.forEach { add("_ p${it.position}: ${if (it.type == 's') "String" else "Int"}") }
+        }.joinToString(", ")
+        val count = if (countIsFirst) "p1" else "count"
+        val args = params.joinToString("") { ", p${it.position}" }
+        val choice = "$count == 1 ? \"$key.one\" : \"$key.other\""
+        return "    public static func $name($signature) -> String { format($choice$args) }"
+    }
+
+    private fun accessor(entry: AndroidString): String {
+        val sample = when (entry) {
+            is AndroidString.Text -> entry.value
+            is AndroidString.Plural -> entry.forms["other"] ?: entry.forms.values.first()
+        }
+        val params = placeholders(sample)
+        val name = Names.camel(entry.key)
+        val doc = "    /// ${sample.replace('\n', ' ')}\n"
+        if (entry is AndroidString.Plural) return doc + pluralAccessor(name, entry.key, params)
+        if (params.isEmpty()) return doc + "    public static var $name: String { text(\"${entry.key}\") }"
+        val signature = params.joinToString(", ") { "_ p${it.position}: ${if (it.type == 's') "String" else "Int"}" }
+        val args = params.joinToString(", ") { "p${it.position}" }
+        return doc + "    public static func $name($signature) -> String { format(\"${entry.key}\", $args) }"
     }
 }

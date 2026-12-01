@@ -28,24 +28,26 @@ class IosResourcesTest {
     }
 
     @Test
-    fun pluralsBecomeVariations() {
-        val catalog = IosStrings.catalog(
-            listOf(
-                AndroidString.Plural(
-                    "status",
-                    mapOf(
-                        "one" to "1 App",
-                        "other" to "%1\$d Apps",
-                    ),
-                ),
-            ),
-        )
-        val plural = catalog["strings"]!!.jsonObject["status"]!!.jsonObject["localizations"]!!.jsonObject["de"]!!
-            .jsonObject["variations"]!!.jsonObject["plural"]!!.jsonObject
-        assertThat(plural["other"]!!.jsonObject["stringUnit"]!!.jsonObject["value"]!!.jsonPrimitive.content)
-            .isEqualTo("%1\$lld Apps")
-        assertThat(plural.keys).containsExactly("one", "other")
+    fun pluralsBecomeOneAndOtherTexts() {
+        val plural = AndroidString.Plural("status", mapOf("one" to "1 App", "other" to "%1\$d Apps"))
+        val strings = catalogValues(IosStrings.catalog(listOf(plural)))
+        assertThat(strings).containsExactly("status.one", "1 App", "status.other", "%1\$lld Apps").inOrder()
+        assertThat(IosStrings.swift(listOf(plural)))
+            .contains(
+                "public static func status(_ p1: Int) -> String { format(p1 == 1 ? \"status.one\" : \"status.other\", p1) }",
+            )
+        val label = AndroidString.Plural("streak", mapOf("one" to "Tag", "other" to "Tage"))
+        assertThat(IosStrings.swift(listOf(label)))
+            .contains(
+                "public static func streak(count: Int) -> String { format(count == 1 ? \"streak.one\" : \"streak.other\") }",
+            )
     }
+
+    private fun catalogValues(catalog: kotlinx.serialization.json.JsonObject): Map<String, String> =
+        catalog["strings"]!!.jsonObject.mapValues { (_, value) ->
+            value.jsonObject["localizations"]!!.jsonObject["de"]!!.jsonObject["stringUnit"]!!
+                .jsonObject["value"]!!.jsonPrimitive.content
+        }
 
     @Test
     fun swiftAccessorsHaveTypedParameters() {

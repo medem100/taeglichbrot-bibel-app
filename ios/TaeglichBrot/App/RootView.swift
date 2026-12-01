@@ -1,33 +1,50 @@
 // This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 import SwiftUI
+import TbShared
 
-/// Platzhalter bis I3: zeigt Name, Slogan und Version. Beweist, dass Texte, Schriften, Farben und `TbShared` laden.
+/// Navigation der App (docs/10-ios.md): Startseite als Wurzel, Lesen und Einstellungen als Ziele. Der Deep Link
+/// `taeglichbrot://read` öffnet die Lese-Ansicht (RI04).
 struct RootView: View {
+    @Environment(AppGraph.self) private var graph
+    @State private var path: [Route] = []
+    @State private var settings: Watched<SettingsSnapshot>?
+
+    enum Route: Hashable {
+        case reader, settings
+    }
+
     var body: some View {
-        VStack(spacing: TbTokens.Spacing.space4) {
-            Text(L10n.appName)
-                .font(TbTokens.Typography.displaySmall.font)
-                .foregroundStyle(TbTokens.ColorRole.onSurface)
-            Text(L10n.slogan)
-                .font(TbTokens.Typography.verseTitle.font)
-                .foregroundStyle(TbTokens.ColorRole.onSurfaceVariant)
-            Text(Bundle.main.versionText)
-                .font(TbTokens.Typography.labelMedium.font)
-                .foregroundStyle(TbTokens.ColorRole.onSurfaceVariant)
-                .accessibilityIdentifier("version")
+        NavigationStack(path: $path) {
+            HomeView(openReader: { path.append(.reader) }, openSettings: { path.append(.settings) })
+                .navigationDestination(for: Route.self) { route in
+                    switch route {
+                    case .reader: ReaderView()
+                    case .settings: SettingsView()
+                    }
+                }
         }
-        .padding(TbTokens.Spacing.space6)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(TbTokens.ColorRole.surface)
+        .tint(TbColor.primary)
+        .preferredColorScheme(colorScheme)
+        .task {
+            if settings == nil { settings = Watched(graph.shared, graph.shared.settingsPresenter.snapshots) }
+        }
+        .onOpenURL { url in
+            if url.host() == "read" { path = [.reader] }
+        }
+    }
+
+    /// Erscheinungsbild aus den Einstellungen (System, Hell, Dunkel).
+    private var colorScheme: ColorScheme? {
+        switch settings?.value?.themeKey {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
+        }
     }
 }
 
 extension Bundle {
     /// »1.0.0 (1)« aus der Info.plist.
-    var versionText: String {
-        let version = object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
-        let build = object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        return "\(version) (\(build))"
-    }
+    var versionText: String { "\(marketingVersion) (\(buildNumber))" }
 }

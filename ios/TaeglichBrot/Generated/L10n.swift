@@ -122,7 +122,7 @@ public enum L10n {
     /// Nicht jetzt
     public static var iosActionNotNow: String { text("ios_action_not_now") }
     /// %1$d Apps oder Kategorien ausgewählt
-    public static func iosAppsSelected(_ p1: Int) -> String { format("ios_apps_selected", p1) }
+    public static func iosAppsSelected(_ p1: Int) -> String { format(p1 == 1 ? "ios_apps_selected.one" : "ios_apps_selected.other", p1) }
     /// Tippe, um zu lesen.
     public static var iosNotificationBody: String { text("ios_notification_body") }
     /// Damit »Jetzt lesen« auf dem Sperrbildschirm die App öffnen kann, darf Täglich Brot dir genau dann eine Mitteilung schicken. Sonst nie.
@@ -162,7 +162,7 @@ public enum L10n {
     /// Jetzt lesen
     public static var lockReadNow: String { text("lock_read_now") }
     /// Noch %1$d Minuten lesen, dann ist alles frei bis Mitternacht.
-    public static func lockRemaining(_ p1: Int) -> String { format("lock_remaining", p1) }
+    public static func lockRemaining(_ p1: Int) -> String { format(p1 == 1 ? "lock_remaining.one" : "lock_remaining.other", p1) }
     /// Dein Brot für heute wartet.
     public static var lockTitle: String { text("lock_title") }
     /// Android hat die Sperre beendet. Schalte sie wieder ein und nimm Täglich Brot von der Akku-Optimierung aus.
@@ -226,7 +226,7 @@ public enum L10n {
     /// Weiter zu %1$s
     public static func readerNext(_ p1: String) -> String { format("reader_next", p1) }
     /// Noch %1$d Minuten
-    public static func readerTimerA11y(_ p1: Int) -> String { format("reader_timer_a11y", p1) }
+    public static func readerTimerA11y(_ p1: Int) -> String { format(p1 == 1 ? "reader_timer_a11y.one" : "reader_timer_a11y.other", p1) }
     /// Geschafft
     public static var readerTimerDone: String { text("reader_timer_done") }
     /// Android blockiert die Bedienungshilfe für Apps, die nicht aus dem Play Store kommen. Öffne die App-Info, tippe oben rechts auf ⋮ und dann auf »Eingeschränkte Einstellungen zulassen«.
@@ -238,7 +238,7 @@ public enum L10n {
     /// Gesperrte Apps
     public static var setApps: String { text("set_apps") }
     /// %1$d ausgewählt
-    public static func setAppsSelected(_ p1: Int) -> String { format("set_apps_selected", p1) }
+    public static func setAppsSelected(_ p1: Int) -> String { format(p1 == 1 ? "set_apps_selected.one" : "set_apps_selected.other", p1) }
     /// Bibeltext
     public static var setBible: String { text("set_bible") }
     /// Lutherbibel 1912, gemeinfrei. Textquelle: Zefania XML über das Projekt »open-bibles« auf GitHub. Fußnoten der Vorlage wurden entfernt, Anführungszeichen vereinheitlicht.
@@ -290,11 +290,11 @@ public enum L10n {
     /// Frei bis Mitternacht
     public static var statusFree: String { text("status_free") }
     /// Heute %1$d Minuten gelesen
-    public static func statusFreeBody(_ p1: Int) -> String { format("status_free_body", p1) }
+    public static func statusFreeBody(_ p1: Int) -> String { format(p1 == 1 ? "status_free_body.one" : "status_free_body.other", p1) }
     /// %1$d Apps warten
-    public static func statusLocked(_ p1: Int) -> String { format("status_locked", p1) }
+    public static func statusLocked(_ p1: Int) -> String { format(p1 == 1 ? "status_locked.one" : "status_locked.other", p1) }
     /// Noch %1$d Minuten lesen
-    public static func statusLockedBody(_ p1: Int) -> String { format("status_locked_body", p1) }
+    public static func statusLockedBody(_ p1: Int) -> String { format(p1 == 1 ? "status_locked_body.one" : "status_locked_body.other", p1) }
     /// Sperre ist aus
     public static var statusOff: String { text("status_off") }
     /// Du hast noch keine Apps ausgewählt.
@@ -306,13 +306,13 @@ public enum L10n {
     /// Notfall-Pause
     public static var statusPause: String { text("status_pause") }
     /// Noch %1$d Minuten frei
-    public static func statusPauseBody(_ p1: Int) -> String { format("status_pause_body", p1) }
+    public static func statusPauseBody(_ p1: Int) -> String { format(p1 == 1 ? "status_pause_body.one" : "status_pause_body.other", p1) }
     /// Einschalten
     public static var statusTurnOn: String { text("status_turn_on") }
     /// Tage am Stück gelesen
-    public static var streakLabel: String { text("streak_label") }
+    public static func streakLabel(count: Int) -> String { format(count == 1 ? "streak_label.one" : "streak_label.other") }
     /// Rekord: %1$d Tage
-    public static func streakRecord(_ p1: Int) -> String { format("streak_record", p1) }
+    public static func streakRecord(_ p1: Int) -> String { format(p1 == 1 ? "streak_record.one" : "streak_record.other", p1) }
     /// Lies heute und starte deine Serie.
     public static var streakZero: String { text("streak_zero") }
     /// Neues Testament

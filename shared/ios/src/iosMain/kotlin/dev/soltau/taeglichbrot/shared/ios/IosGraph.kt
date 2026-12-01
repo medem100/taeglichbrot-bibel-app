@@ -50,6 +50,18 @@ public class IosGraph(directory: String, bundledBiblePath: String, versesOfTheDa
 
     public val bible: BibleRepository by lazy { IosBible.repository(bundledBiblePath, directory, versesOfTheDay) }
 
+    /** Lese-Ansicht (F05). Eine Instanz je geöffneter Ansicht. */
+    public fun reader(): ReaderPresenter =
+        ReaderPresenter(scope, bible, progress, settings, device, lockState, clock, elapsed)
+
+    /** Startseite (F06). */
+    public val home: HomePresenter by lazy { HomePresenter(scope, bible, progress, settings, lockState, clock) }
+
+    /** Einstellungen (F07) mit Export/Import (F09). */
+    public val settingsPresenter: SettingsPresenter by lazy {
+        SettingsPresenter(scope, settings, progress, bible, lockState, clock, backup)
+    }
+
     /**
      * Beobachtet [flow] auf dem Main-Thread und ruft [onEach] für jeden Wert auf, bis [Watch.cancel] gerufen wird.
      * Ersetzt SKIE (D62): Swift bekommt so Flows ohne Compiler-Plugin.

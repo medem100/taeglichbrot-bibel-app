@@ -639,25 +639,24 @@
                 }
             }
         },
-        "ios_apps_selected": {
+        "ios_apps_selected.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "%1$lld App oder Kategorie ausgewählt"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "%1$lld Apps oder Kategorien ausgewählt"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$lld App oder Kategorie ausgewählt"
+                    }
+                }
+            }
+        },
+        "ios_apps_selected.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$lld Apps oder Kategorien ausgewählt"
                     }
                 }
             }
@@ -871,25 +870,24 @@
                 }
             }
         },
-        "lock_remaining": {
+        "lock_remaining.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minute lesen, dann ist alles frei bis Mitternacht."
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minuten lesen, dann ist alles frei bis Mitternacht."
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minute lesen, dann ist alles frei bis Mitternacht."
+                    }
+                }
+            }
+        },
+        "lock_remaining.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minuten lesen, dann ist alles frei bis Mitternacht."
                     }
                 }
             }
@@ -1235,25 +1233,24 @@
                 }
             }
         },
-        "reader_timer_a11y": {
+        "reader_timer_a11y.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minute"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minuten"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minute"
+                    }
+                }
+            }
+        },
+        "reader_timer_a11y.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minuten"
                     }
                 }
             }
@@ -1313,25 +1310,24 @@
                 }
             }
         },
-        "set_apps_selected": {
+        "set_apps_selected.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "%1$lld ausgewählt"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "%1$lld ausgewählt"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$lld ausgewählt"
+                    }
+                }
+            }
+        },
+        "set_apps_selected.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$lld ausgewählt"
                     }
                 }
             }
@@ -1611,71 +1607,68 @@
                 }
             }
         },
-        "status_free_body": {
+        "status_free_body.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Heute %1$lld Minute gelesen"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Heute %1$lld Minuten gelesen"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Heute %1$lld Minute gelesen"
                     }
                 }
             }
         },
-        "status_locked": {
+        "status_free_body.other": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "1 App wartet"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "%1$lld Apps warten"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Heute %1$lld Minuten gelesen"
                     }
                 }
             }
         },
-        "status_locked_body": {
+        "status_locked.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minute lesen"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minuten lesen"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "1 App wartet"
+                    }
+                }
+            }
+        },
+        "status_locked.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "%1$lld Apps warten"
+                    }
+                }
+            }
+        },
+        "status_locked_body.one": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minute lesen"
+                    }
+                }
+            }
+        },
+        "status_locked_body.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minuten lesen"
                     }
                 }
             }
@@ -1735,25 +1728,24 @@
                 }
             }
         },
-        "status_pause_body": {
+        "status_pause_body.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minute frei"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Noch %1$lld Minuten frei"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minute frei"
+                    }
+                }
+            }
+        },
+        "status_pause_body.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minuten frei"
                     }
                 }
             }
@@ -1769,48 +1761,46 @@
                 }
             }
         },
-        "streak_label": {
+        "streak_label.one": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Tag am Stück gelesen"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Tage am Stück gelesen"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Tag am Stück gelesen"
                     }
                 }
             }
         },
-        "streak_record": {
+        "streak_label.other": {
             "extractionState": "manual",
             "localizations": {
                 "de": {
-                    "variations": {
-                        "plural": {
-                            "one": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Rekord: %1$lld Tag"
-                                }
-                            },
-                            "other": {
-                                "stringUnit": {
-                                    "state": "translated",
-                                    "value": "Rekord: %1$lld Tage"
-                                }
-                            }
-                        }
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Tage am Stück gelesen"
+                    }
+                }
+            }
+        },
+        "streak_record.one": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Rekord: %1$lld Tag"
+                    }
+                }
+            }
+        },
+        "streak_record.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Rekord: %1$lld Tage"
                     }
                 }
             }

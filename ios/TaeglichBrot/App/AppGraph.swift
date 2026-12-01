@@ -13,6 +13,14 @@ final class AppGraph {
         self.shared = shared
     }
 
+    /// RI05: Erlaubnis und Auswahl der Bildschirmzeit an die Startseite melden. Bis I4 gibt es keine Sperre.
+    func refreshLockAvailability() {
+        shared.home.setLockAvailability(permitted: false, selectedCount: 0)
+    }
+
+    /// RI05: Bildschirmzeit-Erlaubnis anfragen. Kommt mit I41.
+    func requestLockPermission() {}
+
     /// Echte Speicherorte: Application Support der App, Bibel aus dem App-Bundle.
     static func live(bundle: Bundle = .main) -> AppGraph {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
