@@ -1,5 +1,7 @@
 // This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+// TbTokens.swift ist Teil von LockShared, damit auch der Shield die Farben aus den Tokens nutzt (D65).
+@_exported import LockShared
 import SwiftUI
 
 /// Kurzformen für die generierten Tokens (D66). Farben, Schriften und Abstände kommen nur von hier.

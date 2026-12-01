@@ -1,0 +1,112 @@
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+import Foundation
+import LockShared
+import Observation
+import TbShared
+import UserNotifications
+
+/// Setzt die Entscheidungen des `LockPresenter` um (RI01–RI07): Shield an/aus, Snapshot für die Erweiterungen,
+/// Zeitpläne. Übernimmt Pausen, die der Shield gestartet hat (RI03).
+@MainActor
+@Observable
+final class LockCoordinator {
+    let controller: LockController
+    private let graph: IosGraph
+    private let store: LockStore
+    @ObservationIgnored private var watch: Watch?
+    private(set) var decision: LockDecision?
+    private(set) var notificationsAllowed = false
+
+    init(graph: IosGraph, controller: LockController, store: LockStore) {
+        self.graph = graph
+        self.controller = controller
+        self.store = store
+    }
+
+    /// Beim Start und bei jeder Rückkehr in den Vordergrund.
+    func refresh() async {
+        for event in store.takeEvents() where event.kind == .pauseStarted {
+            try? await graph.lock.recordPauseStarted(atEpochMs: Int64(event.at.timeIntervalSince1970 * 1000))
+        }
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        notificationsAllowed = settings.authorizationStatus == .authorized
+        graph.lock.setSelectionCount(count: Int32(controller.isAuthorized ? controller.selectionCount : 0))
+        graph.home.setLockAvailability(
+            permitted: controller.isAuthorized, selectedCount: Int32(controller.selectionCount)
+        )
+        if watch == nil {
+            watch = graph.watch(flow: graph.lock.decisions) { [weak self] next in
+                guard let decision = next as? LockDecision else { return }
+                MainActor.assumeIsolated { self?.apply(decision) }
+            }
+        }
+        if controller.isAuthorized { controller.startDailySchedule() }
+    }
+
+    /// RI05: Bildschirmzeit erlauben, danach Benachrichtigungen für »Jetzt lesen« (RI04).
+    func requestPermission() async {
+        await controller.requestAuthorization()
+        _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])
+        await refresh()
+    }
+
+    /// Auswahl aus dem `FamilyActivityPicker` übernehmen.
+    func selectionChanged() async {
+        await refresh()
+    }
+
+    /// F08 in der App: Notfall-Pause starten (R13). `false`, wenn heute schon benutzt.
+    func startPause() async -> Bool {
+        let until = (try? await graph.lock.startPause()) ?? 0
+        guard until.int64Value > 0 else { return false }
+        controller.schedulePauseEnd(until: Self.date(until.int64Value))
+        return true
+    }
+
+    private func apply(_ decision: LockDecision) {
+        self.decision = decision
+        store.snapshot = snapshot(decision)
+        if decision.lockEnabled && decision.hasSelection {
+            controller.applyShield(decision.shield)
+        } else {
+            controller.stopAll()
+        }
+        if decision.pauseUntilEpochMs > 0 {
+            controller.schedulePauseEnd(until: Self.date(decision.pauseUntilEpochMs))
+        }
+    }
+
+    private func snapshot(_ decision: LockDecision) -> LockSnapshot {
+        let minutes = Int(decision.remainingMinutes)
+        let pauseUntil = decision.pauseUntilEpochMs > 0 ? Self.date(decision.pauseUntilEpochMs) : nil
+        return LockSnapshot(
+            lockEnabled: decision.lockEnabled,
+            hasSelection: decision.hasSelection,
+            today: decision.today,
+            todayCompleted: decision.todayCompleted,
+            pauseUntil: pauseUntil,
+            pauseUsedToday: decision.pauseUsedToday,
+            remainingMinutes: minutes,
+            notificationsAllowed: notificationsAllowed,
+            texts: ShieldTexts(
+                title: L10n.lockTitle,
+                remaining: L10n.lockRemaining(minutes),
+                verse: decision.verseText,
+                reference: L10n.verseReference(
+                    decision.verseBook, Int(decision.verseChapter), Int(decision.verseNumber)
+                ),
+                readNow: L10n.iosShieldRead,
+                pause: L10n.iosShieldPause,
+                openApp: L10n.iosShieldOpenApp,
+                notificationTitle: L10n.appName,
+                notificationBody: L10n.iosNotificationBody
+            ),
+            writtenAt: Date()
+        )
+    }
+
+    private static func date(_ epochMs: Int64) -> Date {
+        Date(timeIntervalSince1970: TimeInterval(epochMs) / 1000)
+    }
+}

@@ -145,6 +145,18 @@ object Tokens {
             public let tracking: CGFloat
             public let relativeTo: Font.TextStyle
 
+            public init(
+                family: String?, size: CGFloat, lineHeight: CGFloat, weight: Font.Weight, tracking: CGFloat,
+                relativeTo: Font.TextStyle
+            ) {
+                self.family = family
+                self.size = size
+                self.lineHeight = lineHeight
+                self.weight = weight
+                self.tracking = tracking
+                self.relativeTo = relativeTo
+            }
+
             /// Schrift, die mit Dynamic Type skaliert.
             public var font: Font {
                 if let family {

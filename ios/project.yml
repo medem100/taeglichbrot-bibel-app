@@ -40,6 +40,7 @@ targets:
       - path: TaeglichBrot
         excludes:
           - "Bundled/**"
+          - "Generated/TbTokens.swift"
       - path: TaeglichBrot/Bundled
         type: folder
         buildPhase: resources
@@ -92,7 +93,9 @@ targets:
   LockShared:
     type: framework
     platform: iOS
-    sources: [LockShared]
+    sources:
+      - LockShared
+      - TaeglichBrot/Generated/TbTokens.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.lockshared
@@ -103,7 +106,10 @@ targets:
   ShieldConfiguration:
     type: app-extension
     platform: iOS
-    sources: [ShieldConfiguration]
+    sources:
+      - ShieldConfiguration
+      - path: TaeglichBrot/Generated/Brand.xcassets
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.soltau.taeglichbrot.shield-config

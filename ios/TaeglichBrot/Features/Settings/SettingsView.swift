@@ -66,12 +66,16 @@ struct SettingsView: View {
 
     private func content(_ snapshot: SettingsSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 0) {
+            lockStatus
+                .padding(.horizontal, TbSpace.space4)
+                .padding(.top, TbSpace.space4)
             TbSwitchListItem(
                 headline: L10n.setLockSwitch,
                 isOn: Binding(get: { snapshot.lockEnabled }, set: { presenter.setLockEnabled(enabled: $0) }),
                 supporting: L10n.setLockSwitchBody,
                 icon: .lock
             )
+            AppPickerButton()
             readingSection(snapshot)
             dataSection
             aboutSection
@@ -118,6 +122,24 @@ struct SettingsView: View {
                 selectedIndex: themes.firstIndex(of: snapshot.themeKey) ?? 0
             ) { presenter.setTheme(key: themes[$0]) }
                 .padding(.horizontal, TbSpace.space4)
+        }
+    }
+
+    /// Statuskarte oben (F07): aktiv oder der Grund, warum die Sperre aus ist (RI05).
+    @ViewBuilder
+    private var lockStatus: some View {
+        let controller = graph.lock.controller
+        if !controller.isAuthorized {
+            TbStatusCard(
+                status: .error, title: L10n.statusOff, bodyText: L10n.iosStatusNoPermission, compact: true,
+                action: TbStatusAction(title: L10n.iosActionAllow) { graph.requestLockPermission() }
+            )
+        } else if controller.selectionCount == 0 {
+            TbStatusCard(status: .error, title: L10n.statusOff, bodyText: L10n.statusOffNoapps, compact: true)
+        } else if graph.lock.decision?.lockEnabled == false {
+            TbStatusCard(status: .error, title: L10n.statusOff, bodyText: L10n.statusOffSwitch, compact: true)
+        } else {
+            TbStatusCard(status: .ok, title: L10n.statusActive, compact: true)
         }
     }
 

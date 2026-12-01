@@ -6,6 +6,8 @@ import TbShared
 /// Navigation der App (docs/10-ios.md): Startseite als Wurzel, Lesen und Einstellungen als Ziele. Der Deep Link
 /// `taeglichbrot://read` öffnet die Lese-Ansicht (RI04).
 struct RootView: View {
+    let router: NotificationRouter
+
     @Environment(AppGraph.self) private var graph
     @State private var path: [Route] = []
     @State private var settings: Watched<SettingsSnapshot>?
@@ -28,6 +30,7 @@ struct RootView: View {
         .preferredColorScheme(colorScheme)
         .task {
             if settings == nil { settings = Watched(graph.shared, graph.shared.settingsPresenter.snapshots) }
+            router.open = { url in if url.host() == "read" { path = [.reader] } }
         }
         .onOpenURL { url in
             if url.host() == "read" { path = [.reader] }

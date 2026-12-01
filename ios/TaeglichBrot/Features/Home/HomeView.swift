@@ -11,6 +11,7 @@ struct HomeView: View {
     @Environment(AppGraph.self) private var graph
     @Environment(\.scenePhase) private var scenePhase
     @State private var home: Watched<HomeSnapshot>?
+    @State private var confirmPause = false
 
     var body: some View {
         ScrollView {
@@ -62,8 +63,28 @@ struct HomeView: View {
                 action: openReader
             )
             .accessibilityIdentifier("readNow")
+            if snapshot.status == HomeStatus.locked {
+                pauseButton
+            }
         }
         .padding(TbSpace.space4)
+    }
+
+    /// F08: einmal am Tag 5 Minuten alles frei, mit Rückfrage (R13).
+    private var pauseButton: some View {
+        let used = graph.lock.decision?.pauseUsedToday == true
+        return TbButton(
+            title: used ? L10n.lockEmergencyUsed : L10n.lockEmergency, variant: .outlined, fullWidth: true
+        ) {
+            confirmPause = true
+        }
+        .disabled(used)
+        .confirmationDialog(L10n.pauseDialogTitle, isPresented: $confirmPause, titleVisibility: .visible) {
+            Button(L10n.pauseDialogStart) { Task { _ = await graph.lock.startPause() } }
+            Button(L10n.actionCancel, role: .cancel) {}
+        } message: {
+            Text(L10n.pauseDialogBody)
+        }
     }
 
     @ViewBuilder
