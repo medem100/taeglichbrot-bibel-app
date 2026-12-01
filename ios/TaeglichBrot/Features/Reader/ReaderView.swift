@@ -141,6 +141,8 @@ struct ReaderView: View {
         guard scrolledTo != key else { return }
         scrolledTo = key
         let verse = Int(snapshot.initialVerse)
+        // Bei Vers 1 oben bleiben, damit die Kapitelüberschrift sichtbar ist (nicht unter der Leiste).
+        guard verse > 1 else { return }
         DispatchQueue.main.async { proxy.scrollTo(verse, anchor: .top) }
     }
 
