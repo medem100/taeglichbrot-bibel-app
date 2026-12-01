@@ -63,7 +63,7 @@ struct HomeView: View {
                 action: openReader
             )
             .accessibilityIdentifier("readNow")
-            if snapshot.status == HomeStatus.locked {
+            if snapshot.status.name == "Locked" {
                 pauseButton
             }
         }
@@ -90,26 +90,26 @@ struct HomeView: View {
     @ViewBuilder
     private func statusCard(_ snapshot: HomeSnapshot) -> some View {
         let status = snapshot.status
-        if status == HomeStatus.free {
+        if status.name == "Free" {
             TbStatusCard(
                 status: .free, title: L10n.statusFree, bodyText: L10n.statusFreeBody(Int(snapshot.readMinutes))
             )
-        } else if status == HomeStatus.pause {
+        } else if status.name == "Pause" {
             TbStatusCard(
                 status: .pause, title: L10n.statusPause, bodyText: L10n.statusPauseBody(Int(snapshot.pauseMinutesLeft))
             )
-        } else if status == HomeStatus.locked {
+        } else if status.name == "Locked" {
             TbStatusCard(
                 status: .locked,
                 title: L10n.statusLocked(Int(snapshot.selectedCount)),
                 bodyText: L10n.statusLockedBody(Int(snapshot.remainingMinutes))
             )
-        } else if status == HomeStatus.offSwitch {
+        } else if status.name == "OffSwitch" {
             TbStatusCard(
                 status: .error, title: L10n.statusOff, bodyText: L10n.statusOffSwitch,
                 action: TbStatusAction(title: L10n.statusTurnOn) { graph.shared.home.turnLockOn() }
             )
-        } else if status == HomeStatus.offNoApps {
+        } else if status.name == "OffNoApps" {
             TbStatusCard(
                 status: .error, title: L10n.statusOff, bodyText: L10n.statusOffNoapps,
                 action: TbStatusAction(title: L10n.statusChooseApps, action: openSettings)
