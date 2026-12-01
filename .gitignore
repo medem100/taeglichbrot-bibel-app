@@ -27,6 +27,15 @@ desktop.ini
 *.keystore
 keystore.properties
 .env
+# iOS-Signierung (fastlane match, App Store Connect)
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+fastlane/report.xml
+
+# Claude Code (lokale Einstellungen)
+.claude/settings.local.json
 
 # iOS: Kopien aus :tools:ios-resources (Schriften, Bibel) und das von XcodeGen erzeugte Projekt (D63, D66)
 ios/TaeglichBrot/Bundled/
