@@ -27,3 +27,12 @@ desktop.ini
 *.keystore
 keystore.properties
 .env
+# iOS-Signierung (fastlane match, App Store Connect)
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+fastlane/report.xml
+
+# Claude Code (lokale Einstellungen)
+.claude/settings.local.json
