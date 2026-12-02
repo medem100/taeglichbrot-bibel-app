@@ -1,7 +1,7 @@
 # CI für Pull Requests und main (docs/09-release-ci.md, D56).
 # Entwurfs-PRs lösen keinen Lauf aus; CI startet, sobald der PR »ready for review« ist. Die Android-Emulator-Tests
 # laufen nur, wenn der PR etwas außerhalb von iOS-Code und Doku ändert, und bei einem Start von Hand (Meilensteinende).
-# Nach dem Merge auf ios läuft nichts erneut: Der PR hat denselben Stand schon getestet.
+# Nach dem Merge auf main läuft nur der schnelle Check (push), die Gerätetests hat der PR schon gemacht.
 name: CI
 
 on:
