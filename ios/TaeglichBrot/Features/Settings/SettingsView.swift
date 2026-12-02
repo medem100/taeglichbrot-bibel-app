@@ -178,11 +178,18 @@ struct SettingsView: View {
         }
     }
 
+    /// Schutz vor sehr großen Dateien (docs/12-sicherheit.md): Sie werden gar nicht erst geladen. Die genaue Grenze
+    /// (2 Mio. Zeichen) prüft der geteilte Code.
+    private static let maxImportBytes = 8 * 1024 * 1024
+
     private func readImport(_ result: Result<URL, Error>) {
         var text: String?
         if case let .success(url) = result {
             let access = url.startAccessingSecurityScopedResource()
-            text = try? String(contentsOf: url, encoding: .utf8)
+            let size = (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+            if size <= Self.maxImportBytes {
+                text = try? String(contentsOf: url, encoding: .utf8)
+            }
             if access { url.stopAccessingSecurityScopedResource() }
         }
         let check = presenter.checkImport(text: text)

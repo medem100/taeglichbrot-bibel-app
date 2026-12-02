@@ -72,7 +72,7 @@ jobs:
       - name: Xcode-Projekt und App-Icon
         if: steps.secrets.outputs.ready == 'true'
         run: |
-          command -v xcodegen >/dev/null || brew install xcodegen
+          source ios/scripts/tools.sh
           command -v rsvg-convert >/dev/null || brew install librsvg
           rsvg-convert -w 1024 -h 1024 --background-color=#12372A brand/3-Bildmarke/app-icon.svg \
             -o ios/TaeglichBrot/Generated/Brand.xcassets/AppIcon.appiconset/AppIcon-1024.png

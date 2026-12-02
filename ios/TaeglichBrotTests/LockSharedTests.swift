@@ -66,4 +66,23 @@ final class LockSharedTests: XCTestCase {
         XCTAssertEqual(store.takeEvents().count, 1)
         XCTAssertTrue(store.takeEvents().isEmpty)
     }
+
+    /// I1: Zwei Prozesse (App, Shield) schreiben unabhängig; nichts geht verloren, älteste zuerst.
+    func testStoreKeepsEveryEventFromSeparateWriters() {
+        let suite = "test-\(UUID().uuidString)"
+        let app = LockStore(defaults: UserDefaults(suiteName: suite)!)
+        let shield = LockStore(defaults: UserDefaults(suiteName: suite)!)
+        shield.append(LockEvent(kind: .pauseStarted, at: date(1, 10)))
+        app.append(LockEvent(kind: .pauseStarted, at: date(1, 9)))
+        XCTAssertEqual(app.takeEvents().map(\.at), [date(1, 9), date(1, 10)])
+        XCTAssertTrue(shield.takeEvents().isEmpty)
+    }
+
+    func testStoreTakesOverLegacyEventArray() throws {
+        let defaults = UserDefaults(suiteName: "test-\(UUID().uuidString)")!
+        let legacy = [LockEvent(kind: .pauseStarted, at: date(1, 8))]
+        defaults.set(try JSONEncoder().encode(legacy), forKey: "events")
+        XCTAssertEqual(LockStore(defaults: defaults).takeEvents(), legacy)
+        XCTAssertNil(defaults.object(forKey: "events"))
+    }
 }

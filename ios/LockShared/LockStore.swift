@@ -37,20 +37,22 @@ public final class LockStore: @unchecked Sendable {
         set { defaults.set(newValue, forKey: Key.selection) }
     }
 
-    public var events: [LockEvent] {
-        get { read([LockEvent].self, Key.events) ?? [] }
-        set { write(newValue, Key.events) }
-    }
-
-    /// Nimmt alle Ereignisse heraus (die App ruft das beim Start und bei jeder Rückkehr auf).
+    /// Nimmt alle Ereignisse heraus (die App ruft das beim Start und bei jeder Rückkehr auf), älteste zuerst.
+    ///
+    /// Jedes Ereignis liegt unter einem eigenen Schlüssel: App und Shield-Erweiterung sind getrennte Prozesse, und ein
+    /// gemeinsames Array (lesen, ändern, schreiben) könnte ein Ereignis verlieren, wenn beide gleichzeitig schreiben.
     public func takeEvents() -> [LockEvent] {
-        let all = events
-        events = []
-        return all
+        var all = read([LockEvent].self, Key.legacyEvents) ?? []
+        defaults.removeObject(forKey: Key.legacyEvents)
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(Key.eventPrefix) {
+            if let event = read(LockEvent.self, key) { all.append(event) }
+            defaults.removeObject(forKey: key)
+        }
+        return all.sorted { $0.at < $1.at }
     }
 
     public func append(_ event: LockEvent) {
-        events += [event]
+        write(event, Key.eventPrefix + UUID().uuidString)
     }
 
     private func read<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
@@ -68,6 +70,8 @@ public final class LockStore: @unchecked Sendable {
     private enum Key {
         static let snapshot = "snapshot"
         static let selection = "selection"
-        static let events = "events"
+        /// Frühere Ablage als ein Array (bis Build I36); wird beim Lesen noch übernommen.
+        static let legacyEvents = "events"
+        static let eventPrefix = "event."
     }
 }
