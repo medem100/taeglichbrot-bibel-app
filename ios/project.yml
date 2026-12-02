@@ -27,11 +27,14 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     DEVELOPMENT_LANGUAGE: de
     SWIFT_EMIT_LOC_STRINGS: NO
+    # Vorstufe zu Swift 6 (docs/12-sicherheit.md, I2): Datenrennen werden als Warnung gemeldet.
+    SWIFT_STRICT_CONCURRENCY: complete
 
 packages:
   SnapshotTesting:
     url: https://github.com/pointfreeco/swift-snapshot-testing
-    from: "1.17.0"
+    # Feste Version statt »from«: ohne eingechecktes Package.resolved (das .xcodeproj wird erzeugt) sonst die neueste.
+    exactVersion: "1.19.7"
 
 targets:
   TaeglichBrot:

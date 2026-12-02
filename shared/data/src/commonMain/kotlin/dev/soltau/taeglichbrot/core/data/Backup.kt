@@ -51,6 +51,14 @@ public object BackupCodec {
     public const val VERSION: Int = 1
     private const val BOOKS = 66
 
+    /**
+     * Obergrenzen für den Import (docs/12-sicherheit.md): Eine echte Sicherung hat pro Tag rund 120 Zeichen, 2 MB
+     * reichen also für Jahrzehnte. Größere Dateien, mehr Tage oder unmögliche Werte gelten als beschädigt.
+     */
+    public const val MAX_CHARS: Int = 2 * 1024 * 1024
+    public const val MAX_DAYS: Int = 20_000
+    private const val SECONDS_PER_DAY = 86_400
+
     private val json = Json {
         ignoreUnknownKeys = true
         prettyPrint = true
@@ -82,6 +90,7 @@ public object BackupCodec {
 
     /** Prüft alles, bevor etwas verändert wird. Wirft [ImportException]. */
     public fun decode(text: String): BackupData {
+        if (text.length > MAX_CHARS) throw ImportException(ImportError.Broken)
         val parsed = guard(if (text.contains(FORMAT)) ImportError.Broken else ImportError.Format) {
             json.decodeFromString(BackupJson.serializer(), text)
         }
@@ -116,8 +125,11 @@ public object BackupCodec {
                 ReadingPosition(it.bookId, it.chapter, it.verse, it.completedBibleRounds.coerceAtLeast(0))
             },
             days = days.map {
-                require(it.goalSeconds > 0 && it.readSeconds >= 0)
+                require(it.goalSeconds in 1..SECONDS_PER_DAY && it.readSeconds in 0..SECONDS_PER_DAY)
                 DayRecord(LocalDate.parse(it.date), it.goalSeconds, it.readSeconds, it.completedAt?.let(::parseInstant))
+            }.also { list ->
+                require(list.size <= MAX_DAYS)
+                require(list.distinctBy { it.date }.size == list.size) { "Datum doppelt" }
             },
             bestStreak = bestStreak.coerceAtLeast(0),
         )

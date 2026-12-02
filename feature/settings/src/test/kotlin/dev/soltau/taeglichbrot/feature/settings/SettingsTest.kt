@@ -4,6 +4,7 @@
 
 package dev.soltau.taeglichbrot.feature.settings
 
+import android.net.Uri
 import android.os.Looper
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -16,6 +17,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.data.AccessibilityStatus
+import dev.soltau.taeglichbrot.core.data.BackupCodec
 import dev.soltau.taeglichbrot.core.data.BackupRepository
 import dev.soltau.taeglichbrot.core.data.ImportError
 import dev.soltau.taeglichbrot.core.data.LockStateHolder
@@ -28,7 +30,9 @@ import dev.soltau.taeglichbrot.core.model.Testament
 import kotlin.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalDate
 import org.junit.Rule
 import org.junit.Test
@@ -123,14 +127,15 @@ class SettingsTest {
         assertThat(SettingsUiState.goalFromTomorrow(DayRecord(today, 300, readSeconds = 30), 10)).isTrue()
     }
 
-    @Test
-    fun turningLockOffResetsServiceWasEnabledAndGoalAppliesToday() {
-        val settings = FakeSettings(Settings(lockedPackages = setOf("a")))
-        val device = FakeDevice().apply { flow.update { it.copy(serviceWasEnabled = true) } }
-        val progress = FakeProgress()
+    private fun viewModel(
+        settings: FakeSettings = FakeSettings(Settings(lockedPackages = setOf("a"))),
+        device: FakeDevice = FakeDevice(),
+        progress: FakeProgress = FakeProgress(),
+        documents: FakeBackupDocuments = FakeBackupDocuments(),
+    ): SettingsViewModel {
         val clock = FakeClock(Instant.parse("2026-11-28T09:00:00Z"))
         val scope = CoroutineScope(Dispatchers.Unconfined)
-        val viewModel = SettingsViewModel(
+        return SettingsViewModel(
             settings,
             progress,
             device,
@@ -140,7 +145,16 @@ class SettingsTest {
             FakeRestrictions(),
             clock,
             BackupRepository(settings, progress, { emptySet() }, clock),
+            documents,
         )
+    }
+
+    @Test
+    fun turningLockOffResetsServiceWasEnabledAndGoalAppliesToday() {
+        val settings = FakeSettings(Settings(lockedPackages = setOf("a")))
+        val device = FakeDevice().apply { flow.update { it.copy(serviceWasEnabled = true) } }
+        val progress = FakeProgress()
+        val viewModel = viewModel(settings, device, progress)
         viewModel.setLockEnabled(false)
         viewModel.setGoal(25)
         viewModel.setPosition(bookId = JOHN, chapter = 3)
@@ -150,6 +164,42 @@ class SettingsTest {
         assertThat(settings.flow.value.goalMinutes).isEqualTo(25)
         assertThat(progress.dayMap.value[today]?.goalSeconds).isEqualTo(25 * 60)
         assertThat(progress.positionFlow.value).isEqualTo(ReadingPosition(JOHN, 3, verse = 1))
+    }
+
+    /** F09: Export läuft im ViewModel (übersteht Drehen) und meldet Erfolg oder Fehler einmalig. */
+    @Test
+    fun exportWritesFileAndReportsResult() {
+        val documents = FakeBackupDocuments()
+        val viewModel = viewModel(documents = documents)
+        val file = Uri.parse("content://test/backup.json")
+        viewModel.export(file)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertThat(documents.files[file]).contains(BackupCodec.FORMAT)
+        assertThat(runBlocking { viewModel.messageFlow.first() }).isEqualTo(SettingsMessage.ExportDone)
+
+        documents.failWrite = true
+        viewModel.export(file)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertThat(runBlocking { viewModel.messageFlow.first() }).isEqualTo(SettingsMessage.ExportFailed)
+    }
+
+    /** F09, docs/12-sicherheit.md: gelesen wird begrenzt; unlesbar → Fehlerdialog, gültig → Bestätigung. */
+    @Test
+    fun importReadsBoundedAndAsksForConfirmation() {
+        val documents = FakeBackupDocuments()
+        val viewModel = viewModel(documents = documents)
+        val unreadable = Uri.parse("content://test/missing.json")
+        documents.files[unreadable] = null
+        viewModel.import(unreadable)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertThat(documents.lastMaxChars).isEqualTo(BackupCodec.MAX_CHARS)
+        assertThat(viewModel.importDialog.value).isEqualTo(ImportDialog.Failed(ImportError.Read))
+
+        val valid = Uri.parse("content://test/backup.json")
+        documents.files[valid] = """{"format":"${BackupCodec.FORMAT}","version":1}"""
+        viewModel.import(valid)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertThat(viewModel.importDialog.value).isInstanceOf(ImportDialog.Confirm::class.java)
     }
 
     /** T54: Die Datenschutzerklärung in der App ist dieselbe Fassung wie auf GitHub Pages. */

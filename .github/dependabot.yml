@@ -1,0 +1,44 @@
+# Abhängigkeits-Updates (D86, docs/12-sicherheit.md). Gebündelt in wenige PRs pro Woche, damit CI (D56) nicht für
+# jedes einzelne Update läuft. Sicherheits-Updates kommen unabhängig davon sofort.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      androidx-compose:
+        patterns: ['androidx.*', 'org.jetbrains.compose*']
+      kotlin:
+        patterns: ['org.jetbrains.kotlin*', 'com.google.devtools.ksp*', 'org.jetbrains.kotlinx*']
+      tooling:
+        patterns: ['com.android.tools*', 'io.gitlab.arturbosch*', 'org.jlleitschuh*', 'com.diffplug*', 'io.github.takahirom*', 'com.mikepenz*']
+      other:
+        patterns: ['*']
+
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: build
+    groups:
+      fastlane:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

@@ -2,11 +2,13 @@
 
 package dev.soltau.taeglichbrot.feature.settings
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.soltau.taeglichbrot.core.bible.BibleRepository
 import dev.soltau.taeglichbrot.core.data.AccessibilityStatus
+import dev.soltau.taeglichbrot.core.data.BackupCodec
 import dev.soltau.taeglichbrot.core.data.BackupData
 import dev.soltau.taeglichbrot.core.data.BackupRepository
 import dev.soltau.taeglichbrot.core.data.DeviceStateRepository
@@ -26,12 +28,15 @@ import dev.soltau.taeglichbrot.core.model.Settings
 import dev.soltau.taeglichbrot.core.model.VerseRef
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -40,6 +45,15 @@ internal sealed interface ImportDialog {
     data class Confirm(val data: BackupData) : ImportDialog
 
     data class Failed(val error: ImportError) : ImportDialog
+}
+
+/** Einmalige Meldungen als Snackbar (F09). */
+internal sealed interface SettingsMessage {
+    data object ExportDone : SettingsMessage
+
+    data object ExportFailed : SettingsMessage
+
+    data class ImportDone(val result: ImportResult) : SettingsMessage
 }
 
 /** Statuskarte oben (F07): aktiv oder der Grund, warum die Sperre aus ist. */
@@ -89,9 +103,13 @@ internal class SettingsViewModel @Inject constructor(
     private val restrictions: SystemRestrictions,
     private val clock: AppClock,
     private val backup: BackupRepository,
+    private val documents: BackupDocuments,
 ) : ViewModel() {
     private val importDialogState = MutableStateFlow<ImportDialog?>(null)
     val importDialog: StateFlow<ImportDialog?> = importDialogState
+
+    private val messages = Channel<SettingsMessage>(Channel.BUFFERED)
+    val messageFlow: Flow<SettingsMessage> = messages.receiveAsFlow()
 
     private val static = MutableStateFlow<Pair<List<Book>, String>?>(null)
     private val advancedProtection = MutableStateFlow(restrictions.advancedProtectionEnabled())
@@ -165,7 +183,21 @@ internal class SettingsViewModel @Inject constructor(
 
     fun exportFileName(): String = backup.fileName()
 
-    suspend fun exportText(): String = backup.export()
+    /**
+     * Export in die gewählte Datei. Läuft im `viewModelScope`, damit ein Drehen des Geräts den Schreibvorgang nicht
+     * abbricht und eine leere Datei zurücklässt.
+     */
+    fun export(uri: Uri) {
+        viewModelScope.launch {
+            val ok = runCatching { documents.write(uri, backup.export()) }.isSuccess
+            messages.send(if (ok) SettingsMessage.ExportDone else SettingsMessage.ExportFailed)
+        }
+    }
+
+    /** Import aus der gewählten Datei: lesen (begrenzt), prüfen, dann bestätigen lassen. */
+    fun import(uri: Uri) {
+        viewModelScope.launch { onImportFile(documents.read(uri, BackupCodec.MAX_CHARS)) }
+    }
 
     /** Datei gelesen (oder [text] `null`, wenn das Lesen scheiterte): prüfen, dann bestätigen lassen. */
     fun onImportFile(text: String?) {
@@ -184,10 +216,10 @@ internal class SettingsViewModel @Inject constructor(
         importDialogState.value = null
     }
 
-    fun confirmImport(onDone: (ImportResult) -> Unit) {
+    fun confirmImport() {
         val dialog = importDialogState.value as? ImportDialog.Confirm ?: return
         importDialogState.value = null
-        viewModelScope.launch { onDone(backup.import(dialog.data)) }
+        viewModelScope.launch { messages.send(SettingsMessage.ImportDone(backup.import(dialog.data))) }
     }
 
     private companion object {

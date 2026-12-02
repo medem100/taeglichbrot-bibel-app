@@ -13,6 +13,7 @@ import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.ElapsedTimeSource
 import javax.inject.Qualifier
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -22,6 +23,11 @@ import kotlinx.coroutines.SupervisorJob
 @Retention(AnnotationRetention.BINARY)
 public annotation class ApplicationScope
 
+/** Dispatcher für Datei- und Datenbankzugriffe; in Tests austauschbar. */
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+public annotation class IoDispatcher
+
 @Module
 @InstallIn(SingletonComponent::class)
 public object DataModule {
@@ -29,6 +35,10 @@ public object DataModule {
     @Singleton
     @ApplicationScope
     public fun provideApplicationScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    @Provides
+    @IoDispatcher
+    public fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
 
     @Provides
     public fun provideClock(): AppClock = SystemAppClock

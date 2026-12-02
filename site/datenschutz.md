@@ -31,7 +31,7 @@ Damit die Sperre funktioniert, nutzt die App – nur wenn du zustimmst und sie i
 
 ## Sicherung (Backup)
 
-Wenn du in Android die Gerätesicherung eingeschaltet hast, sichert Android die oben genannten App-Daten in deinem Google-Konto, damit sie bei einem Handywechsel wiederhergestellt werden können. Diese Sicherung führt Google als Teil von Android durch; es gelten die Datenschutzbestimmungen von Google. Du kannst die Sicherung in den Android-Einstellungen ausschalten.
+Wenn du in Android die Gerätesicherung eingeschaltet hast, sichert Android die oben genannten App-Daten in deinem Google-Konto, damit sie bei einem Handywechsel wiederhergestellt werden können. Ab Android 12 erlaubt die App diese Sicherung nur, wenn Android sie Ende-zu-Ende verschlüsselt; dafür braucht dein Gerät eine Displaysperre (PIN, Muster oder Passwort). Diese Sicherung führt Google als Teil von Android durch; es gelten die Datenschutzbestimmungen von Google. Du kannst die Sicherung in den Android-Einstellungen ausschalten.
 
 Über »Daten exportieren« kannst du selbst eine Datei mit diesen Daten erstellen. Wohin du sie speicherst, entscheidest du.
 

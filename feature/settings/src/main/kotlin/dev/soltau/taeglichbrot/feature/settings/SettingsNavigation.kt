@@ -11,6 +11,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -76,7 +77,23 @@ private fun SettingsRoute(
     val scope = rememberCoroutineScope()
     val copied = stringResource(R.string.source_copied)
     val url = stringResource(R.string.source_url)
-    val backupFiles = rememberBackupFiles(viewModel, snackbar)
+    val backupFiles = rememberBackupFiles(viewModel)
+    val exportDone = stringResource(R.string.export_done)
+    val exportFailed = stringResource(R.string.export_error)
+    LaunchedEffect(viewModel) {
+        viewModel.messageFlow.collect { message ->
+            snackbar.showSnackbar(
+                when (message) {
+                    SettingsMessage.ExportDone -> exportDone
+
+                    SettingsMessage.ExportFailed -> exportFailed
+
+                    is SettingsMessage.ImportDone ->
+                        resources.getString(R.string.import_done, message.result.days, message.result.streak)
+                },
+            )
+        }
+    }
     LifecycleResumeEffect(viewModel) {
         viewModel.onResume()
         onPauseOrDispose { }
@@ -113,13 +130,7 @@ private fun SettingsRoute(
             onOpenSource = { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) },
             onExport = { backupFiles.export(viewModel.exportFileName()) },
             onImport = backupFiles.import,
-            onConfirmImport = {
-                viewModel.confirmImport { result ->
-                    scope.launch {
-                        snackbar.showSnackbar(resources.getString(R.string.import_done, result.days, result.streak))
-                    }
-                }
-            },
+            onConfirmImport = viewModel::confirmImport,
             onDismissImport = viewModel::dismissImport,
         ),
     )
@@ -129,37 +140,12 @@ private fun SettingsRoute(
 private class BackupFiles(val export: (String) -> Unit, val import: () -> Unit)
 
 @Composable
-private fun rememberBackupFiles(viewModel: SettingsViewModel, snackbar: SnackbarHostState): BackupFiles {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val done = stringResource(R.string.export_done)
-    val failed = stringResource(R.string.export_error)
+private fun rememberBackupFiles(viewModel: SettingsViewModel): BackupFiles {
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(MIME_JSON)) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            val ok = runCatching {
-                val text = viewModel.exportText()
-                withContext(Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(uri, "wt").use { out ->
-                        requireNotNull(out).write(text.toByteArray(Charsets.UTF_8))
-                    }
-                }
-            }.isSuccess
-            snackbar.showSnackbar(if (ok) done else failed)
-        }
+        if (uri != null) viewModel.export(uri)
     }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
-            val text = withContext(Dispatchers.IO) {
-                runCatching {
-                    context.contentResolver.openInputStream(uri).use { input ->
-                        requireNotNull(input).bufferedReader(Charsets.UTF_8).readText()
-                    }
-                }.getOrNull()
-            }
-            viewModel.onImportFile(text)
-        }
+        if (uri != null) viewModel.import(uri)
     }
     return remember(exporter, importer) {
         BackupFiles(export = { exporter.launch(it) }, import = { importer.launch(IMPORT_TYPES) })

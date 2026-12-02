@@ -123,6 +123,18 @@ class BackupTest {
             error("""{"format":"dev.soltau.taeglichbrot.backup","version":1,"days":["""),
         ).isEqualTo(ImportError.Broken)
         assertThat(error("""{"format":"dev.soltau.taeglichbrot.backup","version":2}""")).isEqualTo(ImportError.Version)
+        // Grenzen (docs/12-sicherheit.md): zu groß, doppelte Tage, unmögliche Sekunden.
+        assertThat(error(" ".repeat(BackupCodec.MAX_CHARS + 1))).isEqualTo(ImportError.Broken)
+        val day = """{"date":"2026-11-27","goalSeconds":300,"readSeconds":300}"""
+        assertThat(
+            error("""{"format":"dev.soltau.taeglichbrot.backup","version":1,"days":[$day,$day]}"""),
+        ).isEqualTo(ImportError.Broken)
+        assertThat(
+            error(
+                """{"format":"dev.soltau.taeglichbrot.backup","version":1,""" +
+                    """"days":[{"date":"2026-11-27","goalSeconds":300,"readSeconds":90000}]}""",
+            ),
+        ).isEqualTo(ImportError.Broken)
         assertThat(
             error(
                 """{"format":"dev.soltau.taeglichbrot.backup","version":1,""" +

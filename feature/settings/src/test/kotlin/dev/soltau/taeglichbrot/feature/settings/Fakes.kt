@@ -2,6 +2,7 @@
 
 package dev.soltau.taeglichbrot.feature.settings
 
+import android.net.Uri
 import dev.soltau.taeglichbrot.core.bible.BibleRepository
 import dev.soltau.taeglichbrot.core.data.DeviceStateRepository
 import dev.soltau.taeglichbrot.core.data.ProgressRepository
@@ -146,6 +147,22 @@ internal class FakeRestrictions(var advanced: Boolean = false, var restricted: B
     override fun advancedProtectionEnabled(): Boolean = advanced
 
     override fun restrictedSettingsPossible(): Boolean = restricted
+}
+
+/** Dateien im Speicher statt Storage Access Framework. `null` in [files]: Datei nicht lesbar. */
+internal class FakeBackupDocuments(var failWrite: Boolean = false) : BackupDocuments {
+    val files = mutableMapOf<Uri, String?>()
+    var lastMaxChars: Int? = null
+
+    override suspend fun write(uri: Uri, text: String) {
+        check(!failWrite) { "Schreiben fehlgeschlagen" }
+        files[uri] = text
+    }
+
+    override suspend fun read(uri: Uri, maxChars: Int): String? {
+        lastMaxChars = maxChars
+        return files[uri]
+    }
 }
 
 internal const val JOHN = 43

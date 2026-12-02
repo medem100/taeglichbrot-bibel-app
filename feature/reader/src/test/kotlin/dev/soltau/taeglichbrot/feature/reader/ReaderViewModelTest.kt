@@ -49,10 +49,10 @@ class ReaderViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun TestScope.viewModel(): ReaderViewModel {
+    private fun TestScope.viewModel(args: SavedStateHandle = SavedStateHandle()): ReaderViewModel {
         val elapsed = ElapsedTimeSource { testScheduler.currentTime }
         val lock = LockStateHolder(settings, progress, device, clock, backgroundScope)
-        return ReaderViewModel(SavedStateHandle(), FakeBible(), progress, settings, device, lock, clock, elapsed).also {
+        return ReaderViewModel(args, FakeBible(), progress, settings, device, lock, clock, elapsed).also {
             backgroundScope.launch { it.state.collect {} }
             runCurrent()
         }
@@ -154,5 +154,27 @@ class ReaderViewModelTest {
         assertThat(progress.positionFlow.value).isEqualTo(ReadingPosition(2, 2, 1))
         assertThat(vm.state.value.content?.book?.name).isEqualTo("2. Mose")
         assertThat(vm.state.value.content?.next?.first?.name).isEqualTo("Offenbarung")
+    }
+
+    @Test
+    fun backToAppOnlyForLockedPackageWithShortenedLabel() = runTest(dispatcher) {
+        val locked = viewModel(
+            SavedStateHandle(
+                mapOf(
+                    ReaderViewModel.ARG_PACKAGE to "com.instagram.android",
+                    ReaderViewModel.ARG_LABEL to "x".repeat(200),
+                ),
+            ),
+        )
+        assertThat(locked.state.value.backToApp?.packageName).isEqualTo("com.instagram.android")
+        assertThat(locked.state.value.backToApp?.label).hasLength(ReaderViewModel.MAX_LABEL_LENGTH)
+
+        // Fremde Apps können MainActivity mit beliebigen Extras starten: kein Rücksprung zu nicht gesperrten Apps.
+        val foreign = viewModel(
+            SavedStateHandle(
+                mapOf(ReaderViewModel.ARG_PACKAGE to "com.example.phishing", ReaderViewModel.ARG_LABEL to "Bank"),
+            ),
+        )
+        assertThat(foreign.state.value.backToApp).isNull()
     }
 }

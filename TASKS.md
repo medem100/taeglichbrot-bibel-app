@@ -129,7 +129,8 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [x] Logo-Paket (`Taeglich-Brot-Logo.zip` aus dem Design System) nach `brand/` entpacken.
 - [x] Impressum-Angaben in `site/impressum.md` eintragen.
 - [ ] Projektseite (D76): Settings → Pages → Source »GitHub Actions« einstellen, dann den Workflow `Pages` einmal von Hand starten. Die Adresse ist `https://medem100.github.io/taeglichbrot-bibel-app/`, Datenschutz unter `…/datenschutz/` (auch in der Play Console eintragen). Das Repo `medem100/impressum` und das Secret `IMPRESSUM_DEPLOY_KEY` werden nicht mehr gebraucht.
-- [ ] Play-Entwicklerkonto anlegen, Upload-Keystore erzeugen, Secrets in GitHub eintragen.
+- [ ] Play-Entwicklerkonto anlegen, Upload-Keystore erzeugen, Secrets in GitHub eintragen (im Environment `release-android`, D87).
+- [ ] Repo absichern (D87, `docs/12-sicherheit.md`): Ruleset für `main` und Tag-Ruleset für `v*`/`ios-v*` aktivieren; Environments `release-android` und `release-ios` mit dir als Required Reviewer; die iOS-Secrets dorthin umziehen (neu eintragen, dann auf Repo-Ebene löschen); Dependabot-Alerts und Private Vulnerability Reporting einschalten; `MATCH_DEPLOY_KEY` auf nur lesend umstellen.
 - [ ] 20–25 Tester für den geschlossenen Test organisieren (Jugendkreis; mindestens 12 müssen 14 Tage am Stück eingetragen bleiben und die App wirklich nutzen).
 - [ ] Zielgruppe in der Play Console: 13+ (D38). Länder: DE, AT, CH (D37).
 - [ ] Händlerstatus in der Play Console erklären (»kein Händler«).

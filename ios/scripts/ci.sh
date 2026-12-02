@@ -7,9 +7,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-echo "== Werkzeuge"
-command -v xcodegen >/dev/null || brew install xcodegen
-command -v swiftlint >/dev/null || brew install swiftlint
+echo "== Werkzeuge (feste Versionen, geprüft)"
+source scripts/tools.sh
 command -v rsvg-convert >/dev/null || brew install librsvg
 
 echo "== App-Icon aus der Bildmarke (D68, nur gerendert, nicht nachgezeichnet)"

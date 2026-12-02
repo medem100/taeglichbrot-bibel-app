@@ -86,8 +86,14 @@ internal class ReaderViewModel @Inject constructor(
     private val clock: AppClock,
     private val elapsed: ElapsedTimeSource,
 ) : ViewModel() {
-    private val backToApp: BackToApp? = savedStateHandle.get<String>(ARG_PACKAGE)?.let { pkg ->
-        BackToApp(pkg, savedStateHandle.get<String>(ARG_LABEL) ?: pkg)
+    /**
+     * Herkunft aus dem Intent. Die `MainActivity` ist exportiert, die Werte können also von jeder App kommen
+     * (docs/12-sicherheit.md): Sie gelten nur für eine App, die die Person selbst gesperrt hat, und das Label wird
+     * gekürzt.
+     */
+    private val requestedBackToApp: BackToApp? = savedStateHandle.get<String>(ARG_PACKAGE)?.let { pkg ->
+        val label = savedStateHandle.get<String>(ARG_LABEL)?.trim()?.take(MAX_LABEL_LENGTH)
+        BackToApp(pkg, label?.takeIf { it.isNotEmpty() } ?: pkg)
     }
 
     private val sessionMutex = Mutex()
@@ -128,7 +134,7 @@ internal class ReaderViewModel @Inject constructor(
             readSeconds = read,
             done = done,
             showBanner = done && d.doneBannerDismissedOn != day,
-            backToApp = backToApp,
+            backToApp = requestedBackToApp?.takeIf { it.packageName in s.lockedPackages },
             books = bible.books(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ReaderUiState())
@@ -245,6 +251,7 @@ internal class ReaderViewModel @Inject constructor(
     companion object {
         const val ARG_PACKAGE = "fromPackage"
         const val ARG_LABEL = "fromLabel"
+        const val MAX_LABEL_LENGTH = 50
         private const val TICK_MS = 1_000L
         private const val STOP_TIMEOUT_MS = 5_000L
     }
