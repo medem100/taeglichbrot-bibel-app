@@ -86,7 +86,7 @@ struct OnboardingView: View {
             }
         default:
             VStack(alignment: .leading, spacing: TbSpace.space4) {
-                let ready = graph.lock.controller.isAuthorized && graph.lock.controller.selectionCount > 0
+                let ready = graph.lock.isAuthorized && graph.lock.selectionCount > 0
                 title(ready ? L10n.onbDoneTitle : L10n.onbDoneTitleOff)
                 Text(ready ? L10n.onbDoneBody : L10n.onbDoneLater)
                     .tbText(TbType.bodyLarge)
@@ -97,6 +97,33 @@ struct OnboardingView: View {
 
     @ViewBuilder
     private var actions: some View {
+        if step == 4 {
+            screenTimeActions
+        } else {
+            stepActions
+        }
+    }
+
+    /// Schritt 4: drei Buttons passen nicht in eine Zeile (»Bild-schirmzeit erlauben« brach um). Der Haupt-Button
+    /// steht allein über voller Breite, darunter Zurück und Nicht jetzt.
+    private var screenTimeActions: some View {
+        VStack(spacing: TbSpace.space2) {
+            TbButton(title: L10n.iosOnbScreentimeCta, fullWidth: true) {
+                Task {
+                    await graph.lock.requestPermission()
+                    go(graph.lock.isAuthorized ? 5 : 6)
+                }
+            }
+            .accessibilityIdentifier("onbAllow")
+            HStack(spacing: TbSpace.space2) {
+                TbButton(title: L10n.actionBack, variant: .text) { go(step - 1) }
+                Spacer()
+                TbButton(title: L10n.iosActionNotNow, variant: .text) { go(6) }
+            }
+        }
+    }
+
+    private var stepActions: some View {
         HStack(spacing: TbSpace.space2) {
             if step > 1 && step < 6 {
                 TbButton(title: L10n.actionBack, variant: .text) { go(step - 1) }
@@ -108,15 +135,6 @@ struct OnboardingView: View {
                     .accessibilityIdentifier("onbNext")
             case 3:
                 EmptyView()
-            case 4:
-                TbButton(title: L10n.iosActionNotNow, variant: .text) { go(6) }
-                TbButton(title: L10n.iosOnbScreentimeCta) {
-                    Task {
-                        await graph.lock.requestPermission()
-                        go(graph.lock.controller.isAuthorized ? 5 : 6)
-                    }
-                }
-                .accessibilityIdentifier("onbAllow")
             case 6:
                 TbButton(title: L10n.onbDoneCta, size: .medium) { presenter.finish() }
                     .accessibilityIdentifier("onbDone")

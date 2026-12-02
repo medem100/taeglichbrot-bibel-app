@@ -1,5 +1,6 @@
 // This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
+import FamilyControls
 import Foundation
 import LockShared
 import Observation
@@ -17,11 +18,24 @@ final class LockCoordinator {
     @ObservationIgnored private var watch: Watch?
     private(set) var decision: LockDecision?
     private(set) var notificationsAllowed = false
+    /// Beobachtbare Kopien für die Oberfläche: `controller` ist kein `@Observable`, Ansichten lesen nur diese
+    /// Werte. Sonst zeigen Startseite, Statuskarte und Liste unterschiedlich alte Zahlen.
+    private(set) var isAuthorized = false
+    private(set) var selectionCount = 0
 
     init(graph: IosGraph, controller: LockController, store: LockStore) {
         self.graph = graph
         self.controller = controller
         self.store = store
+        publishAvailability()
+    }
+
+    /// Zahlen sofort an Oberfläche und Presenter geben, ohne vorher auf etwas zu warten.
+    private func publishAvailability() {
+        isAuthorized = controller.isAuthorized
+        selectionCount = controller.selectionCount
+        graph.lock.setSelectionCount(count: Int32(isAuthorized ? selectionCount : 0))
+        graph.home.setLockAvailability(permitted: isAuthorized, selectedCount: Int32(selectionCount))
     }
 
     /// Beim Start und bei jeder Rückkehr in den Vordergrund.
@@ -31,10 +45,7 @@ final class LockCoordinator {
         }
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         notificationsAllowed = settings.authorizationStatus == .authorized
-        graph.lock.setSelectionCount(count: Int32(controller.isAuthorized ? controller.selectionCount : 0))
-        graph.home.setLockAvailability(
-            permitted: controller.isAuthorized, selectedCount: Int32(controller.selectionCount)
-        )
+        publishAvailability()
         if watch == nil {
             watch = graph.watch(flow: graph.lock.decisions) { [weak self] next in
                 guard let decision = next as? LockDecision else { return }
@@ -55,8 +66,10 @@ final class LockCoordinator {
     }
 
     /// Auswahl aus dem `FamilyActivityPicker` übernehmen.
-    func selectionChanged() async {
-        await refresh()
+    func setSelection(_ selection: FamilyActivitySelection) {
+        controller.selection = selection
+        publishAvailability()
+        Task { await refresh() }
     }
 
     /// F08 in der App: Notfall-Pause starten (R13). `false`, wenn heute schon benutzt.

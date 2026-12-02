@@ -12,8 +12,8 @@ struct AppPickerButton: View {
     var body: some View {
         TbListItem(
             headline: L10n.setApps,
-            supporting: graph.lock.controller.selectionCount > 0
-                ? L10n.iosAppsSelected(graph.lock.controller.selectionCount) : L10n.statusOffNoapps,
+            supporting: graph.lock.selectionCount > 0
+                ? L10n.iosAppsSelected(graph.lock.selectionCount) : L10n.statusOffNoapps,
             icon: .block,
             showChevron: true
         ) {
@@ -22,8 +22,7 @@ struct AppPickerButton: View {
         }
         .familyActivityPicker(isPresented: $showPicker, selection: $selection)
         .onChange(of: selection) { _, newValue in
-            graph.lock.controller.selection = newValue
-            Task { await graph.lock.selectionChanged() }
+            graph.lock.setSelection(newValue)
         }
         .accessibilityIdentifier("pickApps")
     }
