@@ -3,9 +3,11 @@
     Android Auto Backup ab API 31 (F09). Im Backup: app.db und datastore/settings.
     Nicht im Backup: datastore/device_state (gerätebezogen, docs/03) und luther1912.db (kommt aus den Assets).
     Muss zu backup_rules.xml (API 26–30) passen; BackupRulesTest prüft beide.
+    Cloud-Backup nur mit Ende-zu-Ende-Verschlüsselung (Displaysperre): Die Lesedaten lassen auf den Glauben schließen
+    (docs/12-sicherheit.md).
 -->
 <data-extraction-rules>
-    <cloud-backup disableIfNoEncryptionCapabilities="false">
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
         <include domain="database" path="." />
         <exclude domain="database" path="luther1912.db" />
         <exclude domain="database" path="luther1912.db-shm" />

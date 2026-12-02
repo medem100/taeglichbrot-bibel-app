@@ -59,19 +59,26 @@ public class BlockerAccessibilityService : AccessibilityService() {
     private var lastSeenPackage: String? = null
     private var lastLockStart: Pair<String, Long>? = null
 
+    // Werden im Hintergrund berechnet und auf dem Main-Thread gelesen: @Volatile für die Sichtbarkeit.
+    @Volatile
     private var keyboards: Set<String> = emptySet()
+
+    @Volatile
     private var launchers: Set<String> = emptySet()
     private val activityCache = ConcurrentHashMap<String, Boolean>()
+
+    /** Neue oder entfernte Tastaturen und Launcher (Installation, Update, Tastaturwechsel) neu einlesen. */
+    private val packageChanges = PackageChanges(this) {
+        activityCache.clear()
+        refreshPackageSets()
+    }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
         status.onServiceConnected()
-        appScope.launch(Dispatchers.IO) {
-            device.setServiceWasEnabled(true)
-            keyboards = getSystemService(InputMethodManager::class.java)?.inputMethodList
-                ?.map { it.packageName }?.toSet().orEmpty()
-            launchers = homePackages()
-        }
+        appScope.launch(Dispatchers.IO) { device.setServiceWasEnabled(true) }
+        refreshPackageSets()
+        packageChanges.register()
         // R14/R14a: Nach jedem Zustandswechsel den nächsten Check neu planen.
         stateJob = appScope.launch(Dispatchers.Main) {
             lockState.state.filterNotNull().collect { scheduleCheck(it) }
@@ -82,7 +89,18 @@ public class BlockerAccessibilityService : AccessibilityService() {
         status.onServiceDisconnected()
         stateJob?.cancel()
         handler.removeCallbacks(scheduledCheck)
+        packageChanges.unregister()
         return super.onUnbind(intent)
+    }
+
+    @Suppress("DEPRECATION") // queryIntentActivities(Intent, Int): die Flags-Variante gibt es erst ab API 33
+    private fun refreshPackageSets() {
+        appScope.launch(Dispatchers.IO) {
+            keyboards = getSystemService(InputMethodManager::class.java)?.inputMethodList
+                ?.map { it.packageName }?.toSet().orEmpty()
+            val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            launchers = packageManager.queryIntentActivities(home, 0).map { it.activityInfo.packageName }.toSet()
+        }
     }
 
     override fun onInterrupt() = Unit
@@ -141,12 +159,6 @@ public class BlockerAccessibilityService : AccessibilityService() {
                 .isSuccess
         }
         return true
-    }
-
-    private fun homePackages(): Set<String> {
-        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
-        @Suppress("DEPRECATION")
-        return packageManager.queryIntentActivities(intent, 0).map { it.activityInfo.packageName }.toSet()
     }
 
     private companion object {

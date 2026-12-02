@@ -41,8 +41,8 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
             }?.let(Instant::fromEpochMilliseconds),
             serviceWasEnabled = prefs[SERVICE_WAS_ENABLED] ?: false,
             pauseUntil = prefs[PAUSE_UNTIL]?.takeIf { it > 0 }?.let(Instant::fromEpochMilliseconds),
-            pauseUsedOn = prefs[PAUSE_USED_ON]?.takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
-            doneBannerDismissedOn = prefs[DONE_BANNER_DISMISSED_ON]?.takeIf { it.isNotEmpty() }?.let(LocalDate::parse),
+            pauseUsedOn = prefs[PAUSE_USED_ON].toDateOrNull(),
+            doneBannerDismissedOn = prefs[DONE_BANNER_DISMISSED_ON].toDateOrNull(),
             onboardingStep = prefs[ONBOARDING_STEP] ?: 1,
         )
     }
@@ -69,6 +69,13 @@ internal class DataStoreDeviceStateRepository(private val store: DataStore<Prefe
     override suspend fun setOnboardingStep(step: Int) {
         store.edit { it[ONBOARDING_STEP] = step }
     }
+
+    /**
+     * Ein beschädigter Wert (z. B. aus einer fremden Wiederherstellung) darf die App nicht bei jedem Start abstürzen
+     * lassen: lieber `null` (Pause verfügbar, Banner sichtbar).
+     */
+    private fun String?.toDateOrNull(): LocalDate? =
+        this?.takeIf { it.isNotEmpty() }?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 
     companion object {
         /** Dateiname `datastore/device_state.preferences_pb`, vom Backup ausgeschlossen (F09). */

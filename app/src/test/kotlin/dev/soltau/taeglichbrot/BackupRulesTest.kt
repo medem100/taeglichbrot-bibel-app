@@ -27,7 +27,7 @@ class BackupRulesTest {
             assertThat(rules(element)).containsExactlyElementsIn(expected)
         }
         val cloud = root.getElementsByTagName("cloud-backup").item(0) as Element
-        assertThat(cloud.getAttribute("disableIfNoEncryptionCapabilities")).isEqualTo("false")
+        assertThat(cloud.getAttribute("disableIfNoEncryptionCapabilities")).isEqualTo("true")
     }
 
     @Test

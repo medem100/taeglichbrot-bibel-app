@@ -1,9 +1,9 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-// D85: Bekannte CVEs in Bibliotheken, die AGP 9.5.3 und Kover 0.9.11 in den Build-Klassenpfad ziehen (nur Build-Zeit,
-// nicht im APK). Die Plugins hängen davon ab; hier werden die Versionen auf die behobenen angehoben. Entfernen, sobald
-// AGP bzw. Kover selbst mindestens diese Versionen mitbringen (der Workflow »Security« meldet neue Funde).
 buildscript {
+    // D85: Bekannte CVEs in Bibliotheken, die AGP 9.5.3 und Kover 0.9.11 in den Build-Klassenpfad ziehen (nur
+    // Build-Zeit, nicht im APK). Hier werden sie auf die behobenen Versionen angehoben. Entfernen, sobald AGP bzw. Kover
+    // selbst mindestens diese Versionen mitbringen (der Workflow »Security« meldet neue Funde).
     dependencies {
         constraints {
             classpath("org.bouncycastle:bcprov-jdk18on:1.87") { because("CVE-2026-8763, CVE-2026-13506") }
@@ -41,7 +41,7 @@ plugins {
 spotless {
     kotlinGradle {
         target("*.gradle.kts", "build-logic/*.gradle.kts", "build-logic/convention/*.gradle.kts")
-        licenseHeaderFile(rootProject.file("config/spotless/license-header.txt"), "(plugins|import|pluginManagement|dependencyResolutionManagement|rootProject|dependencies)")
+        licenseHeaderFile(rootProject.file("config/spotless/license-header.txt"), "(buildscript|plugins|import|pluginManagement|dependencyResolutionManagement|rootProject|dependencies)")
     }
     kotlin {
         target("build-logic/convention/src/**/*.kt")

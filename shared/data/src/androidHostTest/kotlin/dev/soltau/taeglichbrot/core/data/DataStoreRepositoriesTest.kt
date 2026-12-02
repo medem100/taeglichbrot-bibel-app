@@ -2,6 +2,7 @@
 
 package dev.soltau.taeglichbrot.core.data
 
+import androidx.datastore.preferences.core.edit
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.DeviceState
@@ -63,5 +64,17 @@ class DataStoreRepositoriesTest {
                 pauseUsedOn = LocalDate(2026, 11, 28),
             ),
         )
+    }
+
+    @Test
+    fun corruptDatesInDeviceStateAreIgnored() = runTest {
+        val store = testDataStore(backgroundScope, "device")
+        store.edit {
+            it[DataStoreDeviceStateRepository.PAUSE_USED_ON] = "kaputt"
+            it[DataStoreDeviceStateRepository.DONE_BANNER_DISMISSED_ON] = "2026-13-45"
+        }
+        val state = DataStoreDeviceStateRepository(store).state.first()
+        assertThat(state.pauseUsedOn).isNull()
+        assertThat(state.doneBannerDismissedOn).isNull()
     }
 }
