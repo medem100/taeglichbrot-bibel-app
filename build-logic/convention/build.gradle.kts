@@ -42,6 +42,18 @@ gradlePlugin {
             id = "tb.kotlin.jvm"
             implementationClass = "KotlinJvmConventionPlugin"
         }
+        register("kotlinMultiplatform") {
+            id = "tb.kotlin.multiplatform"
+            implementationClass = "KotlinMultiplatformConventionPlugin"
+        }
+        register("kotlinMultiplatformAndroid") {
+            id = "tb.kotlin.multiplatform.android"
+            implementationClass = "KotlinMultiplatformAndroidConventionPlugin"
+        }
+        register("kotlinMultiplatformIos") {
+            id = "tb.kotlin.multiplatform.ios"
+            implementationClass = "KotlinMultiplatformIosConventionPlugin"
+        }
         register("compose") {
             id = "tb.compose"
             implementationClass = "ComposeConventionPlugin"

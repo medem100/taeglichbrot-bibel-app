@@ -3,8 +3,6 @@
 plugins {
     alias(libs.plugins.tb.android.library)
     alias(libs.plugins.tb.hilt)
-    alias(libs.plugins.androidx.room)
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -18,20 +16,12 @@ kotlin {
     explicitApi()
 }
 
-// Schema-Export für app.db (docs/03): jede Änderung braucht eine Migration und einen Test.
-room {
-    schemaDirectory("$projectDir/schemas")
-}
-
 dependencies {
-    api(project(":core:domain"))
+    // Geteilter Speicher (Room, DataStore, Repositories, Backup, LockStateHolder), D79.
+    api(project(":shared:data"))
     api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.androidx.room.runtime)
-    implementation(libs.androidx.room.ktx)
-    ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.junit4)
     testImplementation(libs.truth)
@@ -39,5 +29,4 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
-    testImplementation(libs.androidx.room.testing)
 }

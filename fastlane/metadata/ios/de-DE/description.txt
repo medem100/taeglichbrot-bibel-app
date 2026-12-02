@@ -1,0 +1,32 @@
+Täglich Brot sperrt Apps wie Instagram, TikTok oder YouTube, bis du heute in der Bibel gelesen hast. Danach sind alle Apps frei bis Mitternacht.
+
+„Der Mensch lebt nicht vom Brot allein, sondern von einem jeglichen Wort, das durch den Mund Gottes geht.“ – Matthäus 4,4
+
+SO FUNKTIONIERT'S
+• Du wählst die Apps, die warten sollen.
+• Öffnest du eine davon, wartet erst dein Brot für heute.
+• Du liest ein Kapitel, bis der Timer voll ist.
+• Danach sind alle Apps frei bis Mitternacht. Morgen geht's weiter.
+
+KAPITEL FÜR KAPITEL
+• Die ganze Bibel offline: Lutherbibel 1912, gemeinfrei
+• Du liest der Reihe nach, die App merkt sich, wo du stehst
+• Der Timer läuft nur, solange du liest
+• Lesezeit wählbar: 1, 5, 10 oder 25 Minuten am Tag
+
+JEDEN TAG EIN STÜCK
+• Die Startseite zeigt, ob deine Apps warten und wie viele Tage du am Stück gelesen hast
+• Ein Joker sorgt dafür, dass ein einzelner verpasster Tag die Serie nicht beendet
+
+FREUNDLICH, ABER BESTIMMT
+• Notfall-Pause: 5 Minuten frei, einmal am Tag
+• Sperre jederzeit ausschaltbar
+
+RUHIG, PRIVAT, DEINS
+• Hell oder dunkel, vier Schriftgrößen
+• Kein Konto, kein Server, keine Werbung, kein Tracking
+• Die App hat keinen Internetzugang
+• Open Source (MPL-2.0)
+
+BILDSCHIRMZEIT
+Damit die Sperre funktioniert, nutzt Täglich Brot die Bildschirmzeit von iOS. Du wählst die Apps selbst aus; Täglich Brot sieht dabei keine App-Namen und nicht, welche Apps du wann nutzt. Nichts verlässt dein iPhone. Du kannst die Sperre jederzeit ausschalten oder die Erlaubnis in den Einstellungen entziehen.
