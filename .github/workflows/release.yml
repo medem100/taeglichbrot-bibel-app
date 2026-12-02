@@ -1,5 +1,7 @@
 # Release bei Tag v* (docs/09-release-ci.md): prüfen, signiertes AAB bauen, ins interne Test-Track laden,
 # AAB und mapping.txt an das GitHub-Release hängen. Hochstufen erfolgt manuell in der Play Console.
+# D87: Der Build-Job sieht die Signier- und Play-Secrets (Environment release-android, Freigabe durch André), hat aber nur
+# Leserechte auf das Repo. Nur der kleine Job github-release darf schreiben und sieht keine Secrets.
 name: Release
 
 on:
@@ -11,17 +13,21 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     name: Release ${{ github.ref_name }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    environment: release-android
+    outputs:
+      app-version: ${{ steps.version.outputs.app-version }}
+      version-code: ${{ steps.version.outputs.version-code }}
     env:
       VERSION_NAME: ${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -32,16 +38,17 @@ jobs:
             echo "::error::Tag $VERSION_NAME zeigt auf einen Commit, der nicht in main ist (D78)"; exit 1
           fi
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: |
             21
             17
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       - name: Version aus dem Tag
+        id: version
         run: |
           name="${VERSION_NAME#v}"
           if ! [[ "$name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
@@ -51,6 +58,8 @@ jobs:
           IFS=. read -r major minor patch <<< "$name"
           code=$((major * 10000 + minor * 100 + patch))
           echo "APP_VERSION_CODE=$code" >> "$GITHUB_ENV"
+          echo "app-version=$name" >> "$GITHUB_OUTPUT"
+          echo "version-code=$code" >> "$GITHUB_OUTPUT"
           test -f "fastlane/metadata/android/de-DE/changelogs/$code.txt" \
             || { echo "::error::Changelog fastlane/metadata/android/de-DE/changelogs/$code.txt fehlt"; exit 1; }
 
@@ -82,7 +91,7 @@ jobs:
           jarsigner -verify app/build/outputs/bundle/release/app-release.aab | tee /tmp/verify.txt
           grep -q "jar verified" /tmp/verify.txt
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.4'
           bundler-cache: true
@@ -96,12 +105,41 @@ jobs:
           fi
           bundle exec fastlane internal
 
+      - name: AAB und mapping.txt für das GitHub-Release
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/bundle/release/app-release.aab "dist/taeglich-brot-$APP_VERSION.aab"
+          cp app/build/outputs/mapping/release/mapping.txt "dist/mapping-$APP_VERSION.txt"
+          cp "fastlane/metadata/android/de-DE/changelogs/$APP_VERSION_CODE.txt" dist/notes.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.ref_name }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  github-release:
+    name: GitHub-Release ${{ github.ref_name }}
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: release-${{ github.ref_name }}
+          path: dist
+
       - name: GitHub-Release mit AAB und mapping.txt
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          APP_VERSION: ${{ needs.release.outputs.app-version }}
         run: |
-          cp app/build/outputs/bundle/release/app-release.aab "taeglich-brot-$APP_VERSION.aab"
-          cp app/build/outputs/mapping/release/mapping.txt "mapping-$APP_VERSION.txt"
-          gh release create "$VERSION_NAME" "taeglich-brot-$APP_VERSION.aab" "mapping-$APP_VERSION.txt" \
+          gh release create "$TAG" "dist/taeglich-brot-$APP_VERSION.aab" "dist/mapping-$APP_VERSION.txt" \
+            --verify-tag \
             --title "Täglich Brot $APP_VERSION" \
-            --notes-file "fastlane/metadata/android/de-DE/changelogs/$APP_VERSION_CODE.txt"
+            --notes-file dist/notes.txt
