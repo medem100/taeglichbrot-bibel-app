@@ -70,6 +70,8 @@ targets:
           - Bundled/Fonts/newsreader.ttf
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+          # Verlangt App Store Connect (90474), weil die App im iPad-Kompatibilitätsmodus läuft (D84).
+          - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         UIApplicationSupportsIndirectInputEvents: true
