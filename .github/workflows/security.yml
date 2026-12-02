@@ -1,0 +1,55 @@
+# Abhängigkeiten gegen bekannte Schwachstellen (OSV) prüfen (D86, docs/12-sicherheit.md): App-Inhalt
+# (releaseRuntimeClasspath), Build-Werkzeug (buildEnvironment) und fastlane (Gemfile.lock). Wöchentlich, bei
+# Änderungen an Abhängigkeiten und von Hand. Ein Fund lässt den Lauf scheitern.
+name: Security
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'gradle/**'
+      - '**/*.gradle.kts'
+      - 'Gemfile.lock'
+      - '.github/scripts/osv-check.py'
+      - '.github/workflows/security.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  osv:
+    name: Abhängigkeiten (OSV)
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            17
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Abhängigkeitsbäume
+        run: |
+          mkdir -p build/osv
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/osv/runtime.txt
+          ./gradlew -q buildEnvironment > build/osv/buildenv.txt
+
+      - name: OSV-Abfrage
+        run: >
+          python3 .github/scripts/osv-check.py
+          --gradle build/osv/runtime.txt
+          --gradle build/osv/buildenv.txt
+          --gemfile Gemfile.lock
