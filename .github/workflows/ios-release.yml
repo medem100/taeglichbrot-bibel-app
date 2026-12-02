@@ -66,6 +66,11 @@ jobs:
           command -v rsvg-convert >/dev/null || brew install librsvg
           rsvg-convert -w 1024 -h 1024 --background-color=#12372A brand/3-Bildmarke/app-icon.svg \
             -o ios/TaeglichBrot/Generated/Brand.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          # App Store lehnt Icons mit Alphakanal ab: einmal über JPEG (ohne Alpha) zurück nach PNG.
+          icon=ios/TaeglichBrot/Generated/Brand.xcassets/AppIcon.appiconset/AppIcon-1024.png
+          sips -s format jpeg -s formatOptions 100 "$icon" --out /tmp/icon.jpg >/dev/null
+          sips -s format png /tmp/icon.jpg --out "$icon" >/dev/null
+          sips -g hasAlpha "$icon"
           (cd ios && xcodegen generate --spec project.yml)
 
       - uses: ruby/setup-ruby@v1

@@ -22,6 +22,7 @@ settings:
     TARGETED_DEVICE_FAMILY: "1"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: 2S32PURF45
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     DEVELOPMENT_LANGUAGE: de
@@ -102,6 +103,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
+        # Wird beim Einbetten mit dem Zertifikat der App signiert; im CI gibt es kein Entwickler-Zertifikat.
+        CODE_SIGNING_ALLOWED: NO
 
   ShieldConfiguration:
     type: app-extension
