@@ -19,15 +19,17 @@
 3. Instrumentierte Tests auf Emulator (`reactivecircus/android-emulator-runner`, API 26 und 34, `x86_64`, KVM aktivieren), `connectedDebugAndroidTest` – nur bei Pull Requests, nicht nach dem Merge auf `main` (D56).
 4. Testberichte als Artefakt.
 
-`.github/workflows/release.yml` – bei Tag `v*`:
-1. wie oben, dann `./gradlew bundleRelease` signiert.
+`.github/workflows/release.yml` – bei Tag `v*` (D87):
+1. Job `release` im Environment `release-android` (Freigabe durch André, Secrets nur dort), nur Leserechte: wie oben, dann `./gradlew bundleRelease` signiert.
 2. `bundle exec fastlane internal` → Upload ins **interne Test-Track**, mit `changelogs/<versionCode>.txt`.
-3. AAB und `mapping.txt` als Release-Artefakt an das GitHub-Release hängen.
+3. Job `github-release` (Schreibrecht, keine Secrets): AAB und `mapping.txt` als Release-Artefakt an das GitHub-Release hängen.
 4. Hochstufen in geschlossenen Test/Produktion erfolgt **manuell** in der Play Console.
+
+`.github/workflows/security.yml` und `codeql.yml` – Abhängigkeiten gegen OSV und statische Analyse (D86, `docs/12-sicherheit.md`). Alle Actions sind auf Commit-SHAs gepinnt; Dependabot hält sie aktuell.
 
 `.github/workflows/pages.yml` – veröffentlicht `site/` über GitHub Pages (Jekyll, Standard-Theme oder minimal eigenes CSS in den Markenfarben). Das Repo ist öffentlich; Pages liefert `site/` direkt aus diesem Repo aus, Adresse `https://medem100.github.io/taeglichbrot-bibel-app/` (D76, ersetzt D54).
 
-Secrets zusätzlich: `PLAY_SERVICE_ACCOUNT_JSON`.
+Secrets zusätzlich: `PLAY_SERVICE_ACCOUNT_JSON`. Alle Release-Secrets liegen im Environment `release-android`, nicht auf Repo-Ebene (D87).
 
 ## Fastlane
 
