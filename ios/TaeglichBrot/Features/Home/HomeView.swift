@@ -21,6 +21,8 @@ struct HomeView: View {
         }
         .background(TbColor.surface)
         .navigationTitle(L10n.homeTitle)
+        // Großer Titel verschwand unter iOS 26 mit fester Leistenfarbe; kleiner Titel wie in allen anderen Ansichten.
+        .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(TbColor.surface, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
@@ -81,7 +83,9 @@ struct HomeView: View {
             confirmPause = true
         }
         .disabled(used)
-        .confirmationDialog(L10n.pauseDialogTitle, isPresented: $confirmPause, titleVisibility: .visible) {
+        // Alert statt confirmationDialog: Der erscheint unter iOS 26 als Glas-Popover über dem goldenen Button,
+        // Text und »Starten« waren kaum lesbar.
+        .alert(L10n.pauseDialogTitle, isPresented: $confirmPause) {
             Button(L10n.pauseDialogStart) { Task { _ = await graph.lock.startPause() } }
             Button(L10n.actionCancel, role: .cancel) {}
         } message: {

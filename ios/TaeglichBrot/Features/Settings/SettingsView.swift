@@ -128,15 +128,15 @@ struct SettingsView: View {
     /// Statuskarte oben (F07): aktiv oder der Grund, warum die Sperre aus ist (RI05).
     @ViewBuilder
     private var lockStatus: some View {
-        let controller = graph.lock.controller
-        if !controller.isAuthorized {
+        let lock = graph.lock
+        if !lock.isAuthorized {
             TbStatusCard(
                 status: .error, title: L10n.statusOff, bodyText: L10n.iosStatusNoPermission, compact: true,
                 action: TbStatusAction(title: L10n.iosActionAllow) { graph.requestLockPermission() }
             )
-        } else if controller.selectionCount == 0 {
+        } else if lock.selectionCount == 0 {
             TbStatusCard(status: .error, title: L10n.statusOff, bodyText: L10n.statusOffNoapps, compact: true)
-        } else if graph.lock.decision?.lockEnabled == false {
+        } else if lock.decision?.lockEnabled == false {
             TbStatusCard(status: .error, title: L10n.statusOff, bodyText: L10n.statusOffSwitch, compact: true)
         } else {
             TbStatusCard(status: .ok, title: L10n.statusActive, compact: true)
