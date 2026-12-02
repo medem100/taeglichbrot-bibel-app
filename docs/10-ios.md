@@ -4,14 +4,7 @@ Stand 29.11.2026, mit André abgestimmt. iOS ist ab jetzt Teil des Projekts (D57
 
 ## Branches (D78)
 
-Alles zu iOS lebt zunächst im langlebigen Branch `ios`. `main` bleibt die reine Android-App und lässt sich jederzeit ohne iOS weiterentwickeln und veröffentlichen.
-
-- Aufgaben-Branches `task/Ixx` zweigen von `ios` ab, ihre Pull Requests gehen nach `ios`. Nie ein iOS-PR nach `main`.
-- Ausnahme: I01 und I02 (Repo veröffentlichen, Pages) betreffen das ganze Repo und gehen nach `main`.
-- Änderungen an `main` (Android-Fehler, I01, I02) werden nach `ios` übernommen: mit einem Merge `main` → `ios` über einen PR `sync/main-into-ios`, zu Beginn jedes iOS-Meilensteins und sobald `main` sich ändert. Konflikte im KMP-Umbau löst die `ios`-Seite; `main` wird dafür nie angepasst.
-- Android-Releases (`v*`) werden nur von `main` getaggt. iOS-TestFlight-Builds (`ios-v*` oder `workflow_dispatch`) nur von `ios`.
-- `ios` wird erst nach `main` gemergt, wenn André es ausdrücklich freigibt, frühestens nachdem die Sperre auf seinem iPhone funktioniert (Ende I4). Vorher prüft ein PR `ios` → `main` als Entwurf, ob Android unverändert grün ist (alle Android-Tests und instrumentierten Tests). Klappt iOS nicht, wird `ios` einfach nicht gemergt; `main` ist davon unberührt.
-- `ios` wird nie gelöscht (bei `gh pr merge --delete-branch` nur den Aufgaben-Branch löschen).
+Bis 02.12.2026 lebte alles zu iOS im Branch `ios`, damit `main` als reine Android-App unberührt blieb. Mit I64 ist `ios` nach `main` gemergt: Es gibt nur noch `main`, Aufgaben-Branches zweigen davon ab, beide Plattformen werden von `main` veröffentlicht (`v*` für Android, `ios-v*` für iOS). Der iOS-Teil (`ios/`, `:shared:ios`) wird nicht in die Android-App gebaut; die Pfadfilter in CI (D56) sorgen dafür, dass iOS-Änderungen keine Android-Gerätetests auslösen und umgekehrt.
 
 ## Eckdaten
 

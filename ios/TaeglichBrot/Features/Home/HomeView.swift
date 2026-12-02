@@ -21,6 +21,8 @@ struct HomeView: View {
         }
         .background(TbColor.surface)
         .navigationTitle(L10n.homeTitle)
+        .toolbarBackground(TbColor.surface, for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: openSettings) {

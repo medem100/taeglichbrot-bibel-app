@@ -121,7 +121,7 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [ ] **I61 Screenshots 6,9 Zoll** automatisiert mit Demo-Daten (UI-Test), Shield-Screenshot als »Manuell offen« für André.
 - [ ] **I62 Release-Lane** `ios release` (Upload von Metadaten und Build zur Prüfung, kein automatisches Veröffentlichen), Changelog.
 - [ ] **I63 Abschluss-Check iOS**: alle iOS-Kriterien abgehakt oder im Testplan, `TASKS.md` vollständig, Tag `ios-v1.0.0` vorbereiten (nicht pushen ohne André).
-- [ ] **I64 `ios` nach `main`** (D78): nur nach Andrés ausdrücklicher Freigabe (frühestens nach I4). Vorher `main` → `ios` mergen, im PR `ios` → `main` alle Android-Tests, instrumentierten Tests und den Release-Build grün; danach arbeiten Android und iOS gemeinsam auf `main`, `ios` wird eingefroren.
+- [ ] **I64 `ios` nach `main`** (D77, D78): vorgezogen vor den geschlossenen Android-Test, damit dort der geteilte Code geprüft wird. Volle CI im PR (Android-Gerätetests, iOS, Release-Build), Debug-APK auf Andrés Handy getestet, dann Merge mit seiner Freigabe.
 
 ## Für André (außerhalb von Claude Code)
 
@@ -149,4 +149,4 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [ ] Nach I01: das Code-Repo öffentlich schalten (Settings → General → Danger Zone) und Pages auf »GitHub Actions« stellen; nach I02 in der Play Console die neue Datenschutz-URL eintragen.
 - [ ] Auf dem iPhone die TestFlight-App installieren; nach jedem iOS-Meilenstein den genannten Build testen und Claude Code das Okay geben.
 - [ ] App-Icon (I25) freigeben, Shield-Screenshot (I61) auf dem iPhone aufnehmen.
-- [ ] Entscheiden, wann `ios` nach `main` darf (I64, frühestens nach I4). Bis dahin bleibt Android auf `main` unabhängig.
+- [x] Entscheiden, wann `ios` nach `main` darf: vor dem Android-Test (02.12.2026, I64). Vorher die Debug-APK aus dem PR auf dem Handy testen.

@@ -97,6 +97,6 @@ Kriterien aus `docs/10-ios.md`, die ein echtes iPhone brauchen (Screen Time läu
 | RI05, D09 | Schalter »Sperre« aus: Shield sofort weg. Bildschirmzeit-Erlaubnis in den iOS-Einstellungen entziehen: Startseite zeigt »Bildschirmzeit ist nicht erlaubt.« | offen |
 | RI07 | iPhone neu starten, App mehrere Tage nicht öffnen: Shield gilt trotzdem jeden Tag. | offen |
 | Shield-Aussehen (I44) | Waldgrün, Gold, Bildmarke, Restzeit, Vers des Tages; Buttons lesbar. Screenshot für den Store (I61). | offen |
-| I50 | VoiceOver-Durchlauf (Onboarding, Startseite, Lesen, Einstellungen); größte Schrift (AX5): nichts abgeschnitten, Titel bleiben lesbar. | offen |
+| I50 | VoiceOver-Durchlauf (Onboarding, Startseite, Lesen, Einstellungen); größte Schrift (AX5): nichts abgeschnitten, Titel bleiben lesbar. Kontrast der Kapitelüberschrift in der Lese-Ansicht mit dem Accessibility Inspector prüfen (der Audit im Simulator meldet dort einen Kontrastfehler, vermutlich ein Messfehler an der Serifenschrift). | offen |
 | I51 | Speicher der Erweiterungen (Monitor, Shield) im Rahmen; Kaltstart flüssig. | offen |
 | F09 (D73) | Export auf dem iPhone, Import auf Android und umgekehrt: Tage und Serie kommen an, gesperrte Apps nicht. | offen |

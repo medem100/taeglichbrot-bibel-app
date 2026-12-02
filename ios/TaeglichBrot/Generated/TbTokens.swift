@@ -69,15 +69,15 @@ public enum TbTokens {
         public static let verseHero = TbTextStyle(family: "Newsreader", size: 32, lineHeight: 42, weight: .regular, tracking: -0.25, relativeTo: .body)
         public static let verseTitle = TbTextStyle(family: "Newsreader", size: 24, lineHeight: 32, weight: .medium, tracking: 0, relativeTo: .body)
         public static let verse = TbTextStyle(family: "Newsreader", size: 20, lineHeight: 32, weight: .regular, tracking: 0, relativeTo: .body)
-        public static let titleLarge = TbTextStyle(family: nil, size: 22, lineHeight: 28, weight: .regular, tracking: 0, relativeTo: .title3)
-        public static let titleMedium = TbTextStyle(family: nil, size: 16, lineHeight: 24, weight: .medium, tracking: 0.15, relativeTo: .headline)
-        public static let titleSmall = TbTextStyle(family: nil, size: 14, lineHeight: 20, weight: .medium, tracking: 0.1, relativeTo: .headline)
-        public static let bodyLarge = TbTextStyle(family: nil, size: 16, lineHeight: 24, weight: .regular, tracking: 0.5, relativeTo: .body)
-        public static let bodyMedium = TbTextStyle(family: nil, size: 14, lineHeight: 20, weight: .regular, tracking: 0.25, relativeTo: .body)
-        public static let bodySmall = TbTextStyle(family: nil, size: 12, lineHeight: 16, weight: .regular, tracking: 0.4, relativeTo: .footnote)
+        public static let titleLarge = TbTextStyle(family: nil, size: 22, lineHeight: 28, weight: .regular, tracking: 0, relativeTo: .title2)
+        public static let titleMedium = TbTextStyle(family: nil, size: 16, lineHeight: 24, weight: .medium, tracking: 0.15, relativeTo: .callout)
+        public static let titleSmall = TbTextStyle(family: nil, size: 14, lineHeight: 20, weight: .medium, tracking: 0.1, relativeTo: .subheadline)
+        public static let bodyLarge = TbTextStyle(family: nil, size: 16, lineHeight: 24, weight: .regular, tracking: 0.5, relativeTo: .callout)
+        public static let bodyMedium = TbTextStyle(family: nil, size: 14, lineHeight: 20, weight: .regular, tracking: 0.25, relativeTo: .subheadline)
+        public static let bodySmall = TbTextStyle(family: nil, size: 12, lineHeight: 16, weight: .regular, tracking: 0.4, relativeTo: .caption)
         public static let labelLarge = TbTextStyle(family: nil, size: 14, lineHeight: 20, weight: .medium, tracking: 0.1, relativeTo: .subheadline)
         public static let labelMedium = TbTextStyle(family: nil, size: 12, lineHeight: 16, weight: .medium, tracking: 0.5, relativeTo: .caption)
-        public static let labelSmall = TbTextStyle(family: nil, size: 11, lineHeight: 16, weight: .medium, tracking: 0.5, relativeTo: .caption)
+        public static let labelSmall = TbTextStyle(family: nil, size: 11, lineHeight: 16, weight: .medium, tracking: 0.5, relativeTo: .caption2)
     }
 
     public enum Spacing {
@@ -123,12 +123,13 @@ public struct TbTextStyle: Sendable {
         self.relativeTo = relativeTo
     }
 
-    /// Schrift, die mit Dynamic Type skaliert.
+    /// Schrift, die mit Dynamic Type skaliert: Markenschriften relativ zum Textstil, UI-Text als iOS-Textstil
+    /// (die Größen entsprechen den Tokens bis auf 1 pt, D67).
     public var font: Font {
         if let family {
             return Font.custom(family, size: size, relativeTo: relativeTo).weight(weight)
         }
-        return Font.system(size: size, weight: weight).leading(.standard)
+        return Font.system(relativeTo, weight: weight)
     }
 
     /// Zusätzlicher Zeilenabstand, damit die Zeilenhöhe aus den Tokens erreicht wird.
