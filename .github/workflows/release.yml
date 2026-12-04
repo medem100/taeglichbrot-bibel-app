@@ -1,5 +1,6 @@
 # Release bei Tag v* (docs/09-release-ci.md): prüfen, signiertes AAB bauen, ins interne Test-Track laden,
 # AAB und mapping.txt an das GitHub-Release hängen. Hochstufen erfolgt manuell in der Play Console.
+# Das Artefakt entsteht vor dem Play-Upload, damit es auch beim ersten (manuellen) Upload bereitliegt.
 # D87: Der Build-Job sieht die Signier- und Play-Secrets (Environment release-android, Freigabe durch André), hat aber nur
 # Leserechte auf das Repo. Nur der kleine Job github-release darf schreiben und sieht keine Secrets.
 name: Release
@@ -96,15 +97,6 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true
 
-      - name: Internes Test-Track (Fastlane)
-        env:
-          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-        run: |
-          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
-            echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON fehlt"; exit 1
-          fi
-          bundle exec fastlane internal
-
       - name: AAB und mapping.txt für das GitHub-Release
         run: |
           mkdir -p dist
@@ -118,6 +110,22 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Internes Test-Track (Fastlane)
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PLAY_FIRST_UPLOAD_DONE: ${{ vars.PLAY_FIRST_UPLOAD_DONE }}
+        run: |
+          # Play nimmt API-Uploads erst an, wenn das erste AAB von Hand in der Console hochgeladen wurde (docs/08).
+          # Bis dahin: AAB aus dem Artefakt laden, manuell hochladen, dann Variable PLAY_FIRST_UPLOAD_DONE=true setzen.
+          if [ "$PLAY_FIRST_UPLOAD_DONE" != "true" ]; then
+            echo "::warning::Play-Upload übersprungen: erstes AAB manuell hochladen (Artefakt release-$VERSION_NAME), dann Variable PLAY_FIRST_UPLOAD_DONE=true im Environment release-android setzen"
+            exit 0
+          fi
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Secret PLAY_SERVICE_ACCOUNT_JSON fehlt"; exit 1
+          fi
+          bundle exec fastlane internal
 
   github-release:
     name: GitHub-Release ${{ github.ref_name }}
