@@ -22,6 +22,7 @@
 `.github/workflows/release.yml` – bei Tag `v*` (D87):
 1. Job `release` im Environment `release-android` (Freigabe durch André, Secrets nur dort), nur Leserechte: wie oben, dann `./gradlew bundleRelease` signiert.
 2. `bundle exec fastlane internal` → Upload ins **interne Test-Track**, mit `changelogs/<versionCode>.txt`.
+   Erster Release: Play nimmt API-Uploads erst nach einem manuellen Upload an. Solange die Environment-Variable `PLAY_FIRST_UPLOAD_DONE` nicht `true` ist, überspringt der Job den Upload mit Warnung; das AAB liegt dann im Artefakt `release-v<version>` (es wird vor dem Upload hochgeladen) und kommt von Hand in den internen Test.
 3. Job `github-release` (Schreibrecht, keine Secrets): AAB und `mapping.txt` als Release-Artefakt an das GitHub-Release hängen.
 4. Hochstufen in geschlossenen Test/Produktion erfolgt **manuell** in der Play Console.
 
