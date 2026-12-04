@@ -1,0 +1,1 @@
+Kleine Korrektur: Nach dem Import heißt es jetzt »1 Tag« statt »1 Tage«.
