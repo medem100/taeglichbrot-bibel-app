@@ -91,9 +91,15 @@ struct SettingsView: View {
 
     @ViewBuilder
     private func readingSection(_ snapshot: SettingsSnapshot) -> some View {
+        goalSection(snapshot)
+        fontSection(snapshot)
+        positionSection(snapshot)
+        themeSection(snapshot)
+    }
+
+    private func goalSection(_ snapshot: SettingsSnapshot) -> some View {
         let goals = [1, 5, 10, 25]
-        let themes = ["system", "light", "dark"]
-        Section {
+        return Section {
             TbSegmentedButton(
                 labels: goals.map(String.init),
                 selectedIndex: goals.firstIndex(of: Int(snapshot.goalMinutes)) ?? 1
@@ -107,6 +113,9 @@ struct SettingsView: View {
                 Text(L10n.setGoalTomorrow).tbText(TbType.bodySmall).foregroundStyle(TbColor.onSurfaceVariant)
             }
         }
+    }
+
+    private func fontSection(_ snapshot: SettingsSnapshot) -> some View {
         Section {
             TbStepSlider(
                 value: Int(snapshot.fontStep),
@@ -126,6 +135,9 @@ struct SettingsView: View {
         } header: {
             TbListHeader(text: L10n.setFont)
         }
+    }
+
+    private func positionSection(_ snapshot: SettingsSnapshot) -> some View {
         Section {
             TbListItem(
                 headline: L10n.setPosition,
@@ -135,7 +147,11 @@ struct SettingsView: View {
             ) { showChooser = true }
                 .tbListRow()
         }
-        Section {
+    }
+
+    private func themeSection(_ snapshot: SettingsSnapshot) -> some View {
+        let themes = ["system", "light", "dark"]
+        return Section {
             TbSegmentedButton(
                 labels: [L10n.themeSystem, L10n.themeLight, L10n.themeDark],
                 selectedIndex: themes.firstIndex(of: snapshot.themeKey) ?? 0
