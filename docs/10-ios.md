@@ -75,14 +75,15 @@ Ein JVM-Tool `:tools:ios-resources` (wie `:tools:bible-import`, nicht Teil der A
 | --- | --- |
 | `core/designsystem/src/main/res/values/strings.xml` (alle Module) | `ios/TaeglichBrot/Resources/Localizable.xcstrings` (Platzhalter `%1$s` → `%1$@`, `%1$d` → `%1$lld`, Plurale → Plural-Varianten). Die iOS-eigenen Texte (unten) stehen in `docs/06-texte.md` unter »iOS« und in `ios/strings-ios.xml` |
 | `design/tokens.json` | `ios/TaeglichBrot/DesignSystem/Generated/TbTokens.swift` (Farben hell/dunkel, Typo-Skala, Abstände, Radien, Motion) |
-| Icon-Liste aus `docs/04-design-system.md` | SVGs der Material Symbols Rounded im Asset-Katalog (»Preserve Vector Data«) |
+| Icon-Liste aus `docs/04-design-system.md` | SF Symbols mit gleicher Bedeutung (D85, `TbIcon.symbol`); der generierte Asset-Katalog bleibt für die Lizenzliste und als Rückfall |
 | `luther1912.db` | Kopie ins App-Bundle |
 
 CI prüft, dass die eingecheckten generierten Dateien aktuell sind (`./gradlew :tools:ios-resources:run` + `git diff --exit-code`). `LockShared` bekommt die Shield-Texte aus derselben generierten Tabelle.
 
-## Design auf iOS (D67)
+## Design auf iOS (D67, D85)
 
-- Marken-Komponenten wie im Design System: `TbButton` (filled, tonal, outlined, text, quiet), `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbChapterEnd`, `TbStreak`, `TbListItem`. Gleiche Tokens, gleiche Gold-Regel, gleiche Kontraste.
+- **Marke wie Android, Bedienung wie iOS (D85):** Farben, Bildmarke, Bricolage Grotesque (Titel, Zahlen) und Newsreader (Bibeltext) bleiben. Bedienelemente sehen aus wie in iOS-Apps: gruppierte Listen in den Einstellungen, Segmentsteuerelement mit goldenem Segment, Schieberegler für die Schriftgröße, Buttons als Kapseln (`filled`, `tonal` grau, `tinted` golden getönt, `text`, `quiet`; keine umrandeten), SF Symbols (Zuordnung zur Icon-Liste in `TbIosStyle.swift`), Bedientexte in der Systemschrift ohne Material-Laufweite, große Navigationstitel in Bricolage Grotesque (`TbAppearance`), Suchfeld in der Buchauswahl.
+- Marken-Komponenten: `TbButton`, `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbChapterEnd`, `TbStreak`, `TbListItem`. Gleiche Tokens, gleiche Gold-Regel, gleiche Kontraste.
 - System-Bedienelemente bleiben iOS: Navigationsleiste mit Zurück-Wischgeste, `Toggle`, Sheets, Alerts, `Picker`, `fileExporter`/`fileImporter`. Sie werden nur mit den Token-Farben eingefärbt.
 - Schriften: Bricolage Grotesque (Titel) und Newsreader (Bibeltext) werden eingebettet. Die Roboto-Rollen (UI-Text) übernimmt auf iOS die Systemschrift (SF Pro). Alle Schriften skalieren mit Dynamic Type (`Font.custom(_:size:relativeTo:)`), bis einschließlich der Bedienungshilfe-Größen.
 - Kein Dynamic Color gibt es auf iOS ohnehin; kein Tönen durch System-Akzentfarben.

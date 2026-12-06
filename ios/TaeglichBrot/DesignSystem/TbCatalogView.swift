@@ -28,7 +28,7 @@ struct TbCatalogView: View {
                 VStack(spacing: TbSpace.space2) {
                     TbButton(title: L10n.iosShieldRead, icon: .menuBook) {}
                     TbButton(title: L10n.actionContinue, variant: .tonal) {}
-                    TbButton(title: L10n.iosActionAllow, variant: .outlined) {}
+                    TbButton(title: L10n.iosActionAllow, variant: .tinted) {}
                     TbButton(title: L10n.actionContinue, variant: .text) {}
                     TbButton(title: L10n.actionCancel, variant: .quiet) {}
                     TbButton(title: L10n.iosShieldRead, size: .medium, fullWidth: true) {}
@@ -36,10 +36,14 @@ struct TbCatalogView: View {
                 }
                 TbSegmentedButton(labels: ["1", "5", "10", "25"], selectedIndex: 1) { _ in }
                 TbListHeader(text: L10n.appName)
-                TbSwitchListItem(headline: L10n.statusOff, isOn: $lockOn, supporting: L10n.slogan, icon: .lock)
-                TbListItem(
-                    headline: L10n.appName, supporting: L10n.slogan, icon: .menuBook, trailing: "5", showChevron: true
-                )
+                VStack(spacing: 0) {
+                    TbSwitchListItem(headline: L10n.statusOff, isOn: $lockOn, supporting: L10n.slogan, icon: .lock)
+                    TbListItem(
+                        headline: L10n.appName, supporting: L10n.slogan, icon: .menuBook, trailing: "5",
+                        showChevron: true
+                    )
+                }
+                .tbGroupedRow()
                 TbChapterEnd(nextText: L10n.actionContinue) {}
             }
             .padding(TbSpace.space4)

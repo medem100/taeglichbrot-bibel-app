@@ -13,9 +13,8 @@ struct TbReadingTimer: View {
     var body: some View {
         HStack(spacing: TbSpace.space2) {
             if done {
-                TbIcon.checkCircle.image
-                    .resizable()
-                    .frame(width: 24, height: 24)
+                TbIcon.checkCircle.symbol
+                    .font(.title3)
                     .foregroundStyle(TbColor.primary)
                 Text(doneText).tbText(TbType.labelLarge).foregroundStyle(TbColor.onSurface)
             } else {

@@ -11,7 +11,7 @@ struct TbDoneBanner: View {
     var body: some View {
         VStack(alignment: .leading, spacing: TbSpace.space2) {
             HStack(spacing: TbSpace.space3) {
-                TbIcon.checkCircle.image.resizable().frame(width: 24, height: 24).accessibilityHidden(true)
+                TbIcon.checkCircle.symbol.font(.title3).accessibilityHidden(true)
                 Text(title).tbText(TbType.headlineSmall).accessibilityAddTraits(.isHeader)
             }
             Text(bodyText).tbText(TbType.bodyMedium)

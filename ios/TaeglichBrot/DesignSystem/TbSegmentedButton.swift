@@ -2,42 +2,53 @@
 
 import SwiftUI
 
-/// Auswahl aus 2–4 Werten (Lesezeit, Theme, Schriftgröße). Aussehen wie das Design System: aktive Fläche
-/// `secondary-container`, Rand `outline`, ganze Breite.
+/// Auswahl aus 2–4 Werten (Lesezeit, Erscheinungsbild): das iOS-Segmentsteuerelement, ausgewähltes Segment in Gold
+/// (`TbAppearance`, D85). Kein Häkchen wie bei Material 3.
 struct TbSegmentedButton: View {
     let labels: [String]
     let selectedIndex: Int
     var accessibilityLabels: [String]?
-    var labelStyle: (Int) -> TbTextStyle = { _ in TbType.labelLarge }
     let onSelect: (Int) -> Void
 
     var body: some View {
-        HStack(spacing: 0) {
+        Picker(selection: Binding(get: { selectedIndex }, set: { onSelect($0) })) {
             ForEach(labels.indices, id: \.self) { index in
-                let selected = index == selectedIndex
-                Button {
-                    onSelect(index)
-                } label: {
-                    HStack(spacing: TbSpace.space1) {
-                        if selected {
-                            TbIcon.check.image.resizable().frame(width: 18, height: 18)
-                        }
-                        Text(labels[index]).tbText(labelStyle(index))
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .foregroundStyle(selected ? TbColor.onSecondaryContainer : TbColor.onSurface)
-                    .background(selected ? TbColor.secondaryContainer : TbColor.surface)
-                }
-                .buttonStyle(TbPressStyle())
-                .accessibilityLabel(accessibilityLabels?[index] ?? labels[index])
-                .accessibilityAddTraits(selected ? [.isSelected] : [])
-                if index < labels.count - 1 {
-                    Rectangle().fill(TbColor.outline).frame(width: 1)
-                }
+                Text(labels[index])
+                    .accessibilityLabel(accessibilityLabels?[index] ?? labels[index])
+                    .tag(index)
             }
+        } label: {
+            EmptyView()
         }
-        .clipShape(Capsule())
-        .overlay(Capsule().strokeBorder(TbColor.outline, lineWidth: 1))
-        .fixedSize(horizontal: false, vertical: true)
+        .pickerStyle(.segmented)
+        .labelsHidden()
+    }
+}
+
+/// Schriftgröße wie in den iOS-Einstellungen: Schieberegler zwischen kleinem und großem »A«, in festen Stufen.
+struct TbStepSlider: View {
+    let value: Int
+    let steps: Int
+    let label: String
+    let valueLabels: [String]
+    let smallStyle: TbTextStyle
+    let largeStyle: TbTextStyle
+    let letter: String
+    let onChange: (Int) -> Void
+
+    var body: some View {
+        HStack(spacing: TbSpace.space3) {
+            Text(letter).tbText(smallStyle).accessibilityHidden(true)
+            Slider(
+                value: Binding(get: { Double(value) }, set: { onChange(Int($0.rounded())) }),
+                in: 0...Double(steps - 1),
+                step: 1
+            )
+            .accessibilityLabel(label)
+            .accessibilityValue(valueLabels[min(max(value, 0), valueLabels.count - 1)])
+            Text(letter).tbText(largeStyle).accessibilityHidden(true)
+        }
+        .foregroundStyle(TbColor.onSurface)
+        .tint(TbColor.primary)
     }
 }

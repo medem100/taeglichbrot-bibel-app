@@ -21,15 +21,15 @@ struct HomeView: View {
         }
         .background(TbColor.surface)
         .navigationTitle(L10n.homeTitle)
-        // Großer Titel verschwand unter iOS 26 mit fester Leistenfarbe; kleiner Titel wie in allen anderen Ansichten.
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(TbColor.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        // Großer Titel wie in iOS-Apps, in Bricolage Grotesque über `TbAppearance` (D85). Die feste Leistenfarbe
+        // (`toolbarBackground`) hatte ihn unter iOS 26 verschluckt.
+        .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: openSettings) {
-                    TbIcon.settings.image
+                    TbIcon.settings.symbol
                 }
+                .tint(TbColor.primary)
                 .accessibilityLabel(L10n.cdSettings)
             }
         }
@@ -78,7 +78,7 @@ struct HomeView: View {
     private var pauseButton: some View {
         let used = graph.lock.decision?.pauseUsedToday == true
         return TbButton(
-            title: used ? L10n.lockEmergencyUsed : L10n.lockEmergency, variant: .outlined, fullWidth: true
+            title: used ? L10n.lockEmergencyUsed : L10n.lockEmergency, variant: .tinted, fullWidth: true
         ) {
             confirmPause = true
         }

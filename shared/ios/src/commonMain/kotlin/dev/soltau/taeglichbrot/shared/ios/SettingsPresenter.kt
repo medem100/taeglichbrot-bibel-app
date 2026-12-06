@@ -9,6 +9,7 @@ import dev.soltau.taeglichbrot.core.data.ImportException
 import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.data.ProgressRepository
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
+import dev.soltau.taeglichbrot.core.domain.DayRules
 import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
@@ -60,7 +61,7 @@ public class SettingsPresenter internal constructor(
         SettingsSnapshot(
             lockEnabled = s.lockEnabled,
             goalMinutes = s.goalMinutes,
-            goalFromTomorrow = today != null && today.goalSeconds != s.goalMinutes * SECONDS_PER_MINUTE,
+            goalFromTomorrow = DayRules.goalFromTomorrow(today, s.goalMinutes),
             fontStep = s.fontStep,
             themeKey = s.theme.key,
             positionBookId = position.bookId,
@@ -132,7 +133,6 @@ public class SettingsPresenter internal constructor(
     }
 
     private companion object {
-        const val SECONDS_PER_MINUTE = 60
         const val PREVIEW_BOOK = 43
         const val PREVIEW_CHAPTER = 3
         const val PREVIEW_VERSE = 16

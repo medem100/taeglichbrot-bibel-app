@@ -27,7 +27,7 @@ Diese Datei ist dein Einstieg. Die Spec ist verbindlich. Rangfolge: `docs/` gilt
   `This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.` (ktlint/Spotless-Regel, damit es geprüft wird).
 - Alle Texte kommen aus `strings.xml` (Deutsch, `values/`). Keine hartcodierten Strings in Compose.
 - Farben, Schriften, Formen, Abstände nur aus dem Theme (`:core:designsystem`). Kein `Color(0xFF…)` außerhalb von `Color.kt`.
-- Icons nur aus der Icon-Liste in `docs/04-design-system.md` (Material Symbols Rounded als Vektor-Drawables).
+- Icons nur aus der Icon-Liste in `docs/04-design-system.md` (Material Symbols Rounded als Vektor-Drawables). Auf iOS dieselbe Liste als SF Symbols (D85, `TbIcon.symbol`).
 
 ## Prüfen, was du nicht selbst prüfen kannst
 

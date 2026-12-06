@@ -10,6 +10,10 @@ struct TaeglichBrotApp: App {
     @State private var router = NotificationRouter()
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        TbAppearance.apply()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView(router: router)

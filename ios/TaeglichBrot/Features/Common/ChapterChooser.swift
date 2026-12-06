@@ -10,6 +10,7 @@ struct ChapterChooser: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var book: BookItem?
+    @State private var query = ""
 
     var body: some View {
         NavigationStack {
@@ -33,15 +34,30 @@ struct ChapterChooser: View {
         .tint(TbColor.primary)
     }
 
+    /// iOS-Liste mit Suchfeld (D85): 66 Bücher, Tippen auf den Namen öffnet die Kapitel.
     private var bookList: some View {
-        List(books, id: \.id) { item in
+        let shown = query.isEmpty ? books : books.filter { $0.name.localizedCaseInsensitiveContains(query) }
+        return List(shown, id: \.id) { item in
             Button {
                 book = item
             } label: {
-                Text(item.name).tbText(TbType.bodyLarge).foregroundStyle(TbColor.onSurface)
+                HStack {
+                    Text(item.name).tbText(TbIosType.body).foregroundStyle(TbColor.onSurface)
+                    Spacer(minLength: 0)
+                    TbIcon.chevronRight.symbol
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(TbColor.outline)
+                        .accessibilityHidden(true)
+                }
+                .contentShape(Rectangle())
             }
+            .buttonStyle(TbPressStyle())
+            .tbListRow()
         }
-        .listStyle(.plain)
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(TbColor.groupedBackground)
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.iosSearchBooks)
     }
 
     private func chapters(of item: BookItem) -> some View {
@@ -53,10 +69,10 @@ struct ChapterChooser: View {
                         dismiss()
                     } label: {
                         Text(String(chapter))
-                            .tbText(TbType.labelLarge)
+                            .tbText(TbIosType.body)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .foregroundStyle(TbColor.onSurface)
-                            .tbSurface(TbColor.surfaceContainerHigh, radius: TbRadius.shapeMedium)
+                            .tbSurface(TbColor.groupedRow, radius: TbRadius.shapeMedium)
                     }
                     .buttonStyle(TbPressStyle())
                     .accessibilityLabel(L10n.chapterTitle(item.name, chapter))

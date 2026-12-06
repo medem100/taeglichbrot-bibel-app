@@ -33,17 +33,16 @@ struct TbStatusCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: TbSpace.space3) {
             HStack(alignment: .top, spacing: TbSpace.space3) {
-                icon.image
-                    .resizable()
-                    .frame(width: 24, height: 24)
+                icon.symbol
+                    .font(.title3)
                     .foregroundStyle(status == .ok ? TbColor.primary : content)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: TbSpace.space1) {
                     Text(title)
-                        .tbText(compact ? TbType.titleMedium : TbStatusCard.titleStyle)
+                        .tbText(compact ? TbIosType.headline : TbStatusCard.titleStyle)
                         .accessibilityAddTraits(.isHeader)
                     if let bodyText {
-                        Text(bodyText).tbText(TbType.bodyMedium)
+                        Text(bodyText).tbText(TbIosType.secondary)
                     }
                 }
                 Spacer(minLength: 0)

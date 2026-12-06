@@ -18,14 +18,16 @@ struct SettingsView: View {
     private var presenter: SettingsPresenter { graph.shared.settingsPresenter }
 
     var body: some View {
-        ScrollView {
+        List {
             if let snapshot = settings?.value {
                 content(snapshot)
             }
         }
-        .background(TbColor.surface)
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(TbColor.groupedBackground)
         .navigationTitle(L10n.settingsTitle)
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarTitleDisplayMode(.large)
         .task {
             if settings == nil { settings = Watched(graph.shared, presenter.snapshots) }
             previewVerse = (try? await presenter.previewVerse()) ?? ""
@@ -64,64 +66,84 @@ struct SettingsView: View {
         }
     }
 
+    /// Gruppierte iOS-Liste wie in den iPhone-Einstellungen (D85).
+    @ViewBuilder
     private func content(_ snapshot: SettingsSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
+        Section {
             lockStatus
-                .padding(.horizontal, TbSpace.space4)
-                .padding(.top, TbSpace.space4)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+        }
+        Section {
             TbSwitchListItem(
                 headline: L10n.setLockSwitch,
                 isOn: Binding(get: { snapshot.lockEnabled }, set: { presenter.setLockEnabled(enabled: $0) }),
                 supporting: L10n.setLockSwitchBody,
                 icon: .lock
             )
-            AppPickerButton()
-            readingSection(snapshot)
-            dataSection
-            aboutSection
+            .tbListRow()
+            AppPickerButton().tbListRow()
         }
-        .padding(.bottom, TbSpace.space8)
+        readingSection(snapshot)
+        dataSection
+        aboutSection
     }
 
+    @ViewBuilder
     private func readingSection(_ snapshot: SettingsSnapshot) -> some View {
         let goals = [1, 5, 10, 25]
         let themes = ["system", "light", "dark"]
-        return VStack(alignment: .leading, spacing: TbSpace.space3) {
-            TbListHeader(text: L10n.goalLabel)
+        Section {
             TbSegmentedButton(
                 labels: goals.map(String.init),
                 selectedIndex: goals.firstIndex(of: Int(snapshot.goalMinutes)) ?? 1
             ) { presenter.setGoal(minutes: Int32(goals[$0])) }
-                .padding(.horizontal, TbSpace.space4)
+                .padding(.vertical, TbSpace.space1)
+                .tbListRow()
+        } header: {
+            TbListHeader(text: L10n.goalLabel)
+        } footer: {
             if snapshot.goalFromTomorrow {
                 Text(L10n.setGoalTomorrow).tbText(TbType.bodySmall).foregroundStyle(TbColor.onSurfaceVariant)
-                    .padding(.horizontal, TbSpace.space4)
             }
-            TbListHeader(text: L10n.setFont)
-            TbSegmentedButton(
-                labels: Array(repeating: L10n.fontLetter, count: 4),
-                selectedIndex: Int(snapshot.fontStep),
-                accessibilityLabels: [L10n.font0, L10n.font1, L10n.font2, L10n.font3],
-                labelStyle: { ReaderView.verseStyle(step: $0) },
-                onSelect: { presenter.setFontStep(step: Int32($0)) }
-            )
-                .padding(.horizontal, TbSpace.space4)
+        }
+        Section {
+            TbStepSlider(
+                value: Int(snapshot.fontStep),
+                steps: 4,
+                label: L10n.setFont,
+                valueLabels: [L10n.font0, L10n.font1, L10n.font2, L10n.font3],
+                smallStyle: ReaderView.verseStyle(step: 0),
+                largeStyle: ReaderView.verseStyle(step: 3),
+                letter: L10n.fontLetter
+            ) { presenter.setFontStep(step: Int32($0)) }
+                .tbListRow()
             Text(previewVerse)
                 .tbText(ReaderView.verseStyle(step: Int(snapshot.fontStep)))
                 .foregroundStyle(TbColor.onSurface)
-                .padding(.horizontal, TbSpace.space4)
+                .padding(.vertical, TbSpace.space1)
+                .tbListRow()
+        } header: {
+            TbListHeader(text: L10n.setFont)
+        }
+        Section {
             TbListItem(
                 headline: L10n.setPosition,
                 icon: .bookmark,
                 trailing: L10n.chapterTitle(snapshot.positionBookName, Int(snapshot.positionChapter)),
                 showChevron: true
             ) { showChooser = true }
-            TbListHeader(text: L10n.setTheme)
+                .tbListRow()
+        }
+        Section {
             TbSegmentedButton(
                 labels: [L10n.themeSystem, L10n.themeLight, L10n.themeDark],
                 selectedIndex: themes.firstIndex(of: snapshot.themeKey) ?? 0
             ) { presenter.setTheme(key: themes[$0]) }
-                .padding(.horizontal, TbSpace.space4)
+                .padding(.vertical, TbSpace.space1)
+                .tbListRow()
+        } header: {
+            TbListHeader(text: L10n.setTheme)
         }
     }
 
@@ -144,37 +166,45 @@ struct SettingsView: View {
     }
 
     private var dataSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            TbListHeader(text: L10n.setExport)
+        Section {
             TbListItem(headline: L10n.setExport, supporting: L10n.setExportBody, icon: .upload) {
                 Task {
                     if let text = try? await presenter.exportText() { exportDocument = BackupDocument(text: text) }
                 }
             }
+            .tbListRow()
             TbListItem(headline: L10n.setImport, icon: .download) { showImporter = true }
+                .tbListRow()
+        } header: {
+            TbListHeader(text: L10n.setExport)
         }
     }
 
     private var aboutSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            TbListHeader(text: L10n.setBible)
-            TbListItem(headline: L10n.setBible, supporting: L10n.setBibleInfo, icon: .menuBook)
+        Section {
+            TbListItem(headline: L10n.setBible, supporting: L10n.setBibleInfo, icon: .menuBook).tbListRow()
             if let url = URL(string: L10n.sourceUrl) {
                 Link(destination: url) {
                     TbListItem(headline: L10n.setSource, supporting: L10n.setSourceBody, icon: .code, showChevron: true)
                 }
+                .tbListRow()
             }
+            // NavigationLink zeigt den Pfeil selbst (iOS), daher ohne `showChevron`.
             NavigationLink {
                 PrivacyView()
             } label: {
-                TbListItem(headline: L10n.setPrivacy, icon: .policy, showChevron: true)
+                TbListItem(headline: L10n.setPrivacy, icon: .policy)
             }
+            .tbListRow()
             NavigationLink {
                 LicensesView()
             } label: {
-                TbListItem(headline: L10n.setLicenses, icon: .description, showChevron: true)
+                TbListItem(headline: L10n.setLicenses, icon: .description)
             }
-            TbListItem(headline: L10n.setVersion(Bundle.main.marketingVersion, Bundle.main.buildNumber))
+            .tbListRow()
+            TbListItem(headline: L10n.setVersion(Bundle.main.marketingVersion, Bundle.main.buildNumber)).tbListRow()
+        } header: {
+            TbListHeader(text: L10n.setBible)
         }
     }
 
