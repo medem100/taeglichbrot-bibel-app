@@ -2,8 +2,8 @@
 
 import SwiftUI
 
-/// Auswahl aus 2–4 Werten (Lesezeit, Erscheinungsbild): das iOS-Segmentsteuerelement, ausgewähltes Segment in Gold
-/// (`TbAppearance`, D85). Kein Häkchen wie bei Material 3.
+/// Auswahl aus 2–4 Werten (Lesezeit, Erscheinungsbild): das iOS-Segmentsteuerelement im Standard-Look (D85).
+/// Kein Häkchen wie bei Material 3.
 struct TbSegmentedButton: View {
     let labels: [String]
     let selectedIndex: Int

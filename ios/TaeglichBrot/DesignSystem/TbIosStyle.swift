@@ -75,7 +75,7 @@ extension TbIcon {
     }
 }
 
-/// Navigationsleiste und Segmente systemweit in Markenfarben; große Titel in Bricolage Grotesque (D85).
+/// Navigationsleiste systemweit in Markenfarben; große Titel in Bricolage Grotesque (D85).
 enum TbAppearance {
     @MainActor
     static func apply() {
@@ -94,11 +94,8 @@ enum TbAppearance {
         UINavigationBar.appearance().standardAppearance = standard
         UINavigationBar.appearance().compactAppearance = standard
         UINavigationBar.appearance().scrollEdgeAppearance = scrollEdge
-
-        let segments = UISegmentedControl.appearance()
-        segments.selectedSegmentTintColor = UIColor(TbColor.primary)
-        segments.setTitleTextAttributes([.foregroundColor: UIColor(TbColor.onPrimary)], for: .selected)
-        segments.setTitleTextAttributes([.foregroundColor: UIColor(TbColor.onSurface)], for: .normal)
+        // Segmentsteuerelemente bleiben im iOS-Standard: iOS 26 ignoriert eine eigene Segmentfarbe, eigener
+        // Text wäre dann auf hellem Segment unsichtbar.
     }
 
     private static func brandFont(size: CGFloat, weight: UIFont.Weight) -> UIFont {

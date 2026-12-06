@@ -58,7 +58,7 @@ struct TbButton: View {
     private var background: Color {
         switch variant {
         case .filled: return isEnabled ? TbColor.primary : TbColor.onSurface.opacity(0.12)
-        case .tonal: return TbColor.groupedRow
+        case .tonal: return TbColor.surfaceContainerHigh
         case .tinted: return TbColor.primary.opacity(isEnabled ? 0.15 : 0.06)
         case .text, .quiet: return .clear
         }
