@@ -551,7 +551,18 @@
                 }
             }
         },
-        "import_done": {
+        "import_done.one": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Importiert: %1$lld Tag, Serie %2$lld."
+                    }
+                }
+            }
+        },
+        "import_done.other": {
             "extractionState": "manual",
             "localizations": {
                 "de": {

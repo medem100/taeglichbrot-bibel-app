@@ -136,7 +136,7 @@ Datum im Joker-Text: kurzer Wochentag + Tag.Monat, `DateTimeFormatter.ofPattern(
 | `import_confirm_title` | Daten importieren? |
 | `import_confirm_body` | Deine Leseposition und Einstellungen werden ersetzt, gelesene Tage werden zusammengeführt. |
 | `import_confirm_cta` | Importieren |
-| `import_done` | Importiert: %1$d Tage, Serie %2$d. |
+| `import_done` | Importiert: %1$d Tage, Serie %2$d. (Plural: »1 Tag«) |
 | `import_error` | Diese Datei kann nicht importiert werden. |
 | `export_done` | Gesichert. |
 | `set_bible` | Bibeltext |
