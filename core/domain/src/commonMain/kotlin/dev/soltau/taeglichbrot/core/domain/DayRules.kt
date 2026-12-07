@@ -40,6 +40,15 @@ public object DayRules {
     }
 
     /**
+     * R01/R01a: Hinweis »Gilt ab morgen.« – nur wenn heute schon gelesen oder geschafft ist und das heutige Ziel von
+     * der Einstellung abweicht. Ist heute noch nichts gelesen, gilt die neue Zeit sofort (R01a); der Hinweis darf dann
+     * auch nicht kurz aufblitzen, solange Einstellung und heutiger Eintrag nacheinander gespeichert werden.
+     */
+    public fun goalFromTomorrow(today: DayRecord?, goalMinutes: Int): Boolean = today != null &&
+        (today.readSeconds > 0 || today.isCompleted) &&
+        today.goalSeconds != goalMinutes * SECONDS_PER_MINUTE
+
+    /**
      * R02, R06b: Gelesene Sekunden addieren. Erreicht der Tag sein Ziel, wird [now] als `completedAt` gesetzt und
      * danach nie mehr verändert. Weiterlesen zählt weiter, ändert aber nichts am Status.
      */

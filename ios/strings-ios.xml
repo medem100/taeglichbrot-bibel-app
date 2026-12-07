@@ -26,5 +26,7 @@
 
     <!-- Die eine Benachrichtigung (RI04, D70). -->
     <string name="ios_notification_body">Tippe, um zu lesen.</string>
+    <!-- Suche in der Kapitelwahl (D85). -->
+    <string name="ios_search_books">Buch suchen</string>
     <string name="ios_notification_permission">Damit »Jetzt lesen« auf dem Sperrbildschirm die App öffnen kann, darf Täglich Brot dir genau dann eine Mitteilung schicken. Sonst nie.</string>
 </resources>

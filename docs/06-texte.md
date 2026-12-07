@@ -226,5 +226,6 @@ Nur auf iOS. Quelle für die App ist `ios/strings-ios.xml` (gleiches Format wie 
 | `ios_shield_open_app` | Öffne Täglich Brot, um zu lesen. |
 | `ios_notification_body` | Tippe, um zu lesen. |
 | `ios_notification_permission` | Damit »Jetzt lesen« auf dem Sperrbildschirm die App öffnen kann, darf Täglich Brot dir genau dann eine Mitteilung schicken. Sonst nie. |
+| `ios_search_books` | Buch suchen |
 | `ios_apps_selected (one)` | %1$d App oder Kategorie ausgewählt |
 | `ios_apps_selected (other)` | %1$d Apps oder Kategorien ausgewählt |

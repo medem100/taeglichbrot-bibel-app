@@ -70,7 +70,7 @@ struct OnboardingView: View {
                     graph.shared.settingsPresenter.setPosition(bookId: 1, chapter: 1)
                     go(4)
                 }
-                TbButton(title: L10n.onbStartChoose, variant: .outlined, fullWidth: true) { showChooser = true }
+                TbButton(title: L10n.onbStartChoose, variant: .tinted, fullWidth: true) { showChooser = true }
             }
         case 4:
             VStack(alignment: .leading, spacing: TbSpace.space4) {
@@ -82,7 +82,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: TbSpace.space4) {
                 title(L10n.onbAppsTitle)
                 Text(L10n.onbAppsHint).tbText(TbType.bodyMedium).foregroundStyle(TbColor.onSurfaceVariant)
-                AppPickerButton()
+                AppPickerButton().tbGroupedRow()
             }
         default:
             VStack(alignment: .leading, spacing: TbSpace.space4) {

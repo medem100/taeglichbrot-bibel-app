@@ -2,23 +2,22 @@
 
 import SwiftUI
 
-/// Gruppenüberschrift in Listen (`title-small` in `primary`).
+/// Abschnittstitel einer gruppierten Liste: kleine Systemschrift in `on-surface-variant`, wie auf iOS (D85).
 struct TbListHeader: View {
     let text: String
 
     var body: some View {
         Text(text)
-            .tbText(TbType.titleSmall)
-            .foregroundStyle(TbColor.primary)
-            .padding(.horizontal, TbSpace.space4)
-            .padding(.top, TbSpace.space6)
-            .padding(.bottom, TbSpace.space2)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .tbText(TbType.bodySmall)
+            .textCase(.uppercase)
+            .foregroundStyle(TbColor.onSurfaceVariant)
             .accessibilityAddTraits(.isHeader)
     }
 }
 
-/// Listenzeile. Bei großer Schrift wandert der Wert hinten unter die Überschrift.
+/// Zeile einer gruppierten iOS-Liste: Symbol in Gold, Titel, darunter eine Zeile Erklärung, rechts Wert und Pfeil.
+/// Abstände nach außen setzt die `List`; außerhalb einer Liste mit `.tbGroupedRow()` einbetten.
+/// Bei großer Schrift wandert der Wert hinten unter die Überschrift.
 struct TbListItem: View {
     let headline: String
     var supporting: String?
@@ -40,37 +39,41 @@ struct TbListItem: View {
     private var valueBelow: Bool { trailing != nil && typeSize.isAccessibilitySize }
 
     private var row: some View {
-        HStack(spacing: TbSpace.space4) {
+        HStack(spacing: TbSpace.space3) {
             if let icon {
-                icon.image.resizable().frame(width: 24, height: 24).foregroundStyle(TbColor.onSurfaceVariant)
+                icon.symbol
+                    .foregroundStyle(TbColor.primary)
+                    .frame(minWidth: 28)
+                    .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(headline).tbText(TbType.bodyLarge).foregroundStyle(TbColor.onSurface)
+                Text(headline).tbText(TbIosType.body).foregroundStyle(TbColor.onSurface)
                 let below = [supporting, valueBelow ? trailing : nil].compactMap { $0 }
                 if !below.isEmpty {
                     Text(below.joined(separator: "\n"))
-                        .tbText(TbType.bodyMedium)
+                        .tbText(TbIosType.secondary)
                         .foregroundStyle(TbColor.onSurfaceVariant)
                 }
             }
             Spacer(minLength: 0)
             if let trailing, !valueBelow {
-                Text(trailing).tbText(TbType.bodyMedium).foregroundStyle(TbColor.onSurfaceVariant)
+                Text(trailing).tbText(TbIosType.body).foregroundStyle(TbColor.onSurfaceVariant)
             }
             if showChevron {
-                TbIcon.chevronRight.image.resizable().frame(width: 24, height: 24)
-                    .foregroundStyle(TbColor.onSurfaceVariant)
+                TbIcon.chevronRight.symbol
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(TbColor.outline)
+                    .accessibilityHidden(true)
             }
         }
-        .padding(.horizontal, TbSpace.space4)
-        .padding(.vertical, TbSpace.space3)
-        .frame(minHeight: 56)
+        .padding(.vertical, TbSpace.space1)
+        .frame(minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
 }
 
-/// Listenzeile mit Schalter. Der Schalter ist der iOS-`Toggle`, eingefärbt mit `primary` (D67).
+/// Zeile mit Schalter: der iOS-`Toggle` in Gold.
 struct TbSwitchListItem: View {
     let headline: String
     @Binding var isOn: Bool
@@ -79,21 +82,37 @@ struct TbSwitchListItem: View {
 
     var body: some View {
         Toggle(isOn: $isOn) {
-            HStack(spacing: TbSpace.space4) {
+            HStack(spacing: TbSpace.space3) {
                 if let icon {
-                    icon.image.resizable().frame(width: 24, height: 24).foregroundStyle(TbColor.onSurfaceVariant)
+                    icon.symbol
+                        .foregroundStyle(TbColor.primary)
+                        .frame(minWidth: 28)
+                        .accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(headline).tbText(TbType.bodyLarge).foregroundStyle(TbColor.onSurface)
+                    Text(headline).tbText(TbIosType.body).foregroundStyle(TbColor.onSurface)
                     if let supporting {
-                        Text(supporting).tbText(TbType.bodyMedium).foregroundStyle(TbColor.onSurfaceVariant)
+                        Text(supporting).tbText(TbIosType.secondary).foregroundStyle(TbColor.onSurfaceVariant)
                     }
                 }
             }
         }
         .tint(TbColor.primary)
-        .padding(.horizontal, TbSpace.space4)
-        .padding(.vertical, TbSpace.space3)
-        .frame(minHeight: 56)
+        .padding(.vertical, TbSpace.space1)
+        .frame(minHeight: 44)
+    }
+}
+
+extension View {
+    /// Einzelne Zeile außerhalb einer `List` wie eine gruppierte Zeile darstellen (z. B. im Onboarding).
+    func tbGroupedRow() -> some View {
+        padding(.horizontal, TbSpace.space4)
+            .padding(.vertical, TbSpace.space2)
+            .tbSurface(TbColor.groupedRow, radius: TbRadius.shapeMedium)
+    }
+
+    /// Zeile in einer gruppierten `List` in Markenfarben.
+    func tbListRow() -> some View {
+        listRowBackground(TbColor.groupedRow)
     }
 }

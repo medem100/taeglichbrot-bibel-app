@@ -135,6 +135,8 @@ public enum L10n {
     public static var iosOnbScreentimeCta: String { text("ios_onb_screentime_cta") }
     /// Täglich Brot braucht die Bildschirmzeit
     public static var iosOnbScreentimeTitle: String { text("ios_onb_screentime_title") }
+    /// Buch suchen
+    public static var iosSearchBooks: String { text("ios_search_books") }
     /// Öffne Täglich Brot, um zu lesen.
     public static var iosShieldOpenApp: String { text("ios_shield_open_app") }
     /// Notfall-Pause (5 Min.)

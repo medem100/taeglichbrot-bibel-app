@@ -61,6 +61,22 @@ class DayAndLockRulesTest {
         assertThat(DayRules.changeGoal(nov28, done, 5).appliesToday).isFalse()
     }
 
+    @Test
+    fun R01a_goalHintNeverShownBeforeReading() {
+        // Einstellung schon gespeichert, heutiger Eintrag noch nicht: kein Hinweis (gilt gleich sofort).
+        assertThat(DayRules.goalFromTomorrow(DayRecord(nov28, goalSeconds = 300), 10)).isFalse()
+        assertThat(DayRules.goalFromTomorrow(null, 10)).isFalse()
+    }
+
+    @Test
+    fun R01_goalHintAfterReadingOrCompletion() {
+        val reading = DayRecord(nov28, goalSeconds = 300, readSeconds = 30)
+        assertThat(DayRules.goalFromTomorrow(reading, 10)).isTrue()
+        assertThat(DayRules.goalFromTomorrow(reading, 5)).isFalse()
+        val done = DayRecord(nov28, goalSeconds = 300, readSeconds = 300, completedAt = noon)
+        assertThat(DayRules.goalFromTomorrow(done, 1)).isTrue()
+    }
+
     // R02, R03, R06b
 
     @Test

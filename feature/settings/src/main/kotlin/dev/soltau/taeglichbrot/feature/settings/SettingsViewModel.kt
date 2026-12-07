@@ -19,6 +19,7 @@ import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.data.ProgressRepository
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
 import dev.soltau.taeglichbrot.core.data.SystemRestrictions
+import dev.soltau.taeglichbrot.core.domain.DayRules
 import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.Book
@@ -83,13 +84,11 @@ internal data class SettingsUiState(
     fun bookName(id: Int): String = books.firstOrNull { it.id == id }?.name.orEmpty()
 
     companion object {
-        /** R01/R01a: Ist heute schon ein anderes Ziel festgeschrieben, gilt die Einstellung erst morgen. */
+        /** R01/R01a: siehe [DayRules.goalFromTomorrow]. */
         fun goalFromTomorrow(today: DayRecord?, goalMinutes: Int): Boolean =
-            today != null && today.goalSeconds != goalMinutes * SECONDS_PER_MINUTE
+            DayRules.goalFromTomorrow(today, goalMinutes)
     }
 }
-
-private const val SECONDS_PER_MINUTE = 60
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel

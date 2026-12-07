@@ -727,6 +727,17 @@
                 }
             }
         },
+        "ios_search_books": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Buch suchen"
+                    }
+                }
+            }
+        },
         "ios_shield_open_app": {
             "extractionState": "manual",
             "localizations": {

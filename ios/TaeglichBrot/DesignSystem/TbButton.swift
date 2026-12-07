@@ -2,20 +2,21 @@
 
 import SwiftUI
 
-/// Varianten nach design/components/Button.md. Höchstens ein `.filled` pro Screen (D33).
+/// Varianten wie auf iOS üblich (D85): gefüllt in Gold, grau hinterlegt (`.tonal`, wie `.bordered`), golden getönt
+/// (`.tinted`) und reiner Text. Höchstens ein `.filled` pro Screen (D33).
 enum TbButtonVariant {
-    case filled, tonal, outlined, text, quiet
+    case filled, tonal, tinted, text, quiet
 }
 
-/// `.small` (40 pt) ist der Standard, `.medium` (56 pt) nur für die eine Hauptaktion eines großen Moments.
+/// `.small` (44 pt) ist der Standard, `.medium` (50 pt) nur für die eine Hauptaktion eines großen Moments.
 enum TbButtonSize {
     case small, medium
 
-    var height: CGFloat { self == .small ? 40 : 56 }
-    var horizontalPadding: CGFloat { self == .small ? TbSpace.space6 : TbSpace.space6 }
+    var height: CGFloat { self == .small ? 44 : 50 }
+    var textStyle: TbTextStyle { self == .small ? TbIosType.buttonSmall : TbIosType.button }
 }
 
-/// Button von Täglich Brot. Text in `label-large`, Tippfläche mindestens 44 × 44 pt.
+/// Button von Täglich Brot. Kapselform wie iOS-Buttons, Text in der Systemschrift, Tippfläche mindestens 44 × 44 pt.
 struct TbButton: View {
     let title: String
     var variant: TbButtonVariant = .filled
@@ -30,20 +31,15 @@ struct TbButton: View {
         Button(action: action) {
             HStack(spacing: TbSpace.space2) {
                 if let icon {
-                    icon.image.resizable().frame(width: 18, height: 18)
+                    icon.symbol.accessibilityHidden(true)
                 }
-                Text(title).tbText(TbType.labelLarge)
+                Text(title).tbText(size.textStyle)
             }
-            .padding(.horizontal, size.horizontalPadding)
+            .padding(.horizontal, variant == .text || variant == .quiet ? TbSpace.space3 : TbSpace.space6)
             .frame(minHeight: size.height)
             .frame(maxWidth: fullWidth ? .infinity : nil)
             .foregroundStyle(foreground)
             .background(background, in: Capsule())
-            .overlay {
-                if variant == .outlined {
-                    Capsule().strokeBorder(isEnabled ? TbColor.outline : TbColor.outlineVariant, lineWidth: 1)
-                }
-            }
             .contentShape(Capsule())
             .frame(minWidth: 44, minHeight: 44)
         }
@@ -52,10 +48,9 @@ struct TbButton: View {
 
     private var foreground: Color {
         switch variant {
-        case .filled: return isEnabled ? TbColor.onPrimary : TbColor.onSurface.opacity(0.38)
-        case .tonal: return isEnabled ? TbColor.onSecondaryContainer : TbColor.onSurface.opacity(0.38)
+        case .filled: return isEnabled ? TbColor.onPrimary : TbColor.onSurfaceVariant
         // D49: deaktiviert bleibt der Text lesbar (on-surface-variant statt 38 %).
-        case .outlined, .text: return isEnabled ? TbColor.primary : TbColor.onSurfaceVariant
+        case .tonal, .tinted, .text: return isEnabled ? TbColor.primary : TbColor.onSurfaceVariant
         case .quiet: return TbColor.onSurfaceVariant
         }
     }
@@ -63,8 +58,9 @@ struct TbButton: View {
     private var background: Color {
         switch variant {
         case .filled: return isEnabled ? TbColor.primary : TbColor.onSurface.opacity(0.12)
-        case .tonal: return isEnabled ? TbColor.secondaryContainer : TbColor.onSurface.opacity(0.12)
-        case .outlined, .text, .quiet: return .clear
+        case .tonal: return TbColor.surfaceContainerHigh
+        case .tinted: return TbColor.primary.opacity(isEnabled ? 0.15 : 0.06)
+        case .text, .quiet: return .clear
         }
     }
 }
@@ -72,6 +68,6 @@ struct TbButton: View {
 /// Leichtes Abdunkeln beim Drücken, ohne Bewegung (Reduce Motion bleibt unberührt).
 struct TbPressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.opacity(configuration.isPressed ? 0.8 : 1)
+        configuration.label.opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
