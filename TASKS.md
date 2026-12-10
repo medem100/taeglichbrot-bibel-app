@@ -123,6 +123,17 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [ ] **I63 Abschluss-Check iOS**: alle iOS-Kriterien abgehakt oder im Testplan, `TASKS.md` vollständig, Tag `ios-v1.0.0` vorbereiten (nicht pushen ohne André).
 - [ ] **I64 `ios` nach `main`** (D77, D78): vorgezogen vor den geschlossenen Android-Test, damit dort der geteilte Code geprüft wird. Volle CI im PR (Android-Gerätetests, iOS, Release-Build), Debug-APK auf Andrés Handy getestet, dann Merge mit seiner Freigabe.
 
+## I7 · Liquid Glass (iOS 26)
+
+Nach Apples Leitfaden »Adopting Liquid Glass« (developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), Regeln in D91. Nur SwiftUI unter `ios/TaeglichBrot/`; `:shared`, `core/`, Tokens, Texte, Shield-Erweiterungen und Android bleiben unverändert. Glas-APIs nur hinter `#available(iOS 26, *)`, iOS 17–18 behalten den Look aus D85. Jede Aufgabe: Snapshots hell/dunkel/AX5 vorher und nachher aus dem CI-Artefakt ansehen.
+
+- [ ] **I70 Grundlage**: macOS-Runner und Xcode-Version in `ios.yml` und `ios-release.yml` fest auf das iOS-26-SDK setzen statt `macos-latest`; Snapshots auf dem iOS-26-Simulator als neue Vergleichsbasis aufnehmen; `DesignSystem/TbGlass.swift` mit den `#available`-Weichen anlegen (leer bis I71).
+- [ ] **I71 Eigene Hintergründe in Leisten und Sheets entfernen**: `ReaderView` ohne `toolbarBackground(TbColor.surface, .visible)` ab iOS 26, der Bibeltext läuft mit Scroll-Kanten-Effekt unter die Leiste; `TbAppearance` setzt ab iOS 26 nur die Titelschriften (Bricolage bleibt), keine Hintergründe; Kapitelwahl-Sheet ohne eigenen Hintergrund prüfen, dazu `presentationDetents([.medium, .large])`. Kriterium: Titel und Timer in der Leiste bleiben bei gescrolltem Text lesbar (Snapshot mit Scroll-Position).
+- [ ] **I72 Bedienelemente**: `TbButton` ab iOS 26 auf System-Styles (`filled` → `.borderedProminent`, `tonal`/`tinted` → `.bordered`, `text`/`quiet` → `.borderless`) mit Token-Farbe als `.tint`, `.buttonBorderShape(.capsule)`, `.controlSize(.large)`, keine festen Höhen; D33 und D49 (lesbarer Text bei deaktiviert) bleiben erfüllt. Abbrechen/Schließen in Toolbars als `Button(role: .close)`. `TbReadingTimer` in der Glaskapsel der Leiste ohne zu breiten Innenabstand. Zahnrad auf der Startseite ohne Gold-Tönung testen. Alert der Notfall-Pause bleibt (kein `confirmationDialog`).
+- [ ] **I73 Formen und Listen**: Ecken von `tbGroupedRow()` und Kapitelraster an die iOS-26-Abschnitte anpassen (konzentrische Form statt `shapeMedium`, nur in der iOS-Erweiterung, Tokens unverändert); Abschnittstitel der Einstellungen ohne Großbuchstaben-Annahme prüfen; Suchfeld der Buchauswahl in der Standard-Platzierung von iOS 26 testen statt `.navigationBarDrawer(.always)`. Gruppierte Listen in Markenfarben bleiben.
+- [ ] **I74 Glas mit Marke (optional, nur nach Andrés Okay je Punkt)**: Onboarding-Aktionsleiste als schwebender Bereich mit `safeAreaInset(edge: .bottom)`, `GlassEffectContainer` und `glassEffectID`, damit Zurück/Weiter zwischen den Schritten ineinander übergehen (Reduce Motion: ohne Morphing). »Jetzt lesen« auf der Startseite als schwebender `.glassProminent`-Button in Gold. Höchstens ein Glas-Bereich pro Screen, kein Glas auf Karten.
+- [ ] **I75 Barrierefreiheit und Testplan**: Snapshots zusätzlich mit »Kontrast erhöhen«; Gold auf Glas bei Bedarf mit Variante für erhöhten Kontrast in `TbIosStyle.swift` (nicht in den Tokens); `performAccessibilityAudit()` ohne Befund. In `docs/testplan.md` unter »iOS · Manuell offen«: »Transparenz reduzieren«, »Bewegung reduzieren«, Glas-Darstellung »Getönt« in den iOS-Einstellungen, Lesbarkeit im Lese-Screen auf dem Gerät.
+
 ## Für André (außerhalb von Claude Code)
 
 - [ ] Leeres GitHub-Repo anlegen, Spec hineinlegen, Pages aktivieren.
@@ -150,4 +161,5 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [ ] Nach I01: das Code-Repo öffentlich schalten (Settings → General → Danger Zone) und Pages auf »GitHub Actions« stellen; nach I02 in der Play Console die neue Datenschutz-URL eintragen.
 - [ ] Auf dem iPhone die TestFlight-App installieren; nach jedem iOS-Meilenstein den genannten Build testen und Claude Code das Okay geben.
 - [ ] App-Icon (I25) freigeben, Shield-Screenshot (I61) auf dem iPhone aufnehmen.
+- [ ] Optional (D91): App-Icon in Ebenen mit Icon Composer auf einem Mac zusammensetzen (Ebenen aus der unveränderten Bildmarke, nichts nachzeichnen) und die `.icon`-Datei ablegen. Icon Composer gibt es nur auf dem Mac (D58); bis dahin bleibt das Icon aus I25.
 - [x] Entscheiden, wann `ios` nach `main` darf: vor dem Android-Test (02.12.2026, I64). Vorher die Debug-APK aus dem PR auf dem Handy testen.
