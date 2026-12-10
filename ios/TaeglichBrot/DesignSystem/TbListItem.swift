@@ -2,14 +2,15 @@
 
 import SwiftUI
 
-/// Abschnittstitel einer gruppierten Liste: kleine Systemschrift in `on-surface-variant`, wie auf iOS (D85).
+/// Abschnittstitel einer gruppierten Liste: kleine Systemschrift in `on-surface-variant`, wie auf iOS (D85); ab
+/// iOS 26 nicht mehr in Großbuchstaben (D91).
 struct TbListHeader: View {
     let text: String
 
     var body: some View {
         Text(text)
             .tbText(TbType.bodySmall)
-            .textCase(.uppercase)
+            .tbSectionHeaderCase()
             .foregroundStyle(TbColor.onSurfaceVariant)
             .accessibilityAddTraits(.isHeader)
     }
@@ -108,7 +109,7 @@ extension View {
     func tbGroupedRow() -> some View {
         padding(.horizontal, TbSpace.space4)
             .padding(.vertical, TbSpace.space2)
-            .tbSurface(TbColor.groupedRow, radius: TbRadius.shapeMedium)
+            .tbSurface(TbColor.groupedRow, radius: TbGlass.groupedRadius)
     }
 
     /// Zeile in einer gruppierten `List` in Markenfarben.

@@ -46,6 +46,10 @@ if [ "$status" -ne 0 ]; then
   exit "$status"
 fi
 
+echo "== Bildschirmfotos aus den UI-Tests (D91, zum Ansehen im Artefakt)"
+xcrun xcresulttool export attachments --path build/TaeglichBrot.xcresult --output-path build/screens \
+  || echo "::warning::Bildschirmfotos konnten nicht exportiert werden"
+
 echo "== Kein Netzwerkcode (D74)"
 APP=build/DerivedData/Build/Products/Debug-iphonesimulator/TaeglichBrot.app
 for binary in "$APP/TaeglichBrot" "$APP"/PlugIns/*.appex/*; do
