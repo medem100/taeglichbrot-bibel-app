@@ -29,7 +29,8 @@ struct TbReadingTimer: View {
                 Text(remainingText).tbText(TbType.labelLarge).foregroundStyle(TbColor.onSurface)
             }
         }
-        .padding(.horizontal, TbSpace.space4)
+        // Ab iOS 26 legt die Toolbar eine Glaskapsel mit eigenem Innenabstand um den Timer (D91).
+        .padding(.horizontal, TbGlass.isActive ? TbSpace.space1 : TbSpace.space4)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(done ? doneText : accessibilityText)
         .accessibilityAddTraits(.updatesFrequently)

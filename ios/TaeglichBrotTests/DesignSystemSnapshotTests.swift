@@ -28,6 +28,21 @@ final class DesignSystemSnapshotTests: XCTestCase {
         assertSnapshot(of: host(.light, .accessibility5), as: .image(precision: 0.99, perceptualPrecision: 0.98))
     }
 
+    /// D91/I75: »Kontrast erhöhen« hell und dunkel (System-Bedienelemente und Glas reagieren darauf).
+    func testCatalogIncreasedContrastLight() {
+        assertSnapshot(of: host(.light, .large), as: .image(
+            precision: 0.99, perceptualPrecision: 0.98, traits: highContrast
+        ))
+    }
+
+    func testCatalogIncreasedContrastDark() {
+        assertSnapshot(of: host(.dark, .large), as: .image(
+            precision: 0.99, perceptualPrecision: 0.98, traits: highContrast
+        ))
+    }
+
+    private let highContrast = UITraitCollection(accessibilityContrast: .high)
+
     private func host(_ scheme: ColorScheme, _ size: DynamicTypeSize) -> UIViewController {
         let view = TbCatalogView()
             .environment(\.colorScheme, scheme)

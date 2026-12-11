@@ -80,9 +80,10 @@ Ein JVM-Tool `:tools:ios-resources` (wie `:tools:bible-import`, nicht Teil der A
 
 CI prüft, dass die eingecheckten generierten Dateien aktuell sind (`./gradlew :tools:ios-resources:run` + `git diff --exit-code`). `LockShared` bekommt die Shield-Texte aus derselben generierten Tabelle.
 
-## Design auf iOS (D67, D85)
+## Design auf iOS (D67, D85, D91)
 
 - **Marke wie Android, Bedienung wie iOS (D85):** Farben, Bildmarke, Bricolage Grotesque (Titel, Zahlen) und Newsreader (Bibeltext) bleiben. Bedienelemente sehen aus wie in iOS-Apps: gruppierte Listen in den Einstellungen, Segmentsteuerelement im iOS-Standard, Schieberegler für die Schriftgröße, Buttons als Kapseln (`filled`, `tonal` grau, `tinted` golden getönt, `text`, `quiet`; keine umrandeten), SF Symbols (Zuordnung zur Icon-Liste in `TbIosStyle.swift`), Bedientexte in der Systemschrift ohne Material-Laufweite, große Navigationstitel in Bricolage Grotesque (`TbAppearance`), Suchfeld in der Buchauswahl.
+- **Liquid Glass ab iOS 26 (D91):** Glas nur auf der Funktionsebene (Leisten, Toolbar, Sheets, Alerts, schwebende Bedienleisten); Marken-Flächen und Bibeltext bleiben fest und farbig. Leisten und Sheets ohne eigene Hintergründe, Buttons über System-Styles mit Gold als Tönung, Gold auf Glas nur für die Hauptaktion. Glas-APIs nur in `TbGlass.swift` hinter `#available(iOS 26, *)`; iOS 17–18 sehen aus wie nach D85. Aufgaben I70–I75.
 - Marken-Komponenten: `TbButton`, `TbStatusCard`, `TbVerseCard`, `TbReadingTimer`, `TbDoneBanner`, `TbChapterEnd`, `TbStreak`, `TbListItem`. Gleiche Tokens, gleiche Gold-Regel, gleiche Kontraste.
 - System-Bedienelemente bleiben iOS: Navigationsleiste mit Zurück-Wischgeste, `Toggle`, Sheets, Alerts, `Picker`, `fileExporter`/`fileImporter`. Sie werden nur mit den Token-Farben eingefärbt.
 - Schriften: Bricolage Grotesque (Titel) und Newsreader (Bibeltext) werden eingebettet. Die Roboto-Rollen (UI-Text) übernimmt auf iOS die Systemschrift (SF Pro). Alle Schriften skalieren mit Dynamic Type (`Font.custom(_:size:relativeTo:)`), bis einschließlich der Bedienungshilfe-Größen.

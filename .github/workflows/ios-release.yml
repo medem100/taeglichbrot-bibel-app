@@ -30,7 +30,8 @@ permissions:
 jobs:
   build:
     name: iOS ${{ inputs.lane || 'beta' }}
-    runs-on: macos-latest
+    # Festes Image statt macos-latest: Liquid Glass hängt am iOS-26-SDK (D91).
+    runs-on: macos-26
     timeout-minutes: 60
     # D87: Secrets im Environment release-ios (Freigabe durch André, nur Tags ios-v* und main).
     environment: release-ios
