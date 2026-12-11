@@ -60,15 +60,16 @@ extension View {
     }
 }
 
-/// »Abbrechen« oder »Schließen« in der Toolbar eines Sheets. Ab iOS 26 das System-× (`ButtonRole.close`), der
-/// Text bleibt Bedienungshilfe-Label; vorher als Text-Button.
+/// »Abbrechen« oder »Schließen« in der Toolbar eines Sheets. Ab iOS 26 das System-× (`ButtonRole.close` ohne
+/// eigenes Label; mit Text zeigt iOS den Text), der Text bleibt Bedienungshilfe-Label; vorher als Text-Button.
 struct TbCloseButton: View {
     let title: String
     let action: () -> Void
 
     var body: some View {
         if #available(iOS 26, *) {
-            Button(title, role: .close, action: action)
+            Button(role: .close, action: action)
+                .accessibilityLabel(title)
         } else {
             Button(title, action: action)
         }

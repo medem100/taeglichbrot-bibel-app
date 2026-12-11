@@ -41,14 +41,16 @@ xcodebuild test   -project TaeglichBrot.xcodeproj   -scheme TaeglichBrot   -dest
 status=$?
 set -e
 grep -E "(error|warning:|Test Case|Executed|AUDIT:|\*\* )" build/xcodebuild.log || true
+
+# Auch bei fehlgeschlagenen Tests, damit die Bilder im Artefakt landen.
+echo "== Bildschirmfotos aus den UI-Tests (D91, zum Ansehen im Artefakt)"
+xcrun xcresulttool export attachments --path build/TaeglichBrot.xcresult --output-path build/screens \
+  || echo "::warning::Bildschirmfotos konnten nicht exportiert werden"
+
 if [ "$status" -ne 0 ]; then
   echo "::error::xcodebuild test ist fehlgeschlagen (Exit-Code $status)"
   exit "$status"
 fi
-
-echo "== Bildschirmfotos aus den UI-Tests (D91, zum Ansehen im Artefakt)"
-xcrun xcresulttool export attachments --path build/TaeglichBrot.xcresult --output-path build/screens \
-  || echo "::warning::Bildschirmfotos konnten nicht exportiert werden"
 
 echo "== Kein Netzwerkcode (D74)"
 APP=build/DerivedData/Build/Products/Debug-iphonesimulator/TaeglichBrot.app
