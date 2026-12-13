@@ -26,8 +26,8 @@ struct ReaderView: View {
         }
         .background(TbColor.surface)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(TbColor.surface, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        // Bis iOS 18 feste Leiste in `surface`; ab iOS 26 Glas mit Scroll-Kanten-Effekt über dem Text (D91).
+        .tbNavigationBarBackground(TbColor.surface)
         .toolbar { toolbar }
         .sheet(isPresented: $showChooser) {
             ChapterChooser(books: books) { book, chapter in
@@ -68,6 +68,7 @@ struct ReaderView: View {
                 .accessibilityLabel(
                     "\(L10n.readerChooseTitle): \(L10n.chapterTitle(snapshot.bookName, Int(snapshot.chapter)))"
                 )
+                .accessibilityIdentifier("chapterChooser")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {

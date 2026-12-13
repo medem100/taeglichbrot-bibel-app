@@ -1,6 +1,6 @@
 # 12 · Sicherheit und Bedrohungsmodell
 
-Stand 02.12.2026 (nach dem Security-Review, D85–D89). Ergänzt `docs/07-qualitaet.md` und `docs/09-release-ci.md`.
+Stand 02.12.2026 (nach dem Security-Review, D86–D90). Ergänzt `docs/07-qualitaet.md` und `docs/09-release-ci.md`.
 
 ## Was geschützt wird
 
@@ -29,7 +29,7 @@ Stand 02.12.2026 (nach dem Security-Review, D85–D89). Ergänzt `docs/07-qualit
 | Feste GitHub-Host-Schlüssel statt `ssh-keyscan`; Development-`.ipa` (enthält Geräte-UDIDs) nur 1 Tag aufbewahrt | `ios-release.yml` |
 | OSV-Prüfung von App-Inhalt, Build-Werkzeug und fastlane: wöchentlich und bei Änderungen an Abhängigkeiten | `security.yml`, `.github/scripts/osv-check.py` (D86) |
 | CodeQL für Kotlin/Java und die Workflows (Swift nicht, D58) | `codeql.yml` |
-| Bekannte CVEs im Build-Klassenpfad per Constraint angehoben | `build.gradle.kts` (D85) |
+| Bekannte CVEs im Build-Klassenpfad per Constraint angehoben | `build.gradle.kts` (D90) |
 | SwiftLint, XcodeGen und swift-snapshot-testing in festen Versionen, Werkzeuge mit SHA-256 | `ios/scripts/tools.sh`, `ios/project.yml` |
 | Gradle-Wrapper mit `distributionSha256Sum`, Repository-Filter für `google()` | `gradle/wrapper`, `settings.gradle.kts` |
 

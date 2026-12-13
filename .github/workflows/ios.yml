@@ -32,10 +32,20 @@ jobs:
     name: iOS (KMP, Swift-App, Simulator-Tests)
     # Entwürfe lösen keinen Lauf aus; nach dem Merge läuft nichts erneut (D56). Von Hand jederzeit startbar.
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
-    runs-on: macos-latest
+    # Festes Image statt macos-latest: Liquid Glass hängt am iOS-26-SDK (D91).
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Xcode mit iOS-26-SDK (D91)
+        run: |
+          version=$(xcodebuild -version | sed -n 1p)
+          echo "$version"
+          case "$version" in
+            "Xcode 26"*) ;;
+            *) echo "::error::Erwartet Xcode 26 (iOS-26-SDK, D91), gefunden: $version"; exit 1 ;;
+          esac
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -88,4 +98,5 @@ jobs:
             ios/build/xcodebuild.log
             ios/build/TaeglichBrot.xcresult
             ios/TaeglichBrotTests/__Snapshots__/
+            ios/build/screens/
           if-no-files-found: ignore

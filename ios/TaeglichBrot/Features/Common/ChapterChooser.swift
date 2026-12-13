@@ -25,13 +25,18 @@ struct ChapterChooser: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(book == nil ? L10n.actionCancel : L10n.actionBack) {
-                        if book == nil { dismiss() } else { book = nil }
+                    if book == nil {
+                        TbCloseButton(title: L10n.actionCancel) { dismiss() }
+                    } else {
+                        Button(L10n.actionBack) { book = nil }
                     }
                 }
             }
         }
         .tint(TbColor.primary)
+        // Ab iOS 26 schwebt das Sheet in halber Höhe als Glas über der Lese-Ansicht (D91); Suche und Kapitel
+        // ziehen es auf volle Höhe.
+        .presentationDetents([.medium, .large])
     }
 
     /// iOS-Liste mit Suchfeld (D85): 66 Bücher, Tippen auf den Namen öffnet die Kapitel.
@@ -55,8 +60,7 @@ struct ChapterChooser: View {
             .tbListRow()
         }
         .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(TbColor.groupedBackground)
+        .tbSheetListBackground()
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.iosSearchBooks)
     }
 
@@ -72,7 +76,7 @@ struct ChapterChooser: View {
                             .tbText(TbIosType.body)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .foregroundStyle(TbColor.onSurface)
-                            .tbSurface(TbColor.groupedRow, radius: TbRadius.shapeMedium)
+                            .tbSurface(TbColor.groupedRow, radius: TbGlass.tileRadius)
                     }
                     .buttonStyle(TbPressStyle())
                     .accessibilityLabel(L10n.chapterTitle(item.name, chapter))

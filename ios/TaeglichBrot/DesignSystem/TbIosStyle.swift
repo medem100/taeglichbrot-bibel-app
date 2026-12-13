@@ -75,7 +75,8 @@ extension TbIcon {
     }
 }
 
-/// Navigationsleiste systemweit in Markenfarben; große Titel in Bricolage Grotesque (D85).
+/// Navigationsleiste systemweit in Markenfarben; große Titel in Bricolage Grotesque (D85). Ab iOS 26 nur noch die
+/// Schriften (D91).
 enum TbAppearance {
     @MainActor
     static func apply() {
@@ -83,17 +84,21 @@ enum TbAppearance {
         let large = UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: brandFont(size: 34, weight: .bold))
         let inline = UIFont.preferredFont(forTextStyle: .headline)
 
-        let scrollEdge = UINavigationBarAppearance()
-        scrollEdge.configureWithTransparentBackground()
         let standard = UINavigationBarAppearance()
         standard.configureWithDefaultBackground()
-        for appearance in [scrollEdge, standard] {
-            appearance.largeTitleTextAttributes = [.font: large, .foregroundColor: title]
-            appearance.titleTextAttributes = [.font: inline, .foregroundColor: title]
-        }
+        standard.largeTitleTextAttributes = [.font: large, .foregroundColor: title]
+        standard.titleTextAttributes = [.font: inline, .foregroundColor: title]
         UINavigationBar.appearance().standardAppearance = standard
-        UINavigationBar.appearance().compactAppearance = standard
-        UINavigationBar.appearance().scrollEdgeAppearance = scrollEdge
+        // Ab iOS 26 nur die Schriften, keine eigenen Hintergründe: Ohne `compact`/`scrollEdge` nimmt UIKit die
+        // Standard-Darstellung (an der Scroll-Kante durchsichtig), und Glas und Scroll-Kanten-Effekt wirken (D91).
+        if !TbGlass.isActive {
+            let scrollEdge = UINavigationBarAppearance()
+            scrollEdge.configureWithTransparentBackground()
+            scrollEdge.largeTitleTextAttributes = standard.largeTitleTextAttributes
+            scrollEdge.titleTextAttributes = standard.titleTextAttributes
+            UINavigationBar.appearance().compactAppearance = standard
+            UINavigationBar.appearance().scrollEdgeAppearance = scrollEdge
+        }
         // Segmentsteuerelemente bleiben im iOS-Standard: iOS 26 ignoriert eine eigene Segmentfarbe, eigener
         // Text wäre dann auf hellem Segment unsichtbar.
     }
