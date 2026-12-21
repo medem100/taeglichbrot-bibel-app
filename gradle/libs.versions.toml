@@ -17,7 +17,7 @@ java = "17"
 # Robolectric braucht für Android 16+ Java 21 zum Ausführen der Unit-Tests (kompiliert wird weiter für 17).
 javaTest = "21"
 # AndroidX
-androidxCore = "1.19.1"
+androidxCore = "1.20.0"
 androidxActivity = "1.13.0"
 androidxLifecycle = "2.11.1"
 androidxNavigation = "2.10.2"
@@ -27,7 +27,7 @@ androidxSqlite = "2.6.2"
 okio = "3.17.0"
 androidxRoom = "2.8.5"
 androidxDatastore = "1.3.0"
-composeBom = "2026.11.01"
+composeBom = "2026.12.00"
 # Kotlin libs
 kotlinxCoroutines = "1.11.0"
 kotlinxSerialization = "1.13.0"
