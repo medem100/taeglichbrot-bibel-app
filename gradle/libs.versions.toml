@@ -1,8 +1,8 @@
 [versions]
 # Build
 agp = "9.5.3"
-kotlin = "2.4.21"
-ksp = "2.3.14"
+kotlin = "2.5.0"
+ksp = "2.3.16"
 hilt = "2.60.1"
 detekt = "1.23.8"
 ktlintGradle = "14.2.0"
@@ -31,7 +31,7 @@ composeBom = "2026.11.01"
 # Kotlin libs
 kotlinxCoroutines = "1.11.0"
 kotlinxSerialization = "1.13.0"
-kotlinxDatetime = "0.8.0"
+kotlinxDatetime = "0.9.0"
 # Tests
 junit4 = "4.13.2"
 truth = "1.4.5"
