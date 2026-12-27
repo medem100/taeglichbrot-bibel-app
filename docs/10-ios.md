@@ -15,7 +15,7 @@ Bis 02.12.2026 lebte alles zu iOS im Branch `ios`, damit `main` als reine Androi
 | Bundle-ID | `dev.soltau.taeglichbrot` (wie D15), Erweiterungen `….shield-config`, `….shield-action`, `….monitor` | D61 |
 | App Group | `group.dev.soltau.taeglichbrot` | D61 |
 | Store | Name »Täglich Brot«, kostenlos, nur DE/AT/CH, Altersfreigabe 13+, Datenschutz-Label »Keine Daten erfasst« | D71 |
-| Tests | Intern über TestFlight, nur André | D72 |
+| Tests | Über TestFlight: André und weitere Tester | D72 |
 | Werkzeuge | Kein Mac. Alles, was Xcode braucht, läuft auf GitHub-macOS-Runnern | D58 |
 
 ## Architektur
@@ -167,10 +167,10 @@ Im Vordergrund: Timer bis 00:00 plus `UIApplication.significantTimeChangeNotific
 ## Build, Signierung, Release (D75)
 
 - Signierung: fastlane `match` (Speicher: privates Repo `medem100/taeglichbrot-ios-certs`, verschlüsselt mit `MATCH_PASSWORD`), Zugriff auf App Store Connect über einen API-Schlüssel (Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `MATCH_GIT_URL`, `MATCH_PASSWORD`, `MATCH_DEPLOY_KEY`).
-- Lanes in `fastlane/Fastfile` (Plattform `ios`): `ios beta` (Build, Upload nach TestFlight, nur interne Tester), `ios release` (Metadaten + Build zur Prüfung, nicht automatisch veröffentlichen).
+- Lanes in `fastlane/Fastfile` (Plattform `ios`): `ios beta` (Build, Upload nach TestFlight; Tester werden in App Store Connect zugeordnet), `ios release` (Metadaten + Build zur Prüfung, nicht automatisch veröffentlichen).
 - Workflow `ios-release.yml`: Tag `ios-v*` → `ios beta`. Zusätzlich manuell startbar (`workflow_dispatch`) für Meilenstein-Builds. Der Android-Workflow reagiert weiter nur auf `v*` und muss Tags `ios-v*` ignorieren.
 - Version: `CFBundleShortVersionString` folgt der App-Version (1.0.0), Build-Nummer = `github.run_number`.
-- Solange das Distribution-Entitlement für Family Controls fehlt, kann TestFlight die Sperre nicht enthalten. Dann baut `ios beta` die Variante `NoLock` (Konfiguration ohne Family-Controls-Entitlement, ohne Erweiterungen, `LockController` = »nicht verfügbar«, Sperre-Bereiche zeigen einen Hinweis). So kann André Lesen, Startseite und Einstellungen trotzdem testen.
+- Die Freigabe für Family Controls (Distribution) ist da: `ios beta` baut die Konfiguration `Release` mit Sperre und allen Erweiterungen. Die App läuft über TestFlight vollständig, der erste Tester ist dabei (Stand 27.12.2026). Die früher geplante Ersatzvariante `NoLock` wird nicht gebraucht.
 
 ## App Store (D71)
 
