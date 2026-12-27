@@ -100,6 +100,8 @@ Kriterien aus `docs/10-ios.md`, die ein echtes iPhone brauchen (Screen Time läu
 | D91, I71 | Lese-Ansicht: Text läuft beim Scrollen lesbar unter die Glasleiste; Titel und Timer bleiben lesbar, hell und dunkel. | offen |
 | D91, I75 | »Transparenz reduzieren« und »Kontrast erhöhen« (Bedienungshilfen → Anzeige & Textgröße): Leisten und Kapitelwahl werden fest und gut lesbar. »Bewegung reduzieren«: keine störenden Übergänge. | offen |
 | D91, I75 | Liquid Glass »Getönt« (Einstellungen → Anzeige & Helligkeit): Leisten, Timer, Zahnrad und × der Kapitelwahl lesbar. | offen |
+| D92, I74 | Einstellungen: Lesezeit und Erscheinungsbild mehrmals umschalten. Keine zweite Zahl über oder unter der Auswahl, genau ein leichtes Ticken pro Auswahl. Schriftregler: ein Ticken pro Stufe, die Liste darunter bleibt stehen. | offen |
+| D92, I74 | Startseite und Onboarding: Glas-Buttons unten lesbar, hell und dunkel; der Inhalt lässt sich ganz darüber hinaus scrollen. | offen |
 | I50 | VoiceOver-Durchlauf (Onboarding, Startseite, Lesen, Einstellungen); größte Schrift (AX5): nichts abgeschnitten, Titel bleiben lesbar. Kontrast der Kapitelüberschrift in der Lese-Ansicht mit dem Accessibility Inspector prüfen (der Audit im Simulator meldet dort einen Kontrastfehler, vermutlich ein Messfehler an der Serifenschrift). | offen |
 | I51 | Speicher der Erweiterungen (Monitor, Shield) im Rahmen; Kaltstart flüssig. | offen |
 | F09 (D73) | Export auf dem iPhone, Import auf Android und umgekehrt: Tage und Serie kommen an, gesperrte Apps nicht. | offen |
