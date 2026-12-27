@@ -3,8 +3,8 @@
 import SwiftUI
 
 /// Liquid Glass ab iOS 26 (D91). Alle Weichen zwischen iOS 26 und iOS 17–18 stehen hier, damit die Screens nur
-/// eine Zeile brauchen. Glas gibt es nur auf der Funktionsebene (Leisten, Toolbar, Sheets); Marken-Flächen und
-/// Bibeltext bleiben fest und farbig. Unter iOS 17–18 bleibt alles wie nach D85.
+/// eine Zeile brauchen. Glas gibt es nur auf der Funktionsebene (Leisten, Toolbar, Sheets, schwebende
+/// Aktionsleisten); Marken-Flächen und Bibeltext bleiben fest und farbig. Unter iOS 17–18 bleibt alles wie nach D85.
 enum TbGlass {
     /// Läuft die App mit Liquid Glass (iOS 26 oder neuer)?
     static var isActive: Bool {
@@ -73,5 +73,72 @@ struct TbCloseButton: View {
         } else {
             Button(title, action: action)
         }
+    }
+}
+
+extension View {
+    /// Schwebende Aktionsleiste am unteren Rand (D92). Der Inhalt scrollt darunter durch. Bis iOS 18 ohne Wirkung,
+    /// dort stehen die Buttons wie bisher im Inhalt.
+    @ViewBuilder
+    func tbFloatingBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {
+        if #available(iOS 26, *) {
+            let content = bar()
+            safeAreaBar(edge: .bottom) {
+                GlassEffectContainer(spacing: TbSpace.space2) { content }
+            }
+        } else {
+            self
+        }
+    }
+
+    /// Gleiche Kennung = dieselbe Glasform: Buttons gehen zwischen zwei Schritten ineinander über.
+    @ViewBuilder
+    func tbGlassID(_ id: String, in namespace: Namespace.ID) -> some View {
+        if #available(iOS 26, *) {
+            glassEffectID(id, in: namespace)
+        } else {
+            self
+        }
+    }
+}
+
+/// Button für die schwebende Aktionsleiste (D92): ab iOS 26 aus Glas mit der Druck-Animation des Systems, `prominent`
+/// in Gold für die eine Hauptaktion (D33). Bis iOS 18 der bisherige `TbButton` (`fallback`).
+struct TbActionButton: View {
+    let title: String
+    var prominent = false
+    var icon: TbIcon?
+    var fullWidth = false
+    var fallback: TbButtonVariant = .text
+    var fallbackSize: TbButtonSize = .small
+    let action: () -> Void
+
+    var body: some View {
+        if #available(iOS 26, *) {
+            if prominent {
+                button(TbColor.onPrimary).buttonStyle(.glassProminent).tint(TbColor.primary)
+            } else {
+                button(TbColor.onSurface).buttonStyle(.glass)
+            }
+        } else {
+            TbButton(
+                title: title, variant: fallback, size: fallbackSize, icon: icon, fullWidth: fullWidth, action: action
+            )
+        }
+    }
+
+    private func button(_ foreground: Color) -> some View {
+        Button(action: action) {
+            HStack(spacing: TbSpace.space2) {
+                if let icon {
+                    icon.symbol.accessibilityHidden(true)
+                }
+                Text(title).tbText(TbIosType.button)
+            }
+            .foregroundStyle(foreground)
+            .frame(maxWidth: fullWidth ? .infinity : nil)
+        }
+        .buttonBorderShape(.capsule)
+        .controlSize(.large)
     }
 }

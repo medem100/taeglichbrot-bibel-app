@@ -19,6 +19,14 @@ struct HomeView: View {
                 content(snapshot)
             }
         }
+        // Ab iOS 26 schwebt »Jetzt lesen« als Glas-Button unten (D92), vorher steht er im Inhalt.
+        .tbFloatingBar {
+            if let snapshot = home?.value {
+                readButton(snapshot)
+                    .padding(.horizontal, TbSpace.space4)
+                    .padding(.bottom, TbSpace.space2)
+            }
+        }
         .background(TbColor.surface)
         .navigationTitle(L10n.homeTitle)
         // Großer Titel wie in iOS-Apps, in Bricolage Grotesque über `TbAppearance` (D85). Die feste Leistenfarbe
@@ -58,20 +66,28 @@ struct HomeView: View {
                 reference: L10n.chapterTitle(snapshot.continueBook, Int(snapshot.continueChapter)),
                 eyebrow: snapshot.continueTomorrow ? L10n.continueTomorrow : L10n.continueAt
             )
-            TbButton(
-                title: L10n.iosShieldRead,
-                variant: snapshot.readButtonFilled ? .filled : (snapshot.status.isOff ? .tonal : .text),
-                size: snapshot.readButtonFilled ? .medium : .small,
-                icon: .menuBook,
-                fullWidth: true,
-                action: openReader
-            )
-            .accessibilityIdentifier("readNow")
+            if !TbGlass.isActive {
+                readButton(snapshot)
+            }
             if snapshot.status.name == "Locked" {
                 pauseButton
             }
         }
         .padding(TbSpace.space4)
+    }
+
+    /// Gold nur, solange Apps warten; bei »Sperre aus« ist der Button in der Statuskarte die Hauptaktion (D33).
+    private func readButton(_ snapshot: HomeSnapshot) -> some View {
+        TbActionButton(
+            title: L10n.iosShieldRead,
+            prominent: snapshot.readButtonFilled,
+            icon: .menuBook,
+            fullWidth: true,
+            fallback: snapshot.readButtonFilled ? .filled : (snapshot.status.isOff ? .tonal : .text),
+            fallbackSize: snapshot.readButtonFilled ? .medium : .small,
+            action: openReader
+        )
+        .accessibilityIdentifier("readNow")
     }
 
     /// F08: einmal am Tag 5 Minuten alles frei, mit Rückfrage (R13).

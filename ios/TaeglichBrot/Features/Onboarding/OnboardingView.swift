@@ -12,6 +12,8 @@ struct OnboardingView: View {
     @State private var welcomeVerse: [String] = ["", ""]
     @State private var books: [BookItem] = []
     @State private var showChooser = false
+    @Namespace private var glass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var presenter: OnboardingPresenter { graph.shared.onboarding }
     private var step: Int { Int(snapshot.step) }
@@ -22,13 +24,19 @@ struct OnboardingView: View {
                 Text(L10n.onbStep(step - 1, 4))
                     .tbText(TbType.labelLarge)
                     .foregroundStyle(TbColor.onSurfaceVariant)
+                    .padding(.horizontal, TbSpace.space6)
             }
             ScrollView {
-                content.frame(maxWidth: .infinity, alignment: .leading)
+                content
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, TbSpace.space6)
             }
-            actions
+            .tbFloatingBar { actionBar }
+            if !TbGlass.isActive {
+                actionBar
+            }
         }
-        .padding(TbSpace.space6)
+        .padding(.vertical, TbSpace.space6)
         .background(TbColor.surface)
         .task {
             welcomeVerse = (try? await presenter.welcomeVerse()) ?? ["", ""]
@@ -40,6 +48,12 @@ struct OnboardingView: View {
                 go(4)
             }
         }
+    }
+
+    private var actionBar: some View {
+        actions
+            .padding(.horizontal, TbSpace.space6)
+            .animation(TbGlass.isActive && !reduceMotion ? .smooth(duration: 0.3) : nil, value: step)
     }
 
     @ViewBuilder
@@ -66,11 +80,9 @@ struct OnboardingView: View {
         case 3:
             VStack(alignment: .leading, spacing: TbSpace.space4) {
                 title(L10n.onbStartTitle)
-                TbButton(title: L10n.onbStartBeginning, variant: .tonal, fullWidth: true) {
-                    graph.shared.settingsPresenter.setPosition(bookId: 1, chapter: 1)
-                    go(4)
+                if !TbGlass.isActive {
+                    startChoices
                 }
-                TbButton(title: L10n.onbStartChoose, variant: .tinted, fullWidth: true) { showChooser = true }
             }
         case 4:
             VStack(alignment: .leading, spacing: TbSpace.space4) {
@@ -97,28 +109,51 @@ struct OnboardingView: View {
 
     @ViewBuilder
     private var actions: some View {
-        if step == 4 {
+        switch step {
+        case 3 where TbGlass.isActive:
+            VStack(spacing: TbSpace.space2) {
+                startChoices
+                HStack {
+                    backButton
+                    Spacer()
+                }
+            }
+        case 4:
             screenTimeActions
-        } else {
+        default:
             stepActions
         }
+    }
+
+    /// Schritt 3: Startpunkt. Ab iOS 26 in der Aktionsleiste (D92), vorher im Inhalt.
+    @ViewBuilder
+    private var startChoices: some View {
+        TbActionButton(title: L10n.onbStartBeginning, fullWidth: true, fallback: .tonal) {
+            graph.shared.settingsPresenter.setPosition(bookId: 1, chapter: 1)
+            go(4)
+        }
+        .tbGlassID("next", in: glass)
+        TbActionButton(title: L10n.onbStartChoose, fullWidth: true, fallback: .tinted) { showChooser = true }
+            .tbGlassID("choose", in: glass)
     }
 
     /// Schritt 4: drei Buttons passen nicht in eine Zeile (»Bild-schirmzeit erlauben« brach um). Der Haupt-Button
     /// steht allein über voller Breite, darunter Zurück und Nicht jetzt.
     private var screenTimeActions: some View {
         VStack(spacing: TbSpace.space2) {
-            TbButton(title: L10n.iosOnbScreentimeCta, fullWidth: true) {
+            TbActionButton(title: L10n.iosOnbScreentimeCta, prominent: true, fullWidth: true, fallback: .filled) {
                 Task {
                     await graph.lock.requestPermission()
                     go(graph.lock.isAuthorized ? 5 : 6)
                 }
             }
+            .tbGlassID("next", in: glass)
             .accessibilityIdentifier("onbAllow")
             HStack(spacing: TbSpace.space2) {
-                TbButton(title: L10n.actionBack, variant: .text) { go(step - 1) }
+                backButton
                 Spacer()
-                TbButton(title: L10n.iosActionNotNow, variant: .text) { go(6) }
+                TbActionButton(title: L10n.iosActionNotNow) { go(6) }
+                    .tbGlassID("notNow", in: glass)
             }
         }
     }
@@ -126,23 +161,30 @@ struct OnboardingView: View {
     private var stepActions: some View {
         HStack(spacing: TbSpace.space2) {
             if step > 1 && step < 6 {
-                TbButton(title: L10n.actionBack, variant: .text) { go(step - 1) }
+                backButton
             }
             Spacer()
-            switch step {
-            case 1:
-                TbButton(title: L10n.onbWelcomeCta, size: .medium) { go(2) }
-                    .accessibilityIdentifier("onbNext")
-            case 3:
-                EmptyView()
-            case 6:
-                TbButton(title: L10n.onbDoneCta, size: .medium) { presenter.finish() }
-                    .accessibilityIdentifier("onbDone")
-            default:
-                TbButton(title: L10n.actionContinue) { go(step + 1) }
-                    .accessibilityIdentifier("onbNext")
+            if step != 3 {
+                nextButton
             }
         }
+    }
+
+    private var backButton: some View {
+        TbActionButton(title: L10n.actionBack) { go(step - 1) }
+            .tbGlassID("back", in: glass)
+    }
+
+    private var nextButton: some View {
+        let edge = step == 1 || step == 6
+        let text = step == 1 ? L10n.onbWelcomeCta : (step == 6 ? L10n.onbDoneCta : L10n.actionContinue)
+        return TbActionButton(
+            title: text, prominent: true, fallback: .filled, fallbackSize: edge ? .medium : .small
+        ) {
+            if step == 6 { presenter.finish() } else { go(step + 1) }
+        }
+        .tbGlassID("next", in: glass)
+        .accessibilityIdentifier(step == 6 ? "onbDone" : "onbNext")
     }
 
     private func title(_ text: String) -> some View {

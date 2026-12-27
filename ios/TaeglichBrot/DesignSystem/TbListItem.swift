@@ -82,25 +82,29 @@ struct TbSwitchListItem: View {
     var icon: TbIcon?
 
     var body: some View {
-        Toggle(isOn: $isOn) {
-            HStack(spacing: TbSpace.space3) {
-                if let icon {
-                    icon.symbol
-                        .foregroundStyle(TbColor.primary)
-                        .frame(minWidth: 28)
-                        .accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(headline).tbText(TbIosType.body).foregroundStyle(TbColor.onSurface)
-                    if let supporting {
-                        Text(supporting).tbText(TbIosType.secondary).foregroundStyle(TbColor.onSurfaceVariant)
-                    }
-                }
-            }
+        TbInstantValue(value: isOn) { isOn = $0 } content: { selection in
+            Toggle(isOn: selection) { label }
         }
         .tint(TbColor.primary)
         .padding(.vertical, TbSpace.space1)
         .frame(minHeight: 44)
+    }
+
+    private var label: some View {
+        HStack(spacing: TbSpace.space3) {
+            if let icon {
+                icon.symbol
+                    .foregroundStyle(TbColor.primary)
+                    .frame(minWidth: 28)
+                    .accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(headline).tbText(TbIosType.body).foregroundStyle(TbColor.onSurface)
+                if let supporting {
+                    Text(supporting).tbText(TbIosType.secondary).foregroundStyle(TbColor.onSurfaceVariant)
+                }
+            }
+        }
     }
 }
 

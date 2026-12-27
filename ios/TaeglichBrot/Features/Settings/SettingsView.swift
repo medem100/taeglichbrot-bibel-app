@@ -14,6 +14,7 @@ struct SettingsView: View {
     @State private var showImporter = false
     @State private var importDays: Int?
     @State private var message: String?
+    @State private var finishedImports = 0
 
     private var presenter: SettingsPresenter { graph.shared.settingsPresenter }
 
@@ -46,6 +47,7 @@ struct SettingsView: View {
         ) { result in
             message = (try? result.get()) != nil ? L10n.exportDone : L10n.exportError
         }
+        .sensoryFeedback(.success, trigger: finishedImports)
         .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
             readImport(result)
         }
@@ -127,9 +129,7 @@ struct SettingsView: View {
                 letter: L10n.fontLetter
             ) { presenter.setFontStep(step: Int32($0)) }
                 .tbListRow()
-            Text(previewVerse)
-                .tbText(ReaderView.verseStyle(step: Int(snapshot.fontStep)))
-                .foregroundStyle(TbColor.onSurface)
+            FontPreview(verse: previewVerse, step: Int(snapshot.fontStep))
                 .padding(.vertical, TbSpace.space1)
                 .tbListRow()
         } header: {
@@ -251,6 +251,7 @@ struct SettingsView: View {
             let result = (try? await presenter.confirmImport()) ?? []
             if result.count == 2 {
                 message = L10n.importDone(Int(truncating: result[0]), Int(truncating: result[1]))
+                finishedImports += 1
             }
         }
     }
