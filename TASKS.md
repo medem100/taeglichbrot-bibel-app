@@ -80,7 +80,7 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 
 ## I2 · iOS-Fundament und Design System
 
-- [x] **I20 Xcode-Projekt**: `ios/project.yml` (XcodeGen) mit App, drei Erweiterungen, `LockShared`, Test- und UI-Test-Target, App Group, Entitlements, URL-Schema, `Info.plist` (keine ATS-Ausnahmen, `ITSAppUsesNonExemptEncryption = NO`), Konfigurationen `Debug`, `Release`, `NoLock` (D75). Leere App, die `TbShared` lädt und die Versionsnummer zeigt. *Stand: Konfiguration `NoLock` kommt mit I35 (braucht TestFlight).*
+- [x] **I20 Xcode-Projekt**: `ios/project.yml` (XcodeGen) mit App, drei Erweiterungen, `LockShared`, Test- und UI-Test-Target, App Group, Entitlements, URL-Schema, `Info.plist` (keine ATS-Ausnahmen, `ITSAppUsesNonExemptEncryption = NO`), Konfigurationen `Debug`, `Release`, `NoLock` (D75). Leere App, die `TbShared` lädt und die Versionsnummer zeigt. *Stand 27.12.2026: `NoLock` entfällt, TestFlight-Builds enthalten die Sperre (D75).*
 - [x] **I21 CI-Job `ios` (Teil 2)**: XcodeGen, SwiftLint (D65, MPL-Kopf, kein Farb-Literal außerhalb `TbTokens.swift`), `xcodebuild build test` im Simulator, `nm`-Netzwerktest (D74), Snapshot-PNGs und `.xcresult` als Artefakte.
 - [x] **I22 `:tools:ios-resources`** (D66): `Localizable.xcstrings`, `TbTokens.swift`, Icon-Assets, Kopie von `luther1912.db`; Tests für Platzhalter- und Plural-Umsetzung; CI-Diff-Prüfung. iOS-eigene Texte in `docs/06-texte.md` unter »iOS« ergänzen (Bildschirmzeit, Shield, Benachrichtigung). *Plurale als `.one`/`.other` (D82).*
 - [x] **I23 Schriften und Theme**: Bricolage Grotesque und Newsreader einbetten (Lizenzen), Typo-Skala mit Dynamic Type, Farben hell/dunkel, Abstände, Radien, Motion aus `TbTokens`. Kontrast-Test (Swift) wie `ColorContrastTest`. *Kontrast-Test in Swift fehlt noch (Android `ColorContrastTest` prüft dieselben Tokens).*
@@ -94,7 +94,7 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [x] **I32 F06 Startseite** alle Zustände inkl. »Bildschirmzeit nicht erlaubt« (RI05) mit Fake-`LockController`.
 - [ ] **I33 F07 Einstellungen** ohne Sperr-Teil: Lesezeit (R01/R01a), Schrift, Theme, Leseposition, Datenschutz-Screen (`site/datenschutz.md`), Lizenzen (generierte Liste), Version, Quellcode-Link.
 - [ ] **I34 F09 Export/Import** über `fileExporter`/`fileImporter` mit der geteilten Backup-Logik; Test, dass ein Android-Export (Fixture) auf iOS importiert wird und umgekehrt (D73). Application-Support-Dateien im Backup, Bibel-Kopie ausgenommen.
-- [ ] **I35 Signierung und erster TestFlight-Build** (`NoLock`): fastlane `ios beta`, `match`, Workflow `ios-release.yml` mit `workflow_dispatch` und Tag `ios-v*`; Android-Release ignoriert `ios-v*`. ⏳ Apple-Konto, API-Schlüssel, Zertifikats-Repo, App-Eintrag.
+- [x] **I35 Signierung und erster TestFlight-Build**: fastlane `ios beta`, `match`, Workflow `ios-release.yml` mit `workflow_dispatch` und Tag `ios-v*`; Android-Release ignoriert `ios-v*`. *Erledigt: Builds laufen über TestFlight, mit Sperre statt `NoLock` (D75).*
 
 ## I4 · Sperre
 
@@ -106,7 +106,7 @@ Spec: `docs/10-ios.md`, Entscheidungen D57–D78. **Alles zu iOS läuft im Branc
 - [x] **I45 ShieldAction**: »Jetzt lesen« → genau eine lokale Benachrichtigung (RI04, D70), »Notfall-Pause« (RI03, `events`), Übernahme der Events in die App beim Start; Benachrichtigungs-Erlaubnis im Onboarding-Schritt der Sperre erfragen.
 - [x] **I46 F01 Onboarding iOS** (6 Schritte, `docs/10-ios.md`), Fortsetzen nach Abbruch (D43), Weg ohne Erlaubnis. UI-Test mit Fake.
 - [x] **I47 F08 Notfall-Pause in der App** (R13–R15) mit `LockController`.
-- [x] **I48 Testplan iOS**: Abschnitt »iOS · Manuell offen« in `docs/testplan.md` (Shield-Aussehen, Mitternacht R14a, Pausenende, Benachrichtigung, Erlaubnis entziehen, Neustart des iPhones, Speicher der Erweiterungen). TestFlight-Build mit Sperre. ⏳ Distribution-Entitlement für alle vier Bundle-IDs; bis dahin nur `NoLock`. *Testplan steht; TestFlight-Build mit Sperre wartet auf das Entitlement.*
+- [x] **I48 Testplan iOS**: Abschnitt »iOS · Manuell offen« in `docs/testplan.md` (Shield-Aussehen, Mitternacht R14a, Pausenende, Benachrichtigung, Erlaubnis entziehen, Neustart des iPhones, Speicher der Erweiterungen). TestFlight-Build mit Sperre. *Testplan steht; der TestFlight-Build mit Sperre läuft, der erste Tester ist dabei (27.12.2026).*
 
 ## I5 · Produktionsreife iOS
 
@@ -133,6 +133,7 @@ Nach Apples Leitfaden »Adopting Liquid Glass« (developer.apple.com/documentati
 - [x] **I73 Formen und Listen**: Ecken von `tbGroupedRow()` und Kapitelraster an die iOS-26-Abschnitte anpassen (konzentrische Form statt `shapeMedium`, nur in der iOS-Erweiterung, Tokens unverändert); Abschnittstitel der Einstellungen ohne Großbuchstaben-Annahme prüfen; Suchfeld der Buchauswahl in der Standard-Platzierung von iOS 26 testen statt `.navigationBarDrawer(.always)`. Gruppierte Listen in Markenfarben bleiben. *Stand: Abschnittstitel ab iOS 26 ohne Großbuchstaben, gruppierte Zeilen und Kapitelkacheln runder (`TbGlass`). Suchfeld bleibt in der Leiste des Sheets: zeigt sich dort wie in den iOS-Apps und braucht keinen eigenen Test-Lauf.*
 - [x] **I74 Glas mit Marke (optional, nur nach Andrés Okay je Punkt)**: Onboarding-Aktionsleiste als schwebender Bereich mit `safeAreaInset(edge: .bottom)`, `GlassEffectContainer` und `glassEffectID`, damit Zurück/Weiter zwischen den Schritten ineinander übergehen (Reduce Motion: ohne Morphing). »Jetzt lesen« auf der Startseite als schwebender `.glassProminent`-Button in Gold. Höchstens ein Glas-Bereich pro Screen, kein Glas auf Karten. *Stand: Umgesetzt mit Andrés Okay (27.12.2026, D92), dazu sofort reagierende Regler, ruhige Schriftvorschau und Haptik. Offen: Prüfung auf dem Gerät (Testplan).*
 - [ ] **I75 Barrierefreiheit und Testplan**: Snapshots zusätzlich mit »Kontrast erhöhen«; Gold auf Glas bei Bedarf mit Variante für erhöhten Kontrast in `TbIosStyle.swift` (nicht in den Tokens); `performAccessibilityAudit()` ohne Befund. In `docs/testplan.md` unter »iOS · Manuell offen«: »Transparenz reduzieren«, »Bewegung reduzieren«, Glas-Darstellung »Getönt« in den iOS-Einstellungen, Lesbarkeit im Lese-Screen auf dem Gerät. *Stand: Snapshots »Kontrast erhöhen« hell/dunkel eingecheckt (Marken-Flächen unverändert, wie erwartet). Einträge im Testplan stehen. Offen: Prüfung auf dem Gerät (Testplan).*
+- [ ] **I76 Umstellung auf Xcode 27** (Ziel: Ende Februar 2027, **Frist: April 2027**): Ab April 2027 nimmt App Store Connect nur noch Builds mit dem iOS-27-SDK an (Mail ITMS-90725 zu Build 7, 27.12.2026). `ios.yml` und `ios-release.yml` vom Image `macos-26` auf ein Image mit Xcode 27 umstellen, die Versionsprüfung in `ios.yml` anpassen und D91 ergänzen. Prüfen: KMP-Build (Kotlin/Native mit Xcode 27), Mindestversion iOS 17 bleibt möglich, Aussehen von Leisten, Glas-Buttons, Reglern und Kapitelwahl; Snapshots bei Bedarf neu aufnehmen und ansehen. Kriterium: iOS-CI grün, TestFlight-Upload ohne ITMS-90725, Aussehen auf dem Gerät freigegeben.
 
 ## Für André (außerhalb von Claude Code)
 
@@ -152,12 +153,12 @@ Nach Apples Leitfaden »Adopting Liquid Glass« (developer.apple.com/documentati
 
 ## Für André · iOS (außerhalb von Claude Code)
 
-- [ ] Apple Developer Program als Privatperson beitreten (99 €/Jahr). Dein Name erscheint im App Store als Anbieter.
-- [ ] Im Developer-Portal vier Bundle-IDs anlegen (D61) mit den Capabilities »Family Controls« und »App Groups« (`group.dev.soltau.taeglichbrot`).
-- [ ] **Früh:** Family Controls (Distribution) für **jede** der vier Bundle-IDs beantragen (developer.apple.com → Family Controls Distribution Request). Bearbeitung kann Wochen dauern; bis dahin baut CI nur die Variante `NoLock`.
-- [ ] In App Store Connect den App-Eintrag »Täglich Brot« anlegen (Bundle-ID `dev.soltau.taeglichbrot`, Sprache Deutsch, SKU frei wählbar).
-- [ ] App-Store-Connect-API-Schlüssel (Rolle »App Manager«) erzeugen und als Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` hinterlegen.
-- [ ] Privates Repo `medem100/taeglichbrot-ios-certs` anlegen (leer), Deploy-Key mit Schreibrecht als Secret `MATCH_DEPLOY_KEY`, dazu `MATCH_GIT_URL` und ein selbst gewähltes `MATCH_PASSWORD`.
+- [x] Apple Developer Program als Privatperson beitreten (99 €/Jahr). Dein Name erscheint im App Store als Anbieter.
+- [x] Im Developer-Portal vier Bundle-IDs anlegen (D61) mit den Capabilities »Family Controls« und »App Groups« (`group.dev.soltau.taeglichbrot`).
+- [x] **Früh:** Family Controls (Distribution) für **jede** der vier Bundle-IDs beantragen (developer.apple.com → Family Controls Distribution Request). *Freigabe ist da.*
+- [x] In App Store Connect den App-Eintrag »Täglich Brot« anlegen (Bundle-ID `dev.soltau.taeglichbrot`, Sprache Deutsch, SKU frei wählbar).
+- [x] App-Store-Connect-API-Schlüssel (Rolle »App Manager«) erzeugen und als Secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` hinterlegen.
+- [x] Privates Repo `medem100/taeglichbrot-ios-certs` anlegen (leer), Deploy-Key mit Schreibrecht als Secret `MATCH_DEPLOY_KEY`, dazu `MATCH_GIT_URL` und ein selbst gewähltes `MATCH_PASSWORD`.
 - [ ] Nach I01: das Code-Repo öffentlich schalten (Settings → General → Danger Zone) und Pages auf »GitHub Actions« stellen; nach I02 in der Play Console die neue Datenschutz-URL eintragen.
 - [ ] Auf dem iPhone die TestFlight-App installieren; nach jedem iOS-Meilenstein den genannten Build testen und Claude Code das Okay geben.
 - [ ] App-Icon (I25) freigeben, Shield-Screenshot (I61) auf dem iPhone aufnehmen.
