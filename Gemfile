@@ -2,4 +2,4 @@
 # Fastlane für den Upload in den internen Test-Track (docs/09-release-ci.md). Nur CI.
 source "https://rubygems.org"
 
-gem "fastlane", "~> 2.228"
+gem "fastlane", "~> 2.243"
