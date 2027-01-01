@@ -24,13 +24,13 @@ Stand der Vorgaben: November 2026. Vor dem Einreichen gegen die aktuellen Richtl
 ## Accessibility-Erklärung (Textvorschlag für die Play Console)
 
 **Kernfunktion, die die API braucht:**
-> Täglich Brot ist eine Bildschirmzeit-App für das tägliche Bibellesen. Nutzer wählen selbst Apps aus (z. B. Instagram, TikTok), die gesperrt werden, bis sie ihre selbst gewählte tägliche Lesezeit in der Bibel erreicht haben. Die AccessibilityService-API wird ausschließlich genutzt, um zu erkennen, welche App in den Vordergrund kommt (Event TYPE_WINDOW_STATE_CHANGED, Feld packageName). Ist es eine vom Nutzer gesperrte App, zeigt Täglich Brot einen eigenen Sperrbildschirm.
+> Täglich Brot ist eine Bildschirmzeit-App für das tägliche Bibellesen. Nutzer wählen selbst Apps aus (z. B. Instagram, TikTok), die gesperrt werden, bis sie ihre selbst gewählte tägliche Lesezeit in der Bibel erreicht haben. Die AccessibilityService-API wird ausschließlich genutzt, um zu erkennen, welche App in den Vordergrund kommt (Event TYPE_WINDOW_STATE_CHANGED, Feld packageName). Ist es eine vom Nutzer gesperrte App, zeigt Täglich Brot einen eigenen Sperrbildschirm. Stellt der Nutzer freiwillig ein Tageslimit ein (standardmäßig aus), misst die App mit denselben Ereignissen, wie lange die gesperrten Apps heute zusammen im Vordergrund waren, und sperrt sie nach Ablauf des Limits.
 
 **Warum keine andere API:**
 > UsageStatsManager liefert den Vordergrundwechsel nur verzögert und per Abfrage; damit würde die gesperrte App sichtbar starten, bevor der Sperrbildschirm erscheint. Ein Overlay (SYSTEM_ALERT_WINDOW) wäre eine weitere sensible Berechtigung. Die AccessibilityService-API ist die einzige Schnittstelle, die den App-Wechsel sofort meldet, ohne Bildschirminhalte zu lesen.
 
 **Welche Daten:**
-> Nur der Paketname der App im Vordergrund, nur im Arbeitsspeicher, nicht gespeichert, nicht übertragen. canRetrieveWindowContent ist false. Die App hat keine INTERNET-Berechtigung.
+> Nur der Paketname der App im Vordergrund, nur im Arbeitsspeicher, nicht gespeichert, nicht übertragen. Nur bei eingeschaltetem Tageslimit speichert die App auf dem Gerät eine einzige Summe für den heutigen Tag, ohne App-Namen; sie wird nicht übertragen und nicht gesichert. canRetrieveWindowContent ist false. Die App hat keine INTERNET-Berechtigung.
 
 **Video (Pflicht, P1):** Bildschirmaufnahme (≤ 2 min), mit deutschen Untertiteln, auf YouTube »nicht gelistet« hochladen und Link eintragen. Google verlangt Zustimmungs- **und** Ablehnungsweg:
 
@@ -48,7 +48,7 @@ Für das Video eine echte Social-Media-App verwenden ist erlaubt (es ist kein St
 
 ## Datensicherheit (Data Safety)
 
-- Erhebt die App Nutzerdaten? **Nein.** (Paketnamen und Lesedaten bleiben nur auf dem Gerät; laut Google gilt Verarbeitung ausschließlich auf dem Gerät nicht als »Erhebung«.)
+- Erhebt die App Nutzerdaten? **Nein.** (Paketnamen, Lesedaten und die Tagessumme für das Tageslimit bleiben nur auf dem Gerät; laut Google gilt Verarbeitung ausschließlich auf dem Gerät nicht als »Erhebung«.)
 - Teilt die App Daten? **Nein.**
 - Verschlüsselung bei Übertragung: nicht zutreffend (keine Übertragung).
 - Löschung: Nutzer können alle Daten löschen, indem sie die App-Daten löschen oder die App deinstallieren.

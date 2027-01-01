@@ -15,6 +15,7 @@ import dev.soltau.taeglichbrot.core.domain.LockRules
 import dev.soltau.taeglichbrot.core.domain.PauseRules
 import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.AppTheme
+import dev.soltau.taeglichbrot.core.model.LimitStatus
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
@@ -40,7 +41,19 @@ internal data class LockUiState(
     /** Heute geschafft, Pause läuft oder Sperre aus: der Sperrbildschirm schließt sich. */
     val unlocked: Boolean = false,
     val theme: AppTheme = AppTheme.System,
+    /** Tageslimit (F11); `null` = aus. */
+    val limit: LimitStatus? = null,
 ) {
+    val limitReached: Boolean get() = limit?.isExhausted == true
+
+    /** »Nochmal lesen«: Minuten bis zur nächsten Runde, aufgerundet. `null` bei »Gesperrt bleiben«. */
+    val roundMinutes: Int?
+        get() = limit?.takeIf { it.isExhausted }?.readSecondsLeft
+            ?.let { (it + SECONDS_PER_MINUTE - 1) / SECONDS_PER_MINUTE }
+
+    /** »Jetzt lesen« nur, wenn Lesen die Apps öffnet. */
+    val canRead: Boolean get() = !limitReached || roundMinutes != null
+
     /** `lock_progress` statt `lock_remaining`, sobald heute mindestens eine volle Minute gelesen wurde (docs/06). */
     val showProgress: Boolean get() = readSeconds >= SECONDS_PER_MINUTE
     val readMinutes: Int get() = readSeconds / SECONDS_PER_MINUTE
@@ -85,6 +98,7 @@ internal class LockViewModel @Inject constructor(
             pauseAvailable = !lock.pauseUsedToday,
             unlocked = LockRules.isUnlocked(lock, clock.now(), clock.timeZone()),
             theme = s.theme,
+            limit = lock.limit?.takeIf { lock.todayCompleted || !it.isExhausted },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), LockUiState(blockedPackage))
 

@@ -23,6 +23,7 @@ import dev.soltau.taeglichbrot.core.data.LockedPackagesCleanup
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
 import dev.soltau.taeglichbrot.core.model.AppTheme
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -68,6 +69,10 @@ private class FakeSettings(initial: Settings) : SettingsRepository {
     override suspend fun setFontStep(step: Int) = Unit
 
     override suspend fun setTheme(theme: AppTheme) = Unit
+
+    override suspend fun setLimitMinutes(minutes: Int) = Unit
+
+    override suspend fun setLimitMode(mode: LimitMode) = Unit
 
     override suspend fun replace(settings: Settings) = Unit
 }

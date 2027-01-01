@@ -225,7 +225,7 @@ Fehlt trotzdem ein Text, darf Claude Code ihn im gleichen Ton ergänzen und muss
 | `lock_limit_read` (plurals) | one: Noch %1$d Minute lesen, dann sind deine Apps wieder %2$d Minuten frei. · other: Noch %1$d Minuten lesen, dann sind deine Apps wieder %2$d Minuten frei. |
 | `lock_limit_stay` | Morgen nach dem Lesen sind deine Apps wieder frei. |
 | `lock_remaining_limit` (plurals) | one: Noch %1$d Minute lesen, dann sind deine Apps %2$d Minuten frei. · other: Noch %1$d Minuten lesen, dann sind deine Apps %2$d Minuten frei. |
-| `reader_done_limit` | Deine Apps sind %1$d Minuten frei. |
+| `reader_done_limit` (plurals) | one: Deine Apps sind %1$d Minute frei. · other: Deine Apps sind %1$d Minuten frei. |
 | `ios_status_limit` | Limit: %1$d Minuten am Tag |
 
 ## iOS (docs/10-ios.md)

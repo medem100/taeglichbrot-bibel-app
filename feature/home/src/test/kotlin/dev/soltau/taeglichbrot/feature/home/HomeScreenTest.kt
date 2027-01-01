@@ -113,4 +113,27 @@ class HomeScreenTest {
         compose.onNodeWithText("Apps auswählen").assertExists()
         compose.onNodeWithText("Lies heute und starte deine Serie.").assertExists()
     }
+
+    @Test
+    fun freeWithLimit() {
+        val state = HomeUiState(HomeStatus.Free, readMinutes = 5, limitMinutes = 30, limitMinutesLeft = 18)
+        show(state.copy(continueCard = card.copy(tomorrow = true)), "limit_free")
+        compose.onNodeWithText("Noch 18 von 30 Minuten").assertExists()
+        compose.onNodeWithText("Frei bis Mitternacht").assertDoesNotExist()
+    }
+
+    @Test
+    fun limitReachedReadAgain() {
+        val state = HomeUiState(HomeStatus.LimitReached, limitMinutes = 30, roundMinutes = 5, continueCard = card)
+        show(state, "limit_read")
+        compose.onNodeWithText("Limit erreicht").assertExists()
+        compose.onNodeWithText("Noch 5 Minuten lesen").assertExists()
+        compose.onNodeWithText("Jetzt lesen").assertExists()
+    }
+
+    @Test
+    fun limitReachedStayLocked() {
+        show(HomeUiState(HomeStatus.LimitReached, limitMinutes = 30, continueCard = card), "limit_stay")
+        compose.onNodeWithText("Morgen geht es weiter.").assertExists()
+    }
 }

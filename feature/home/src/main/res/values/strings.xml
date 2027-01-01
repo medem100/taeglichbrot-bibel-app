@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Startseite (F06), Texte aus docs/06-texte.md. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="home_title">Täglich Brot</string>
     <string name="cd_settings">Einstellungen</string>
 
@@ -17,6 +17,9 @@
         <item quantity="one">Heute %1$d Minute gelesen</item>
         <item quantity="other">Heute %1$d Minuten gelesen</item>
     </plurals>
+    <string name="status_limit_left" tools:ignore="PluralsCandidate">Noch %1$d von %2$d Minuten</string>
+    <string name="status_limit_reached">Limit erreicht</string>
+    <string name="status_limit_tomorrow">Morgen geht es weiter.</string>
     <string name="status_pause">Notfall-Pause</string>
     <plurals name="status_pause_body">
         <item quantity="one">Noch %1$d Minute frei</item>

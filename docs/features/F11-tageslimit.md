@@ -47,10 +47,10 @@ Bei »Gesperrt bleiben« ist auf Android »Zum Startbildschirm« der Filled-Butt
 ## Akzeptanzkriterien
 
 - [ ] Limit »Aus«: Alle bisherigen Tests bleiben unverändert grün, es wird keine Zeit gemessen (Android und iOS).
-- [ ] R27–R33 als Unit-Tests, inklusive des Beispiels oben.
-- [ ] Android: Die offene App wird spätestens 5 s nach Erreichen des Limits gesperrt.
-- [ ] Android: Lesen in Täglich Brot, Startbildschirm und ausgeschalteter Bildschirm zählen nicht als App-Zeit.
+- [x] R27–R33 als Unit-Tests, inklusive des Beispiels oben. *(Nachweis: `LimitRulesTest`)*
+- [ ] Android: Die offene App wird spätestens 5 s nach Erreichen des Limits gesperrt. → Gerät, `docs/testplan.md`
+- [ ] Android: Lesen in Täglich Brot, Startbildschirm und ausgeschalteter Bildschirm zählen nicht als App-Zeit. → Gerät, `docs/testplan.md`
 - [ ] Einstellungen, Startseite, Sperrbildschirm und Lese-Ansicht in beiden Modi als UI-Tests und Screenshots.
 - [ ] iOS: RI08–RI10 als Swift-Tests gegen `FakeLockController`.
-- [ ] Ein Backup ohne Limit-Felder lässt sich importieren und ändert das Limit nicht.
+- [x] Ein Backup ohne Limit-Felder lässt sich importieren und ändert das Limit nicht. *(Nachweis: `BackupTest`)*
 - [ ] Zeitmessung, Mitternacht und Pause auf echten Geräten. → manuell, `docs/testplan.md`

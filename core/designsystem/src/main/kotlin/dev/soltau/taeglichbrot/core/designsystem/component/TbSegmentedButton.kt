@@ -24,7 +24,7 @@ import dev.soltau.taeglichbrot.core.designsystem.theme.BricolageGrotesque
 import dev.soltau.taeglichbrot.core.designsystem.theme.TbTheme
 
 /**
- * Einfachauswahl aus 2 bis 4 festen Werten (design/components/SegmentedButton.md). Gewählt: `secondary-container`
+ * Einfachauswahl aus 2 bis 5 festen Werten (design/components/SegmentedButton.md). Gewählt: `secondary-container`
  * mit Haken. Die Änderung gilt sofort.
  *
  * @param labels kurze Beschriftungen, höchstens ein Wort.
@@ -39,7 +39,7 @@ public fun TbSegmentedButton(
     contentDescriptions: List<String>? = null,
     label: @Composable (index: Int) -> Unit = { Text(labels[it], style = MaterialTheme.typography.labelLarge) },
 ) {
-    require(labels.size in 2..MAX_SEGMENTS) { "2 bis 4 Werte, nicht ${labels.size}" }
+    require(labels.size in 2..MAX_SEGMENTS) { "2 bis 5 Werte, nicht ${labels.size}" }
     val colors = MaterialTheme.colorScheme
     SingleChoiceSegmentedButtonRow(modifier = modifier) {
         labels.forEachIndexed { index, _ ->
@@ -95,7 +95,7 @@ public fun TbFontStepSegmentedButton(
     }
 }
 
-private const val MAX_SEGMENTS = 4
+private const val MAX_SEGMENTS = 5
 private val FontStepLetterSizes = listOf(13.sp, 16.sp, 19.sp, 22.sp)
 
 // Gleiche Zeilenhöhe für alle »A«, damit die Segmente gleich hoch bleiben.

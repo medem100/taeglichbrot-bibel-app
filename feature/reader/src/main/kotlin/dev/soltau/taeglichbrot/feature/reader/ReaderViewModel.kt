@@ -60,6 +60,8 @@ internal data class ReaderUiState(
     val showBanner: Boolean = false,
     val backToApp: BackToApp? = null,
     val books: List<Book> = emptyList(),
+    /** Tageslimit an (F11): Minuten, die die Apps jetzt frei sind; `null` = frei bis Mitternacht. */
+    val freeMinutes: Int? = null,
 ) {
     val remainingSeconds: Int get() = (goalSeconds - readSeconds).coerceAtLeast(0)
     val progress: Float get() = if (goalSeconds == 0) 1f else (readSeconds.toFloat() / goalSeconds).coerceAtMost(1f)
@@ -124,18 +126,24 @@ internal class ReaderViewModel @Inject constructor(
         todayRecord,
         combine(settings.settings, device.state, today, ::Triple),
         unsavedSeconds,
-    ) { chapter, record, (s, d, day), live ->
+        lockState.state,
+    ) { chapter, record, (s, d, day), live, lock ->
         val base = DayRules.recordFor(day, record?.takeIf { it.date == day }, s.goalMinutes)
-        val read = base.readSeconds + live
-        val done = base.isCompleted || read >= base.goalSeconds
+        val limit = lock?.limit?.takeIf { lock.today == day }
+        // R30/R31: Nach dem Limit beginnt der Timer der nächsten Runde wieder bei null.
+        val round = limit?.readSecondsLeft
+        val read = (if (round == null) base.readSeconds else base.goalSeconds - round) + live
+        val done = (round == null && base.isCompleted) || read >= base.goalSeconds
+        val dismissed = d.doneBannerDismissedOn == day && d.doneBannerDismissedRound == (limit?.extraRounds ?: 0)
         ReaderUiState(
             content = chapter,
             goalSeconds = base.goalSeconds,
             readSeconds = read,
             done = done,
-            showBanner = done && d.doneBannerDismissedOn != day,
+            showBanner = done && !dismissed && limit?.isExhausted != true,
             backToApp = requestedBackToApp?.takeIf { it.packageName in s.lockedPackages },
             books = bible.books(),
+            freeMinutes = limit?.let { (it.secondsLeft + SECONDS_PER_MINUTE - 1) / SECONDS_PER_MINUTE },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ReaderUiState())
 
@@ -193,10 +201,12 @@ internal class ReaderViewModel @Inject constructor(
         if (seconds <= 0) return@withLock
         val goal = settings.settings.first().goalMinutes
         val before = progress.day(current.day).first()?.isCompleted == true
+        val round = lockState.state.value?.takeIf { it.today == current.day }?.limit?.readSecondsLeft
         val after = progress.addReading(current.day, seconds, clock.now(), goal)
         session = current.persisted(nowElapsedMs)
         unsavedSeconds.value = 0
-        if (!before && after.isCompleted) events.send(ReaderEvent.GoalReached)
+        val roundDone = round != null && seconds >= round
+        if ((!before && after.isCompleted) || roundDone) events.send(ReaderEvent.GoalReached)
     }
 
     /** R23: Oberster sichtbarer Vers, höchstens einmal pro Sekunde gespeichert. */
@@ -238,7 +248,7 @@ internal class ReaderViewModel @Inject constructor(
 
     /** Der Banner kommt an diesem Tag nicht wieder. */
     fun dismissBanner() {
-        viewModelScope.launch { device.dismissDoneBanner(today.value) }
+        viewModelScope.launch { device.dismissDoneBanner(today.value, lockState.state.value?.limit?.extraRounds ?: 0) }
     }
 
     override fun onCleared() {
@@ -252,6 +262,7 @@ internal class ReaderViewModel @Inject constructor(
         const val ARG_PACKAGE = "fromPackage"
         const val ARG_LABEL = "fromLabel"
         const val MAX_LABEL_LENGTH = 50
+        private const val SECONDS_PER_MINUTE = 60
         private const val TICK_MS = 1_000L
         private const val STOP_TIMEOUT_MS = 5_000L
     }

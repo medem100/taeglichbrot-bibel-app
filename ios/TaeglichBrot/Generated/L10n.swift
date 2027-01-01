@@ -63,9 +63,9 @@ public enum L10n {
     public static var disclosureAccept: String { text("disclosure_accept") }
     /// Damit Täglich Brot gesperrte Apps erkennen kann, nutzt die App die Bedienungshilfe-Schnittstelle (AccessibilityService) von Android.
     public static var disclosureBody1: String { text("disclosure_body_1") }
-    /// Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm.
+    /// Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm. Nur wenn du ein Tageslimit einstellst, misst sie auch, wie lange deine gesperrten Apps heute zusammen offen waren.
     public static var disclosureBody2: String { text("disclosure_body_2") }
-    /// Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang.
+    /// Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Für ein Tageslimit merkt sie sich nur eine Summe für heute, ohne App-Namen. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang.
     public static var disclosureBody3: String { text("disclosure_body_3") }
     /// Du kannst die Bedienungshilfe jederzeit in den Android-Einstellungen wieder ausschalten.
     public static var disclosureBody4: String { text("disclosure_body_4") }
@@ -151,6 +151,10 @@ public enum L10n {
     public static func jokerUsed(_ p1: String) -> String { format("joker_used", p1) }
     /// Open-Source-Lizenzen
     public static var licensesTitle: String { text("licenses_title") }
+    /// Nochmal lesen
+    public static var limitModeRead: String { text("limit_mode_read") }
+    /// Gesperrt bleiben
+    public static var limitModeStay: String { text("limit_mode_stay") }
     /// %1$s wartet
     public static func lockAppWaiting(_ p1: String) -> String { format("lock_app_waiting", p1) }
     /// Notfall-Pause
@@ -159,12 +163,20 @@ public enum L10n {
     public static var lockEmergencyUsed: String { text("lock_emergency_used") }
     /// Zum Startbildschirm
     public static var lockHome: String { text("lock_home") }
+    /// Noch %1$d Minuten lesen, dann sind deine Apps wieder %2$d Minuten frei.
+    public static func lockLimitRead(_ p1: Int, _ p2: Int) -> String { format(p1 == 1 ? "lock_limit_read.one" : "lock_limit_read.other", p1, p2) }
+    /// Morgen nach dem Lesen sind deine Apps wieder frei.
+    public static var lockLimitStay: String { text("lock_limit_stay") }
+    /// Dein Limit für heute ist erreicht.
+    public static var lockLimitTitle: String { text("lock_limit_title") }
     /// Heute schon %1$d von %2$d Minuten gelesen.
     public static func lockProgress(_ p1: Int, _ p2: Int) -> String { format("lock_progress", p1, p2) }
     /// Jetzt lesen
     public static var lockReadNow: String { text("lock_read_now") }
     /// Noch %1$d Minuten lesen, dann ist alles frei bis Mitternacht.
     public static func lockRemaining(_ p1: Int) -> String { format(p1 == 1 ? "lock_remaining.one" : "lock_remaining.other", p1) }
+    /// Noch %1$d Minuten lesen, dann sind deine Apps %2$d Minuten frei.
+    public static func lockRemainingLimit(_ p1: Int, _ p2: Int) -> String { format(p1 == 1 ? "lock_remaining_limit.one" : "lock_remaining_limit.other", p1, p2) }
     /// Dein Brot für heute wartet.
     public static var lockTitle: String { text("lock_title") }
     /// Android hat die Sperre beendet. Schalte sie wieder ein und nimm Täglich Brot von der Akku-Optimierung aus.
@@ -223,6 +235,8 @@ public enum L10n {
     public static var readerChooseTitle: String { text("reader_choose_title") }
     /// Frei bis Mitternacht.
     public static var readerDoneBody: String { text("reader_done_body") }
+    /// Deine Apps sind %1$d Minuten frei.
+    public static func readerDoneLimit(_ p1: Int) -> String { format(p1 == 1 ? "reader_done_limit.one" : "reader_done_limit.other", p1) }
     /// Geschafft!
     public static var readerDoneTitle: String { text("reader_done_title") }
     /// Weiter zu %1$s
@@ -257,6 +271,14 @@ public enum L10n {
     public static var setImport: String { text("set_import") }
     /// Open-Source-Lizenzen
     public static var setLicenses: String { text("set_licenses") }
+    /// Limit pro Tag (Minuten)
+    public static var setLimit: String { text("set_limit") }
+    /// So lange sind deine Apps nach dem Lesen zusammen frei.
+    public static var setLimitBody: String { text("set_limit_body") }
+    /// Wenn das Limit erreicht ist
+    public static var setLimitMode: String { text("set_limit_mode") }
+    /// Aus
+    public static var setLimitOff: String { text("set_limit_off") }
     /// Sperre
     public static var setLockSwitch: String { text("set_lock_switch") }
     /// Gesperrte Apps warten, bis du gelesen hast.
@@ -293,6 +315,12 @@ public enum L10n {
     public static var statusFree: String { text("status_free") }
     /// Heute %1$d Minuten gelesen
     public static func statusFreeBody(_ p1: Int) -> String { format(p1 == 1 ? "status_free_body.one" : "status_free_body.other", p1) }
+    /// Noch %1$d von %2$d Minuten
+    public static func statusLimitLeft(_ p1: Int, _ p2: Int) -> String { format("status_limit_left", p1, p2) }
+    /// Limit erreicht
+    public static var statusLimitReached: String { text("status_limit_reached") }
+    /// Morgen geht es weiter.
+    public static var statusLimitTomorrow: String { text("status_limit_tomorrow") }
     /// %1$d Apps warten
     public static func statusLocked(_ p1: Int) -> String { format(p1 == 1 ? "status_locked.one" : "status_locked.other", p1) }
     /// Noch %1$d Minuten lesen

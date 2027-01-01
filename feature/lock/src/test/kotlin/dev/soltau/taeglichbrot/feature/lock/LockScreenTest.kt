@@ -16,6 +16,8 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.checkRoboAccessibility
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
+import dev.soltau.taeglichbrot.core.model.LimitMode
+import dev.soltau.taeglichbrot.core.model.LimitStatus
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -97,5 +99,33 @@ class LockScreenTest {
         assertThat(started).isFalse()
         compose.onNodeWithText("Starten").performClick()
         assertThat(started).isTrue()
+    }
+
+    private fun limit(used: Int, readLeft: Int?, mode: LimitMode = LimitMode.ReadAgain) =
+        LimitStatus(30, mode, usedSeconds = used, allowedSeconds = 1800, extraRounds = 0, readSecondsLeft = readLeft)
+
+    @Test
+    fun R30_limitReachedOffersReadingAgain() {
+        val state = LockUiState(verse = verse, goalMinutes = 5, readSeconds = 300, limit = limit(1800, 241))
+        show(state, name = "limit_read")
+        compose.onNodeWithText("Dein Limit für heute ist erreicht.").assertExists()
+        compose.onNodeWithText("Noch 5 Minuten lesen, dann sind deine Apps wieder 30 Minuten frei.").assertExists()
+        compose.onNodeWithText("Jetzt lesen").assertExists()
+    }
+
+    @Test
+    fun R32_stayLockedHasNoReadButtonButPauseAndHome() {
+        val limit = limit(1800, null, LimitMode.StayLocked)
+        show(LockUiState(verse = verse, goalMinutes = 5, readSeconds = 300, limit = limit), name = "limit_stay")
+        compose.onNodeWithText("Morgen nach dem Lesen sind deine Apps wieder frei.").assertExists()
+        compose.onNodeWithText("Jetzt lesen").assertDoesNotExist()
+        compose.onNodeWithText("Notfall-Pause").assertExists()
+        compose.onNodeWithText("Zum Startbildschirm").assertExists()
+    }
+
+    @Test
+    fun remainingTextNamesTheLimitBeforeReading() {
+        show(LockUiState(verse = verse, goalMinutes = 5, remainingSeconds = 300, limit = limit(0, null)))
+        compose.onNodeWithText("Noch 5 Minuten lesen, dann sind deine Apps 30 Minuten frei.").assertExists()
     }
 }

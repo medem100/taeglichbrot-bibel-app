@@ -25,6 +25,12 @@
     <string name="set_apps">Gesperrte Apps</string>
     <string name="goal_label">Lesezeit pro Tag (Minuten)</string>
     <string name="set_goal_tomorrow">Gilt ab morgen.</string>
+    <string name="set_limit">Limit pro Tag (Minuten)</string>
+    <string name="set_limit_off">Aus</string>
+    <string name="set_limit_body">So lange sind deine Apps nach dem Lesen zusammen frei.</string>
+    <string name="set_limit_mode">Wenn das Limit erreicht ist</string>
+    <string name="limit_mode_read">Nochmal lesen</string>
+    <string name="limit_mode_stay">Gesperrt bleiben</string>
     <string name="set_a11y">Bedienungshilfe</string>
     <string name="on">An</string>
     <string name="off">Aus</string>

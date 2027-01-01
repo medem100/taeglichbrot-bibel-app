@@ -93,6 +93,30 @@ internal fun HomeScreen(state: HomeUiState, actions: HomeActions, modifier: Modi
 }
 
 @Composable
+private fun FreeCard(state: HomeUiState) {
+    TbStatusCard(
+        status = TbStatus.Free,
+        title = state.limitMinutes?.let { limit ->
+            // Nach einer Änderung des Limits kann mehr übrig sein als ein Limit.
+            val left = state.limitMinutesLeft
+            stringResource(R.string.status_limit_left, left, maxOf(limit, left))
+        } ?: stringResource(R.string.status_free),
+        body = pluralStringResource(R.plurals.status_free_body, state.readMinutes, state.readMinutes),
+    )
+}
+
+/** F11: Tageslimit aufgebraucht. */
+@Composable
+private fun LimitReachedCard(state: HomeUiState) {
+    TbStatusCard(
+        status = TbStatus.Locked,
+        title = stringResource(R.string.status_limit_reached),
+        body = state.roundMinutes?.let { pluralStringResource(R.plurals.status_locked_body, it, it) }
+            ?: stringResource(R.string.status_limit_tomorrow),
+    )
+}
+
+@Composable
 private fun Status(state: HomeUiState, actions: HomeActions) {
     when (state.status) {
         HomeStatus.Locked -> TbStatusCard(
@@ -101,17 +125,15 @@ private fun Status(state: HomeUiState, actions: HomeActions) {
             body = pluralStringResource(R.plurals.status_locked_body, state.remainingMinutes, state.remainingMinutes),
         )
 
-        HomeStatus.Free -> TbStatusCard(
-            status = TbStatus.Free,
-            title = stringResource(R.string.status_free),
-            body = pluralStringResource(R.plurals.status_free_body, state.readMinutes, state.readMinutes),
-        )
+        HomeStatus.Free -> FreeCard(state)
 
         HomeStatus.Pause -> TbStatusCard(
             status = TbStatus.Pause,
             title = stringResource(R.string.status_pause),
             body = pluralStringResource(R.plurals.status_pause_body, state.pauseMinutesLeft, state.pauseMinutesLeft),
         )
+
+        HomeStatus.LimitReached -> LimitReachedCard(state)
 
         HomeStatus.OffService -> when (state.advancedProtection) {
             // D45: Die Sperre ist nicht möglich; die App bleibt eine Lese-App, ohne Button.

@@ -5,7 +5,7 @@ permalink: /datenschutz/
 
 # Datenschutzerklärung für die App »Täglich Brot«
 
-Stand: 1. Dezember 2026
+Stand: 1. Januar 2027
 
 ## Kurz gesagt
 
@@ -21,17 +21,18 @@ André Soltau, Straßburger Str. 18, 21423 Winsen (Luhe), Deutschland. E-Mail: e
 - die Liste der Apps, die du sperren willst (Paketnamen),
 - deine Leseposition in der Bibel,
 - pro Tag, wie viele Sekunden du gelesen hast und ob das Tagesziel erreicht wurde,
-- deinen Rekord der gelesenen Tage am Stück.
+- deinen Rekord der gelesenen Tage am Stück,
+- nur wenn du ein Tageslimit einstellst: das Limit und eine Summe, wie lange deine gesperrten Apps heute zusammen offen waren (ohne App-Namen; sie beginnt jeden Tag neu).
 
 Diese Daten werden nicht an uns oder an Dritte übertragen. Du löschst sie, indem du in den Android-Einstellungen die App-Daten löschst oder die App deinstallierst.
 
 ## Bedienungshilfe (AccessibilityService)
 
-Damit die Sperre funktioniert, nutzt die App – nur wenn du zustimmst und sie in den Android-Einstellungen einschaltest – die Bedienungshilfe-Schnittstelle von Android. Die App erfährt dadurch nur, welche App gerade in den Vordergrund kommt (Paketname). Diese Information wird nur im Arbeitsspeicher verarbeitet, um zu entscheiden, ob der Sperrbildschirm angezeigt wird. Sie wird nicht gespeichert und nicht übertragen. Die App liest keine Bildschirminhalte, Eingaben, Nachrichten oder Passwörter.
+Damit die Sperre funktioniert, nutzt die App – nur wenn du zustimmst und sie in den Android-Einstellungen einschaltest – die Bedienungshilfe-Schnittstelle von Android. Die App erfährt dadurch nur, welche App gerade in den Vordergrund kommt (Paketname). Diese Information wird nur im Arbeitsspeicher verarbeitet, um zu entscheiden, ob der Sperrbildschirm angezeigt wird. Sie wird nicht gespeichert und nicht übertragen. Nur wenn du ein Tageslimit einstellst, misst die App damit auch, wie lange deine gesperrten Apps heute zusammen offen waren, und speichert diese eine Summe auf deinem Gerät. Welche App du wann benutzt hast, speichert sie nicht. Die App liest keine Bildschirminhalte, Eingaben, Nachrichten oder Passwörter.
 
 ## Sicherung (Backup)
 
-Wenn du in Android die Gerätesicherung eingeschaltet hast, sichert Android die oben genannten App-Daten in deinem Google-Konto, damit sie bei einem Handywechsel wiederhergestellt werden können. Ab Android 12 erlaubt die App diese Sicherung nur, wenn Android sie Ende-zu-Ende verschlüsselt; dafür braucht dein Gerät eine Displaysperre (PIN, Muster oder Passwort). Diese Sicherung führt Google als Teil von Android durch; es gelten die Datenschutzbestimmungen von Google. Du kannst die Sicherung in den Android-Einstellungen ausschalten.
+Wenn du in Android die Gerätesicherung eingeschaltet hast, sichert Android die oben genannten App-Daten (ohne die Summe für das Tageslimit) in deinem Google-Konto, damit sie bei einem Handywechsel wiederhergestellt werden können. Ab Android 12 erlaubt die App diese Sicherung nur, wenn Android sie Ende-zu-Ende verschlüsselt; dafür braucht dein Gerät eine Displaysperre (PIN, Muster oder Passwort). Diese Sicherung führt Google als Teil von Android durch; es gelten die Datenschutzbestimmungen von Google. Du kannst die Sicherung in den Android-Einstellungen ausschalten.
 
 Über »Daten exportieren« kannst du selbst eine Datei mit diesen Daten erstellen. Wohin du sie speicherst, entscheidest du.
 

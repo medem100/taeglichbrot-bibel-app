@@ -25,9 +25,9 @@ Muss **in der App**, **vor** dem Öffnen der Systemeinstellung, **getrennt** von
 >
 > Damit Täglich Brot gesperrte Apps erkennen kann, nutzt die App die Bedienungshilfe-Schnittstelle (AccessibilityService) von Android.
 >
-> **Was die App damit tut:** Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm.
+> **Was die App damit tut:** Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm. Nur wenn du ein Tageslimit einstellst, misst sie auch, wie lange deine gesperrten Apps heute zusammen offen waren.
 >
-> **Was die App nicht tut:** Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang.
+> **Was die App nicht tut:** Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Für ein Tageslimit merkt sie sich nur eine Summe für heute, ohne App-Namen. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang.
 >
 > Du kannst die Bedienungshilfe jederzeit in den Android-Einstellungen wieder ausschalten.
 >

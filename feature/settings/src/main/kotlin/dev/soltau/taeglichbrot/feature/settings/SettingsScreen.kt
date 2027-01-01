@@ -48,6 +48,8 @@ import dev.soltau.taeglichbrot.core.designsystem.theme.LocalVerseTypography
 import dev.soltau.taeglichbrot.core.designsystem.theme.TbTheme
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.GoalMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.Testament
 
 /** Was der Screen nach außen auslöst. Navigation und Intents macht die Route. */
@@ -56,6 +58,8 @@ internal class SettingsActions(
     val onLockEnabled: (Boolean) -> Unit = {},
     val onChooseApps: () -> Unit = {},
     val onGoal: (Int) -> Unit = {},
+    val onLimit: (Int) -> Unit = {},
+    val onLimitMode: (LimitMode) -> Unit = {},
     val onAccessibility: () -> Unit = {},
     val onPosition: (bookId: Int, chapter: Int) -> Unit = { _, _ -> },
     val onFontStep: (Int) -> Unit = {},
@@ -275,6 +279,40 @@ private fun StatusCard(state: SettingsUiState, actions: SettingsActions, modifie
     }
 }
 
+/** Freiwilliges Tageslimit (F11). Was danach gilt, erscheint erst mit einem Limit. */
+@Composable
+private fun LimitItems(state: SettingsUiState, actions: SettingsActions) {
+    TbListItem(
+        headline = stringResource(R.string.set_limit),
+        supporting = stringResource(R.string.set_limit_body),
+        leadingIcon = TbIcons.timer,
+        below = {
+            TbSegmentedButton(
+                labels = LimitMinutes.allowed.map {
+                    if (it == LimitMinutes.OFF) stringResource(R.string.set_limit_off) else it.toString()
+                },
+                selectedIndex = LimitMinutes.allowed.indexOf(state.limitMinutes).coerceAtLeast(0),
+                onSelect = { actions.onLimit(LimitMinutes.allowed[it]) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
+    )
+    if (state.limitMinutes != LimitMinutes.OFF) {
+        TbListItem(
+            headline = stringResource(R.string.set_limit_mode),
+            leadingIcon = TbIcons.lock,
+            below = {
+                TbSegmentedButton(
+                    labels = listOf(stringResource(R.string.limit_mode_read), stringResource(R.string.limit_mode_stay)),
+                    selectedIndex = LimitMode.entries.indexOf(state.settings.limitMode),
+                    onSelect = { actions.onLimitMode(LimitMode.entries[it]) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
+        )
+    }
+}
+
 @Composable
 private fun LockGroup(state: SettingsUiState, actions: SettingsActions) {
     val settings = state.settings
@@ -318,6 +356,7 @@ private fun LockGroup(state: SettingsUiState, actions: SettingsActions) {
             }
         },
     )
+    LimitItems(state, actions)
     TbListItem(
         headline = stringResource(R.string.set_a11y),
         leadingIcon = TbIcons.accessibilityNew,

@@ -26,6 +26,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import dev.soltau.taeglichbrot.core.model.LimitMinutes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,6 +43,7 @@ public data object PrivacyRoute
 public data object LicensesRoute
 
 /**
+ * [onLimitConsent] zeigt vor dem ersten Tageslimit den Hinweis mit der Zeitmessung (F11).
  * [onEnableService] führt über den Hinweis aus F01 zur Bedienungshilfe, [onChooseApps] zu F02.
  * [dataItems] sind die Einträge der Gruppe »Daten« (F09), die `:app` einsetzt.
  */
@@ -51,9 +53,10 @@ public fun NavGraphBuilder.settingsScreens(
     onEnableService: () -> Unit,
     onPrivacy: () -> Unit,
     onLicenses: () -> Unit,
+    onLimitConsent: (minutes: Int) -> Unit,
 ) {
     composable<SettingsRoute> {
-        SettingsRoute(onBack, onChooseApps, onEnableService, onPrivacy, onLicenses)
+        SettingsRoute(onBack, onChooseApps, onEnableService, onPrivacy, onLicenses, onLimitConsent)
     }
     composable<PrivacyRoute> { PrivacyRoute(onBack) }
     composable<LicensesRoute> { LicensesScreen(onBack) }
@@ -67,6 +70,7 @@ private fun SettingsRoute(
     onEnableService: () -> Unit,
     onPrivacy: () -> Unit,
     onLicenses: () -> Unit,
+    onLimitConsent: (minutes: Int) -> Unit,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -108,6 +112,14 @@ private fun SettingsRoute(
             onLockEnabled = viewModel::setLockEnabled,
             onChooseApps = onChooseApps,
             onGoal = viewModel::setGoal,
+            onLimit = { minutes ->
+                if (state.limitNeedsConsent && minutes != LimitMinutes.OFF) {
+                    onLimitConsent(minutes)
+                } else {
+                    viewModel.setLimit(minutes)
+                }
+            },
+            onLimitMode = viewModel::setLimitMode,
             // Ist die Bedienungshilfe an, direkt zur Systemeinstellung (zum Ausschalten); sonst über den Hinweis.
             onAccessibility = {
                 if (state.serviceEnabled) {

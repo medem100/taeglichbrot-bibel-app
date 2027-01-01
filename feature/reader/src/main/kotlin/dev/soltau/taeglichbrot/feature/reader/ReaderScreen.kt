@@ -146,7 +146,8 @@ private fun Banner(state: ReaderUiState, onDismiss: () -> Unit, onBackToApp: (Ba
     Box(Modifier.padding(horizontal = spacing.screenEdge, vertical = spacing.space2)) {
         TbDoneBanner(
             title = stringResource(R.string.reader_done_title),
-            body = stringResource(R.string.reader_done_body),
+            body = state.freeMinutes?.let { pluralStringResource(R.plurals.reader_done_limit, it, it) }
+                ?: stringResource(R.string.reader_done_body),
             action = state.backToApp?.let { app ->
                 TbStatusAction(stringResource(R.string.reader_back_to_app, app.label)) { onBackToApp(app) }
             },

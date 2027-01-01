@@ -12,7 +12,7 @@ Folie 3 + 8: »Du tippst wie immer auf eine gesperrte App. Statt des Feeds warte
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagDefault"
     android:canRetrieveWindowContent="false"
-    android:notificationTimeout="100"
+    android:notificationTimeout="0"
     android:description="@string/a11y_service_description"
     android:summary="@string/a11y_service_summary"
     android:settingsActivity="dev.soltau.taeglichbrot.MainActivity" />
@@ -37,7 +37,7 @@ onAccessibilityEvent(e):
 ```
 
 - `startLockActivity`: `Intent(LockActivity)` mit `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TOP | FLAG_ACTIVITY_NO_ANIMATION`, Extra `blocked_package`. Ein gebundener Accessibility Service darf Activities aus dem Hintergrund starten.
-- **Welche Events zählen (L4):** Nur `TYPE_WINDOW_STATE_CHANGED` mit `packageName` ≠ null. Ignoriert werden, **ohne** das zuletzt gesehene Paket zu überschreiben: die aktive Tastatur (IME), `com.android.systemui`, das eigene Paket und Events, deren `className` kein Activity-Klassenname ist (z. B. `android.widget.FrameLayout`, `android.app.Dialog`, Toasts, Popups). Ob ein `className` eine Activity des Pakets ist, wird einmal pro (Paket, Klasse) über `PackageManager.getActivityInfo` geprüft und im Speicher gecacht (erster Aufruf im Hintergrund, bis dahin gilt das Event als Activity). Der Launcher (`CATEGORY_HOME`) setzt das zuletzt gesehene Paket auf »Home«.
+- **Welche Events zählen (L4):** Nur `TYPE_WINDOW_STATE_CHANGED` mit `packageName` ≠ null. Ignoriert werden, **ohne** das zuletzt gesehene Paket zu überschreiben: die aktive Tastatur (IME), `com.android.systemui`, das eigene Paket und Events, deren `className` kein Activity-Klassenname ist (z. B. `android.widget.FrameLayout`, `android.app.Dialog`, Toasts, Popups). Ob ein `className` eine Activity des Pakets ist, wird einmal pro (Paket, Klasse) über `PackageManager.getActivityInfo` geprüft und im Speicher gecacht (erster Aufruf im Hintergrund, bis dahin gilt das Event als Activity). Der Launcher (`CATEGORY_HOME`) setzt das zuletzt gesehene Paket auf »Home«, außer in den ersten 500 ms nach dem Öffnen einer App (Nachzügler, D98). `notificationTimeout` bleibt 0.
 - Entprellen: Wurde die LockActivity für dasselbe Paket in den letzten 700 ms gestartet, nichts tun.
 - Die Entscheidung läuft auf dem Main-Thread, ohne I/O (nur `StateFlow.value`). Ziel: Sperrbildschirm erscheint < 300 ms nach dem Öffnen der App.
 - **Geplanter Zustandswechsel-Check (R14, R14a):** Der Service hält immer genau einen geplanten Check (`Handler.postDelayed`, nach jedem `LockState`-Wechsel neu berechnet) auf den nächsten Zeitpunkt, an dem eine gesperrte App von »frei« zu »gesperrt« wechseln kann: Ende der Notfall-Pause (`pauseUntil`) oder nächste Mitternacht (Ortszeit), je nachdem, was früher kommt. Bei Zeit- oder Zeitzonenwechsel wird neu geplant. Zum Zeitpunkt prüfen, welche App im Vordergrund ist (`rootInActiveWindow` ist nicht erlaubt → stattdessen das zuletzt gesehene `packageName` aus dem letzten Event merken, nur im Speicher) und ggf. sperren.

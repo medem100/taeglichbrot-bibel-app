@@ -137,17 +137,17 @@ Nach Apples Leitfaden »Adopting Liquid Glass« (developer.apple.com/documentati
 
 ## L · Tageslimit (F11, Android und iOS)
 
-Spec: `docs/features/F11-tageslimit.md`. Android (L2) hängt nicht vom iOS-Test (L02) ab. Nach jedem Abschnitt Halt und Okay von André.
+Spec: `docs/features/F11-tageslimit.md`. Android (L2) hängt nicht vom iOS-Test (L02) ab. Zwei Halte: wenn Android fertig ist und wenn iOS fertig ist (André, 01.01.2027).
 
 - [x] **L01 Spec** für beide Plattformen (F11, R27–R33, RI08–RI10, D93–D96, Texte).
 - [ ] **L02 iOS-Messtest**: Testbuild auf eigenem Branch (kommt nicht nach `main`), der die Meldezeiten von DeviceActivity protokolliert. Ergebnis von Andrés iPhone in D96 eintragen.
-- [ ] **L10 Regeln** R27–R33 in `:core:domain` mit Tests (JVM und iOS-Simulator).
-- [ ] **L11 Daten**: Einstellungen, `device_state`, `LockStateHolder`, Export/Import (alte Dateien bleiben gültig).
-- [ ] **L20 Android · Zeitmessung und Sperre** im Accessibility Service, inklusive Wechsel zu Täglich Brot, Bildschirm aus, Mitternacht.
-- [ ] **L21 Android · Oberfläche**: Einstellungen, Startseite, Sperrbildschirm, Lese-Ansicht, Hinweis zur Bedienungshilfe Fassung 2; Screenshots.
+- [x] **L10 Regeln** R27–R33 in `:core:domain` mit Tests (JVM und iOS-Simulator).
+- [x] **L11 Daten**: Einstellungen, `device_state`, `LockStateHolder`, Export/Import (alte Dateien bleiben gültig).
+- [x] **L20 Android · Zeitmessung und Sperre** im Accessibility Service, inklusive Wechsel zu Täglich Brot, Bildschirm aus, Mitternacht.
+- [x] **L21 Android · Oberfläche**: Einstellungen, Startseite, Sperrbildschirm, Lese-Ansicht, Hinweis zur Bedienungshilfe Fassung 2; Screenshots.
 - [ ] **L30 iOS · Sperre**: Plan `limit`, Monitor, Snapshot, Shield (RI08–RI10), Tests mit Fake.
 - [ ] **L31 iOS · Oberfläche**: Einstellungen, Startseite, Lese-Ansicht, Shield-Texte; Snapshots.
-- [ ] **L40 Datenschutz und Stores**: `site/datenschutz.md`, Store-Texte, `docs/08-play-store.md`, `docs/testplan.md` für beide Plattformen.
+- [ ] **L40 Datenschutz und Stores**: `site/datenschutz.md`, Store-Texte, `docs/08-play-store.md`, `docs/testplan.md` für beide Plattformen. *(Android erledigt, iOS mit L31)*
 
 ## Für André (außerhalb von Claude Code)
 

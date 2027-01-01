@@ -12,6 +12,16 @@
         <item quantity="other">Noch %1$d Minuten lesen, dann ist alles frei bis Mitternacht.</item>
     </plurals>
     <!-- Kein Plural nötig: erscheint erst ab 1 voller Minute, das Ziel ist dann immer ≥ 5 Minuten (docs/06). -->
+    <plurals name="lock_remaining_limit">
+        <item quantity="one">Noch %1$d Minute lesen, dann sind deine Apps %2$d Minuten frei.</item>
+        <item quantity="other">Noch %1$d Minuten lesen, dann sind deine Apps %2$d Minuten frei.</item>
+    </plurals>
+    <string name="lock_limit_title">Dein Limit für heute ist erreicht.</string>
+    <plurals name="lock_limit_read">
+        <item quantity="one">Noch %1$d Minute lesen, dann sind deine Apps wieder %2$d Minuten frei.</item>
+        <item quantity="other">Noch %1$d Minuten lesen, dann sind deine Apps wieder %2$d Minuten frei.</item>
+    </plurals>
+    <string name="lock_limit_stay">Morgen nach dem Lesen sind deine Apps wieder frei.</string>
     <string name="lock_progress" tools:ignore="PluralsCandidate">Heute schon %1$d von %2$d Minuten gelesen.</string>
     <string name="lock_read_now">Jetzt lesen</string>
     <string name="lock_emergency">Notfall-Pause</string>

@@ -20,6 +20,8 @@ public data class LockState(
     val pauseUntil: Instant?,
     val pauseUsedToday: Boolean,
     val remainingSeconds: Int,
+    /** Tageslimit (F11); `null` = aus. */
+    val limit: LimitStatus? = null,
 )
 
 /** Wanduhr und Zeitzone des Handys (R19). In Tests ersetzbar. */

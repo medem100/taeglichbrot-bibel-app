@@ -3,6 +3,7 @@
 package dev.soltau.taeglichbrot.core.data
 
 import dev.soltau.taeglichbrot.core.domain.DayRules
+import dev.soltau.taeglichbrot.core.domain.LimitRules
 import dev.soltau.taeglichbrot.core.domain.LockRules
 import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.LockState
@@ -13,8 +14,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 
 /**
@@ -43,6 +46,21 @@ public class LockStateHolder(
         today,
     ) { s, record, d, day -> LockRules.lockState(s, record, d, day) }
         .stateIn(scope, SharingStarted.Eagerly, null)
+
+    init {
+        // R30: [state] rechnet den Stand des Limits schon fortgeschrieben; hier wird er nur gespeichert, wenn er sich
+        // geändert hat (Limit erreicht, neue Runde). [LimitRules.advance] darf dabei mehrfach laufen.
+        scope.launch {
+            combine(settings.settings, today.flatMapLatest { progress.day(it) }, device.state, today) { s, r, d, day ->
+                val record = r?.takeIf { it.date == day } ?: return@combine null
+                val usage = LimitRules.usageFor(day, d.limitUsage)
+                val changed = LimitRules.isActive(s, d) && LimitRules.advance(usage, s, record) != usage
+                if (changed) Triple(day, s, record) else null
+            }.filterNotNull().collect { (day, s, record) ->
+                device.updateLimitUsage(day) { LimitRules.advance(it, s, record) }
+            }
+        }
+    }
 
     /**
      * Prüft das Datum neu (R19, R20): nach Mitternacht, nach Zeit- oder Zeitzonenwechsel, nach einem Neustart oder

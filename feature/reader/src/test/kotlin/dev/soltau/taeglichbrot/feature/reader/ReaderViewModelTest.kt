@@ -177,4 +177,28 @@ class ReaderViewModelTest {
         )
         assertThat(foreign.state.value.backToApp).isNull()
     }
+
+    @Test
+    fun R30_R31_afterTheLimitTheTimerStartsAgainAndUnlocks() = runTest(dispatcher) {
+        settings.flow.value = settings.flow.value.copy(limitMinutes = 15)
+        val vm = viewModel()
+        vm.onResume()
+        read(120) // doppelt so viel wie das Ziel: zählt nicht voraus
+        assertThat(vm.state.value.freeMinutes).isEqualTo(15)
+        vm.dismissBanner()
+        device.reportAppUse(nov28, 900)
+        runCurrent()
+        assertThat(vm.state.value.done).isFalse()
+        assertThat(vm.state.value.remainingSeconds).isEqualTo(60)
+        assertThat(vm.state.value.showBanner).isFalse()
+        read(30)
+        assertThat(vm.state.value.remainingSeconds).isEqualTo(30)
+        read(30)
+        assertThat(vm.state.value.done).isTrue()
+        assertThat(vm.state.value.showBanner).isTrue() // neue Runde, neuer Banner
+        assertThat(vm.state.value.freeMinutes).isEqualTo(15)
+        assertThat(device.flow.value.limitUsage?.extraRounds).isEqualTo(1)
+        vm.onPause()
+        advanceUntilIdle()
+    }
 }

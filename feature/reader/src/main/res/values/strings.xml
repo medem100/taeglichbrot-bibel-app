@@ -6,6 +6,10 @@
     <string name="reader_done_body">Frei bis Mitternacht.</string>
     <string name="reader_back_to_app">Weiter zu %1$s</string>
     <string name="reader_timer_done">Geschafft</string>
+    <plurals name="reader_done_limit">
+        <item quantity="one">Deine Apps sind %1$d Minute frei.</item>
+        <item quantity="other">Deine Apps sind %1$d Minuten frei.</item>
+    </plurals>
     <plurals name="reader_timer_a11y">
         <item quantity="one">Noch %1$d Minute</item>
         <item quantity="other">Noch %1$d Minuten</item>

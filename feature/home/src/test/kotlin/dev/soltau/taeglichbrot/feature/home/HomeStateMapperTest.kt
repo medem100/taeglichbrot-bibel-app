@@ -4,6 +4,8 @@ package dev.soltau.taeglichbrot.feature.home
 
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.model.DayRecord
+import dev.soltau.taeglichbrot.core.model.LimitMode
+import dev.soltau.taeglichbrot.core.model.LimitStatus
 import dev.soltau.taeglichbrot.core.model.LockState
 import dev.soltau.taeglichbrot.core.model.StreakState
 import kotlin.time.Duration.Companion.minutes
@@ -112,5 +114,27 @@ class HomeStateMapperTest {
         }
         // Im freien Zustand ist das Gold die Status-Karte: kein Filled-Button.
         assertThat(HomeUiState(status = HomeStatus.Free).filledButtonCount).isEqualTo(0)
+    }
+
+    private fun limited(used: Int, readLeft: Int?) = lock.copy(
+        todayCompleted = true,
+        limit = LimitStatus(30, LimitMode.ReadAgain, used, allowedSeconds = 1800, extraRounds = 0, readLeft),
+    )
+
+    @Test
+    fun R28_limitShowsMinutesLeftAndThenReached() {
+        val free = map(limited(used = 721, readLeft = null))
+        assertThat(free.status).isEqualTo(HomeStatus.Free)
+        assertThat(free.limitMinutesLeft).isEqualTo(18)
+        val again = map(limited(used = 1800, readLeft = 241))
+        assertThat(again.status).isEqualTo(HomeStatus.LimitReached)
+        assertThat(again.roundMinutes).isEqualTo(5)
+        assertThat(again.readButton).isEqualTo(ReadButtonStyle.Filled)
+        val stay = map(limited(used = 1800, readLeft = null))
+        assertThat(stay.roundMinutes).isNull()
+        assertThat(stay.readButton).isEqualTo(ReadButtonStyle.Text)
+        val pause = map(limited(used = 1800, readLeft = 241).copy(pauseUntil = now + 4.minutes))
+        assertThat(pause.status).isEqualTo(HomeStatus.Pause)
+        assertThat(pause.readButton).isEqualTo(ReadButtonStyle.Text)
     }
 }
