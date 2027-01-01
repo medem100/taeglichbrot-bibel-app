@@ -238,7 +238,7 @@ internal class ReaderViewModel @Inject constructor(
 
     /** Der Banner kommt an diesem Tag nicht wieder. */
     fun dismissBanner() {
-        viewModelScope.launch { device.dismissDoneBanner(today.value) }
+        viewModelScope.launch { device.dismissDoneBanner(today.value, lockState.state.value?.limit?.extraRounds ?: 0) }
     }
 
     override fun onCleared() {

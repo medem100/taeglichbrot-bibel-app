@@ -40,4 +40,7 @@ public data class Settings(
     val goalMinutes: Int = GoalMinutes.DEFAULT,
     val fontStep: Int = FontStep.DEFAULT,
     val theme: AppTheme = AppTheme.System,
+    /** Tageslimit (F11), `0` = aus. */
+    val limitMinutes: Int = LimitMinutes.OFF,
+    val limitMode: LimitMode = LimitMode.ReadAgain,
 )

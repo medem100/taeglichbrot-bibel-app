@@ -61,4 +61,20 @@ public data class DeviceState(
     val doneBannerDismissedOn: LocalDate? = null,
     /** Zuletzt offener Onboarding-Schritt 1…6; nach einem Abbruch geht es dort weiter (F01). */
     val onboardingStep: Int = 1,
-)
+    /** Runde, in der der Banner an [doneBannerDismissedOn] weggetippt wurde (F11: jede Leserunde zeigt ihn neu). */
+    val doneBannerDismissedRound: Int = 0,
+    /** Zugestimmte Fassung des Hinweises zur Bedienungshilfe ([DISCLOSURE_WITH_LIMIT] nennt die Zeitmessung). */
+    val disclosureVersion: Int = 1,
+    val limitUsage: LimitUsage? = null,
+) {
+    /**
+     * F11: Wer nur dem alten Hinweis zugestimmt hat, muss vor dem ersten Limit erneut zustimmen; bis dahin gilt das
+     * Limit als aus. Auf iOS gibt es den Hinweis nicht, dort ist [disclosureAcceptedAt] immer `null`.
+     */
+    val needsLimitConsent: Boolean
+        get() = disclosureAcceptedAt != null && disclosureVersion < DISCLOSURE_WITH_LIMIT
+
+    public companion object {
+        public const val DISCLOSURE_WITH_LIMIT: Int = 2
+    }
+}

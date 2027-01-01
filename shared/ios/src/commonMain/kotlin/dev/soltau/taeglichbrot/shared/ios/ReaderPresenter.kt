@@ -187,7 +187,8 @@ public class ReaderPresenter internal constructor(
 
     /** Der »Geschafft«-Banner kommt an diesem Tag nicht wieder. */
     public fun dismissBanner() {
-        scope.launch { device.dismissDoneBanner(lockState.currentDay.value) }
+        val round = lockState.state.value?.limit?.extraRounds ?: 0
+        scope.launch { device.dismissDoneBanner(lockState.currentDay.value, round) }
     }
 
     private suspend fun tick() {

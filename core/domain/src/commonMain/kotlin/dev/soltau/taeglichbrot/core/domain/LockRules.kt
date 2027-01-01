@@ -44,6 +44,12 @@ public object LockRules {
         today: LocalDate,
     ): LockState {
         val record = DayRules.recordFor(today, todayRecord?.takeIf { it.date == today }, settings.goalMinutes)
+        val limit = if (LimitRules.isActive(settings, device)) {
+            val usage = LimitRules.advance(LimitRules.usageFor(today, device.limitUsage), settings, record)
+            LimitRules.status(usage, settings, record)
+        } else {
+            null
+        }
         return LockState(
             enabled = settings.lockEnabled && settings.lockedPackages.isNotEmpty(),
             lockedPackages = settings.lockedPackages,
@@ -52,6 +58,7 @@ public object LockRules {
             pauseUntil = device.pauseUntil,
             pauseUsedToday = device.pauseUsedOn == today,
             remainingSeconds = record.remainingSeconds,
+            limit = limit,
         )
     }
 
@@ -59,13 +66,13 @@ public object LockRules {
      * Sind die gesperrten Apps gerade frei?
      *
      * - R16: Sperre aus (Schalter aus oder keine App).
-     * - R17: Heute ist geschafft. Ein [LockState] von gestern gilt nicht mehr (R03, R19).
+     * - R17, R28: Heute ist geschafft und das Tageslimit ist aus oder nicht aufgebraucht. Ein [LockState] von gestern gilt nicht mehr (R03, R19).
      * - R18: Eine Notfall-Pause läuft.
      */
     public fun isUnlocked(state: LockState, now: Instant, timeZone: TimeZone): Boolean {
         val today = DayRules.dateOf(now, timeZone)
         return !state.enabled ||
-            (state.todayCompleted && state.today == today) ||
+            (state.todayCompleted && state.today == today && state.limit?.isExhausted != true) ||
             PauseRules.isActive(state.pauseUntil, now)
     }
 
