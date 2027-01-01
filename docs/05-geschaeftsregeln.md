@@ -69,10 +69,20 @@ Die Serie wird **immer neu berechnet** aus der Liste der geschafften Tage. Es gi
 `isUnlocked(state, now): Boolean` ist wahr, wenn **eines** gilt:
 
 - **R16** Sperre ist ausgeschaltet (Schalter aus oder keine App ausgewählt) → alles frei.
-- **R17** Heute ist geschafft.
+- **R17** Heute ist geschafft und das Tageslimit ist aus oder nicht aufgebraucht (R28).
 - **R18** Eine Notfall-Pause läuft (`now < pauseUntil`).
 
 Sonst sind die ausgewählten Apps gesperrt.
+
+## Tageslimit (F11, freiwillig)
+
+- **R27** Das Limit ist standardmäßig aus. Ist es aus, gelten R01–R26 unverändert, und es wird keine App-Zeit gemessen.
+- **R28** Ist es an, ist die App nach »geschafft« (R17) nur frei, solange `usedSeconds < allowedSeconds` gilt. `allowedSeconds = limitSeconds × (1 + extraRounds)`. Alle gewählten Apps teilen sich ein Limit.
+- **R29** `usedSeconds` ist die Zeit, in der heute eine gewählte App im Vordergrund war, auch während der Notfall-Pause. Um 00:00 beginnen `usedSeconds`, `extraRounds` und `readMark` neu.
+- **R30** Modus »Nochmal lesen«: Ist das Limit erreicht, wird `readMark = readSeconds` gesetzt. Sobald `readSeconds − readMark ≥ goalSeconds` gilt, steigt `extraRounds` um 1 und `readMark` wird gelöscht. Beliebig oft am Tag.
+- **R31** Vorauslesen zählt nicht: Was vor dem Erreichen des Limits gelesen wurde, gibt keine weitere Runde. Pflicht-Test: Ziel 5, Limit 30, 10 Minuten am Stück gelesen → 30 Minuten frei; nach dem Limit 5 Minuten lesen → wieder 30 Minuten.
+- **R32** Modus »Gesperrt bleiben«: Nach dem Limit bleibt bis 00:00 gesperrt. Notfall-Pause (R18) und ausgeschaltete Sperre (R16) geben weiterhin frei.
+- **R33** Änderungen an Limit und Modus gelten sofort. Ist das Limit dadurch nicht mehr erreicht, wird `readMark` gelöscht. Serie, Joker und `completedAt` hängen nie vom Limit ab.
 
 ## Uhrzeit und Zeitzonen (vereinfacht, D32)
 

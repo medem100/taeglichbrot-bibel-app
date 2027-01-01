@@ -10,6 +10,8 @@
 | `goal_minutes` | Int | 5 | Lesezeit, erlaubt: 1, 5, 10, 25 |
 | `font_step` | Int | 1 | 0 Klein, 1 Normal, 2 Groß, 3 Sehr groß |
 | `theme_mode` | String | `system` | `system`, `light`, `dark` |
+| `limit_minutes` | Int | 0 | Tageslimit (F11), erlaubt: 0 (aus), 15, 30, 60, 120 |
+| `limit_mode` | String | `read_again` | `read_again`, `stay_locked` |
 
 Zugriff nur über `SettingsRepository` mit typisierter `Settings`-Datenklasse.
 
@@ -25,6 +27,11 @@ Werte, die nur für dieses eine Gerät gelten. Nach einem Gerätewechsel beginne
 | `pause_used_on` | String (ISO-Datum) | "" | Tag, an dem die Pause zuletzt genutzt wurde |
 | `done_banner_dismissed_on` | String (ISO-Datum) | "" | Tag, an dem der »Geschafft«-Banner weggetippt wurde (F05: kommt an diesem Tag nicht wieder). Ergänzt am 28.11.2026 |
 | `onboarding_step` | Int | 1 | Zuletzt offener Onboarding-Schritt 1–6 (F01: nach Abbruch geht es dort weiter). Ergänzt am 28.11.2026 (D-Eintrag in 01) |
+| `limit_day` | String (ISO-Datum) | "" | Tag, für den die drei folgenden Werte gelten (R29) |
+| `limit_used_seconds` | Int | 0 | Genutzte Zeit aller gewählten Apps zusammen, ohne App-Namen. iOS: zuletzt gemeldete Schwelle (RI08) |
+| `limit_extra_rounds` | Int | 0 | Zusätzliche Runden (R30) |
+| `limit_read_mark` | Int | -1 | Gelesene Sekunden beim Erreichen des Limits, -1 = nicht erreicht |
+| `disclosure_version` | Int | 1 | Zugestimmte Fassung des Hinweises; Fassung 2 nennt die Zeitmessung (F11) |
 
 Zugriff über `DeviceStateRepository`.
 
@@ -130,5 +137,7 @@ Datei `taeglich-brot-backup-YYYY-MM-DD.json`, UTF-8:
 ```
 
 Plattformen: `lockedPackages` gilt nur für Android. Ein Export von iOS (später) lässt das Feld weg; der Import behandelt ein fehlendes Feld als »gesperrte Apps unverändert lassen«. Feld `platform` (`"android"`) wird mitgeschrieben.
+
+Das Tageslimit steht als optionale Felder `limitMinutes` und `limitMode` in `settings` (`version` bleibt 1). Fehlen sie, bleibt das Limit beim Import unverändert.
 
 Import-Regeln: `format` und `version` prüfen; unbekannte Felder ignorieren; Tage nach Datum zusammenführen (vorhandener geschaffter Tag bleibt geschafft, `readSeconds` = Maximum); Tage mit Datum > heute übernehmen, sie zählen aber erst, wenn ihr Datum erreicht ist (R20); `lockedPackages` auf installierte Apps filtern; Rekord = Maximum. Vor dem Import Bestätigungsdialog. Grenzen (docs/12-sicherheit.md): Datei höchstens 2 MB, höchstens 20 000 Tage, jedes Datum nur einmal, `goalSeconds` 1–86 400, `readSeconds` 0–86 400; sonst `import_error_broken`.

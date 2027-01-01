@@ -208,6 +208,26 @@ Texte, die in den Feature-Specs vorkommen, aber noch keinen Schlüssel hatten. G
 
 Fehlt trotzdem ein Text, darf Claude Code ihn im gleichen Ton ergänzen und muss ihn hier nachtragen (neue Zeile, Kommentar »ergänzt«).
 
+## Tageslimit (F11)
+
+| Schlüssel | Text |
+| --- | --- |
+| `set_limit` | Limit pro Tag (Minuten) |
+| `set_limit_off` | Aus |
+| `set_limit_body` | So lange sind deine Apps nach dem Lesen zusammen frei. |
+| `set_limit_mode` | Wenn das Limit erreicht ist |
+| `limit_mode_read` | Nochmal lesen |
+| `limit_mode_stay` | Gesperrt bleiben |
+| `status_limit_left` | Noch %1$d von %2$d Minuten |
+| `status_limit_reached` | Limit erreicht |
+| `status_limit_tomorrow` | Morgen geht es weiter. |
+| `lock_limit_title` | Dein Limit für heute ist erreicht. |
+| `lock_limit_read` (plurals) | one: Noch %1$d Minute lesen, dann sind deine Apps wieder %2$d Minuten frei. · other: Noch %1$d Minuten lesen, dann sind deine Apps wieder %2$d Minuten frei. |
+| `lock_limit_stay` | Morgen nach dem Lesen sind deine Apps wieder frei. |
+| `lock_remaining_limit` (plurals) | one: Noch %1$d Minute lesen, dann sind deine Apps %2$d Minuten frei. · other: Noch %1$d Minuten lesen, dann sind deine Apps %2$d Minuten frei. |
+| `reader_done_limit` | Deine Apps sind %1$d Minuten frei. |
+| `ios_status_limit` | Limit: %1$d Minuten am Tag |
+
 ## iOS (docs/10-ios.md)
 
 Nur auf iOS. Quelle für die App ist `ios/strings-ios.xml` (gleiches Format wie `strings.xml`), :tools:ios-resources übernimmt sie in `Localizable.xcstrings` (D66). Alle anderen Texte gelten auf iOS unverändert.

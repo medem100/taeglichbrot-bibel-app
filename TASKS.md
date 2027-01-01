@@ -135,6 +135,20 @@ Nach Apples Leitfaden »Adopting Liquid Glass« (developer.apple.com/documentati
 - [ ] **I75 Barrierefreiheit und Testplan**: Snapshots zusätzlich mit »Kontrast erhöhen«; Gold auf Glas bei Bedarf mit Variante für erhöhten Kontrast in `TbIosStyle.swift` (nicht in den Tokens); `performAccessibilityAudit()` ohne Befund. In `docs/testplan.md` unter »iOS · Manuell offen«: »Transparenz reduzieren«, »Bewegung reduzieren«, Glas-Darstellung »Getönt« in den iOS-Einstellungen, Lesbarkeit im Lese-Screen auf dem Gerät. *Stand: Snapshots »Kontrast erhöhen« hell/dunkel eingecheckt (Marken-Flächen unverändert, wie erwartet). Einträge im Testplan stehen. Offen: Prüfung auf dem Gerät (Testplan).*
 - [ ] **I76 Umstellung auf Xcode 27** (Ziel: Ende Februar 2027, **Frist: April 2027**): Ab April 2027 nimmt App Store Connect nur noch Builds mit dem iOS-27-SDK an (Mail ITMS-90725 zu Build 7, 27.12.2026). `ios.yml` und `ios-release.yml` vom Image `macos-26` auf ein Image mit Xcode 27 umstellen, die Versionsprüfung in `ios.yml` anpassen und D91 ergänzen. Prüfen: KMP-Build (Kotlin/Native mit Xcode 27), Mindestversion iOS 17 bleibt möglich, Aussehen von Leisten, Glas-Buttons, Reglern und Kapitelwahl; Snapshots bei Bedarf neu aufnehmen und ansehen. Kriterium: iOS-CI grün, TestFlight-Upload ohne ITMS-90725, Aussehen auf dem Gerät freigegeben.
 
+## L · Tageslimit (F11, Android und iOS)
+
+Spec: `docs/features/F11-tageslimit.md`. Android (L2) hängt nicht vom iOS-Test (L02) ab. Nach jedem Abschnitt Halt und Okay von André.
+
+- [x] **L01 Spec** für beide Plattformen (F11, R27–R33, RI08–RI10, D93–D96, Texte).
+- [ ] **L02 iOS-Messtest**: Testbuild auf eigenem Branch (kommt nicht nach `main`), der die Meldezeiten von DeviceActivity protokolliert. Ergebnis von Andrés iPhone in D96 eintragen.
+- [ ] **L10 Regeln** R27–R33 in `:core:domain` mit Tests (JVM und iOS-Simulator).
+- [ ] **L11 Daten**: Einstellungen, `device_state`, `LockStateHolder`, Export/Import (alte Dateien bleiben gültig).
+- [ ] **L20 Android · Zeitmessung und Sperre** im Accessibility Service, inklusive Wechsel zu Täglich Brot, Bildschirm aus, Mitternacht.
+- [ ] **L21 Android · Oberfläche**: Einstellungen, Startseite, Sperrbildschirm, Lese-Ansicht, Hinweis zur Bedienungshilfe Fassung 2; Screenshots.
+- [ ] **L30 iOS · Sperre**: Plan `limit`, Monitor, Snapshot, Shield (RI08–RI10), Tests mit Fake.
+- [ ] **L31 iOS · Oberfläche**: Einstellungen, Startseite, Lese-Ansicht, Shield-Texte; Snapshots.
+- [ ] **L40 Datenschutz und Stores**: `site/datenschutz.md`, Store-Texte, `docs/08-play-store.md`, `docs/testplan.md` für beide Plattformen.
+
 ## Für André (außerhalb von Claude Code)
 
 - [ ] Leeres GitHub-Repo anlegen, Spec hineinlegen, Pages aktivieren.

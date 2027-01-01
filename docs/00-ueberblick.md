@@ -35,6 +35,7 @@ Alle Features aus den Werbefolien v5, jeweils mit eigener Feature-Spec:
 | F07 | Einstellungen: Apps, Lesezeit, Schriftgröße (4 Stufen), Hell/Dunkel/System, Lizenzen | 9 |
 | F08 | Notfall-Pause: 5 Minuten, einmal am Tag | 5 |
 | F09 | Backup: Android-Auto-Backup + Export/Import als Datei | – (Entscheidung) |
+| F11 | Tageslimit (freiwillig, nach 1.0, D93) | – |
 | F10 | App-Icon (adaptiv, themed ab Android 13), Splash mit Ring-Animation | 4 |
 
 Querschnitt: Barrierefreiheit, Datenschutz (kein Konto, kein Server, keine Werbung), Hoch- und Querformat am Handy.

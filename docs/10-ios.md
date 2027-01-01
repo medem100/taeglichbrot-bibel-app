@@ -119,6 +119,9 @@ Regeln (Tests in Swift tragen die ID im Namen):
 - **RI05** Ausschalten (D09): Schalter »Sperre« aus → Shield sofort weg, alle Zeitpläne gestoppt. Entzieht die Person die Bildschirmzeit-Erlaubnis in den iOS-Einstellungen, zeigen Startseite und Einstellungen den Fehlerzustand »Sperre aus« mit Button zur erneuten Erlaubnis (statt Bedienungshilfe).
 - **RI06** Tag geschafft (R02): Die App hebt den Shield sofort auf (sie ist dabei im Vordergrund). Weiterlesen ändert nichts (R06b).
 - **RI07** Die Erweiterungen verlassen sich nur auf den Snapshot. Ist `snapshot.today` nicht das heutige Datum (App lange nicht offen), zählt er als »heute nicht geschafft, Pause verfügbar«.
+- **RI08** Tageslimit (F11, R28): Ein eigener täglicher Zeitplan `limit` meldet über `DeviceActivityEvent` Vielfache des Limits für die gesamte Auswahl. Der Monitor speichert die höchste gemeldete Schwelle als genutzte Zeit und setzt den Shield, wenn sie die erlaubte Zeit im Snapshot erreicht. Der Plan wird nur bei geänderter Auswahl oder geändertem Limit neu gestartet, nicht bei jedem App-Start (das könnte die Zählung zurücksetzen).
+- **RI09** Eine Schwelle, die nach der vergangenen Zeit seit dem ersten Freigeben des Tages nicht möglich ist, wird verworfen und der Plan neu gestartet.
+- **RI10** Ist das Limit aus, läuft der Plan `limit` nicht.
 
 Bekannte Grenzen (werden nicht versprochen): Der Zeitpunkt von `intervalDidStart` um Mitternacht liegt bei iOS, meist Sekunden, manchmal länger (Manuell offen: R14a auf dem Gerät messen). Die Pause endet frühestens, wenn iOS `intervalDidEnd` liefert. Gesperrte Apps sind gerätegebunden und kommen nicht ins Backup.
 
