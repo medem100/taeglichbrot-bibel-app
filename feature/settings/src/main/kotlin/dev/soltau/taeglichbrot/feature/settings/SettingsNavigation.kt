@@ -89,7 +89,12 @@ private fun SettingsRoute(
                     SettingsMessage.ExportFailed -> exportFailed
 
                     is SettingsMessage.ImportDone ->
-                        resources.getString(R.string.import_done, message.result.days, message.result.streak)
+                        resources.getQuantityString(
+                            R.plurals.import_done,
+                            message.result.days,
+                            message.result.days,
+                            message.result.streak,
+                        )
                 },
             )
         }

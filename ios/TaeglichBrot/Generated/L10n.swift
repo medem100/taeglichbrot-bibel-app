@@ -106,7 +106,7 @@ public enum L10n {
     /// Daten importieren?
     public static var importConfirmTitle: String { text("import_confirm_title") }
     /// Importiert: %1$d Tage, Serie %2$d.
-    public static func importDone(_ p1: Int, _ p2: Int) -> String { format("import_done", p1, p2) }
+    public static func importDone(_ p1: Int, _ p2: Int) -> String { format(p1 == 1 ? "import_done.one" : "import_done.other", p1, p2) }
     /// Diese Datei kann nicht importiert werden.
     public static var importError: String { text("import_error") }
     /// Die Datei ist beschädigt und kann nicht gelesen werden.
