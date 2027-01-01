@@ -127,12 +127,12 @@ public class BlockerAccessibilityService : AccessibilityService() {
 
             pkg in ignoredPackages() -> return
 
-            pkg in launchers -> foreground.onHome()
+            pkg in launchers -> foreground.onHome(elapsed.elapsedRealtimeMs())
 
             className != null && !isActivity(pkg, className) -> return
 
             else -> {
-                foreground.onApp(pkg)
+                foreground.onApp(pkg, elapsed.elapsedRealtimeMs())
                 lockIfBlocked(pkg)
             }
         }

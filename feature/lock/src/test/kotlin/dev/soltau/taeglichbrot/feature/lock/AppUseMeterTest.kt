@@ -41,7 +41,7 @@ class AppUseMeterTest {
     @Test
     fun readingInOwnAppIsNotAppTime() {
         val foreground = Foreground()
-        foreground.onApp("com.instagram.android")
+        foreground.onApp("com.instagram.android", nowMs = 0)
         assertThat(foreground.visiblePackage).isEqualTo("com.instagram.android")
         foreground.onOwnWindow("dev.soltau.taeglichbrot.MainActivity")
         assertThat(foreground.visiblePackage).isNull()
@@ -53,14 +53,28 @@ class AppUseMeterTest {
     @Test
     fun appIsVisibleAgainWhenTheLockScreenCloses() {
         val foreground = Foreground()
-        foreground.onApp("com.instagram.android")
+        foreground.onApp("com.instagram.android", nowMs = 0)
         foreground.onOwnWindow(LockActivity::class.java.name)
         foreground.onOwnWindow("android.app.Dialog")
         assertThat(foreground.visiblePackage).isNull()
         assertThat(foreground.lastPackage).isEqualTo("com.instagram.android")
         foreground.onUnlocked()
         assertThat(foreground.visiblePackage).isEqualTo("com.instagram.android")
-        foreground.onHome()
+        foreground.onHome(nowMs = 5_000)
         assertThat(foreground.lastPackage).isNull()
+    }
+
+    /** D98: Der Startbildschirm meldet sich beim Öffnen einer App oft noch einmal nach ihr. */
+    @Test
+    fun lateHomeEventRightAfterOpeningIsIgnored() {
+        val foreground = Foreground()
+        foreground.onApp("com.instagram.android", nowMs = 10_000)
+        foreground.onHome(nowMs = 10_027)
+        foreground.onApp("com.instagram.android", nowMs = 10_050)
+        foreground.onHome(nowMs = 10_133)
+        assertThat(foreground.visiblePackage).isEqualTo("com.instagram.android")
+        foreground.onApp("com.instagram.android", nowMs = 60_000) // neuer Screen in derselben App
+        foreground.onHome(nowMs = 60_100)
+        assertThat(foreground.visiblePackage).isNull()
     }
 }

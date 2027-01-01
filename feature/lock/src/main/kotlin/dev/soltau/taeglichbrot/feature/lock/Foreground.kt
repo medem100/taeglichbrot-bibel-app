@@ -10,6 +10,7 @@ internal class Foreground {
     private enum class Own { None, LockScreen, App }
 
     private var own = Own.None
+    private var openedAtMs = 0L
 
     /** Zuletzt gesehene fremde App; `null` auf dem Startbildschirm. */
     var lastPackage: String? = null
@@ -21,12 +22,18 @@ internal class Foreground {
     /** Lese-Ansicht, Einstellungen usw.: Hier darf kein Sperrbildschirm darüber erscheinen. */
     val isOwnAppVisible: Boolean get() = own == Own.App
 
-    fun onHome() {
+    /**
+     * Startbildschirm. Beim Öffnen einer App meldet er sich oft noch einmal, kurz nachdem die App schon vorne ist
+     * (D98); solche Nachzügler zählen nicht.
+     */
+    fun onHome(nowMs: Long) {
+        if (lastPackage != null && own != Own.App && nowMs - openedAtMs < LATE_HOME_MS) return
         own = Own.None
         lastPackage = null
     }
 
-    fun onApp(packageName: String) {
+    fun onApp(packageName: String, nowMs: Long) {
+        if (visiblePackage != packageName) openedAtMs = nowMs
         own = Own.None
         lastPackage = packageName
     }
@@ -46,5 +53,8 @@ internal class Foreground {
 
     private companion object {
         const val OWN_CLASSES = "dev.soltau.taeglichbrot."
+
+        /** Gemessen bis 133 ms (Emulator API 34), mit Reserve für langsame Geräte. */
+        const val LATE_HOME_MS = 500L
     }
 }

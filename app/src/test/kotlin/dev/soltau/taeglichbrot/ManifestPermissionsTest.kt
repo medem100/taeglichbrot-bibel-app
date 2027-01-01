@@ -60,6 +60,10 @@ class ManifestPermissionsTest {
             assertWithMessage("isAccessibilityTool in $file")
                 .that(service.hasAttributeNS(ANDROID, "isAccessibilityTool"))
                 .isFalse()
+            // D98: Mit Wartezeit verschluckt Android das Event der geöffneten App, und die Sperre fehlt.
+            assertWithMessage("notificationTimeout in $file")
+                .that(service.getAttributeNS(ANDROID, "notificationTimeout"))
+                .isEqualTo("0")
         }
     }
 
