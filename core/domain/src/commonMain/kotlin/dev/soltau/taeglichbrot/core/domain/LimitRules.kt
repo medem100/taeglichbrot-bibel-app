@@ -37,10 +37,13 @@ public object LimitRules {
         val mark = usage.readMark
         return when {
             !counts -> usage.copy(readMark = null)
+
             // R31: Erst ab hier zählt Lesen für die nächste Runde.
             mark == null -> usage.copy(readMark = record.readSeconds)
+
             record.readSeconds - mark >= record.goalSeconds ->
                 usage.copy(extraRounds = usage.extraRounds + 1, readMark = null)
+
             else -> usage
         }
     }
