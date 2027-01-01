@@ -16,6 +16,9 @@ internal enum class HomeStatus {
     Free,
     Pause,
 
+    /** Tageslimit aufgebraucht (F11). */
+    LimitReached,
+
     /** Bedienungshilfe aus. */
     OffService,
 
@@ -47,11 +50,16 @@ internal data class HomeUiState(
     val oemKilled: Boolean = false,
     /** Erweiterter Schutz von Android verhindert die Sperre (F01, D45); ersetzt den Hersteller-Hinweis. */
     val advancedProtection: AdvancedProtectionHint? = null,
+    /** Tageslimit in Minuten; `null` = aus (F11). */
+    val limitMinutes: Int? = null,
+    val limitMinutesLeft: Int = 0,
+    /** »Nochmal lesen«: Minuten bis zur nächsten Runde; `null` bei »Gesperrt bleiben«. */
+    val roundMinutes: Int? = null,
 ) {
     val readButton: ReadButtonStyle
         get() = when {
             status.isOff -> ReadButtonStyle.Tonal
-            status == HomeStatus.Locked -> ReadButtonStyle.Filled
+            status == HomeStatus.Locked || roundMinutes != null -> ReadButtonStyle.Filled
             else -> ReadButtonStyle.Text
         }
 
@@ -82,16 +90,9 @@ internal object HomeStateMapper {
         advancedProtection: Boolean = false,
     ): HomeUiState {
         val completed = lock.todayCompleted && lock.today == DayRules.dateOf(now, timeZone)
-        val pauseActive = PauseRules.isActive(lock.pauseUntil, now)
-        val status = when {
-            !serviceEnabled -> HomeStatus.OffService
-            lock.lockedPackages.isEmpty() -> HomeStatus.OffNoApps
-            !lock.enabled -> HomeStatus.OffSwitch
-            completed -> HomeStatus.Free
-            pauseActive -> HomeStatus.Pause
-            else -> HomeStatus.Locked
-        }
+        val status = status(lock, completed, serviceEnabled, PauseRules.isActive(lock.pauseUntil, now))
         val pauseLeftSeconds = lock.pauseUntil?.let { (it - now).inWholeSeconds.toInt() } ?: 0
+        val round = lock.limit?.readSecondsLeft?.takeIf { status == HomeStatus.LimitReached }?.let(::ceilMinutes)
         return HomeUiState(
             status = status,
             lockedCount = lock.lockedPackages.size,
@@ -100,10 +101,23 @@ internal object HomeStateMapper {
             pauseMinutesLeft = ceilMinutes(pauseLeftSeconds.coerceAtLeast(0)),
             streak = streak,
             bestStreak = bestStreak,
-            continueCard = continueCard?.copy(tomorrow = completed),
+            continueCard = continueCard?.copy(tomorrow = completed && round == null),
             oemKilled = serviceWasEnabled && !serviceEnabled && !advancedProtection,
             advancedProtection = advancedProtectionHint(serviceEnabled, serviceWasEnabled, advancedProtection),
+            limitMinutes = lock.limit?.minutes,
+            limitMinutesLeft = ceilMinutes(lock.limit?.secondsLeft ?: 0),
+            roundMinutes = round,
         )
+    }
+
+    private fun status(lock: LockState, completed: Boolean, serviceEnabled: Boolean, pauseActive: Boolean) = when {
+        !serviceEnabled -> HomeStatus.OffService
+        lock.lockedPackages.isEmpty() -> HomeStatus.OffNoApps
+        !lock.enabled -> HomeStatus.OffSwitch
+        completed && lock.limit?.isExhausted != true -> HomeStatus.Free
+        pauseActive -> HomeStatus.Pause
+        completed -> HomeStatus.LimitReached
+        else -> HomeStatus.Locked
     }
 
     private fun advancedProtectionHint(enabled: Boolean, wasEnabled: Boolean, active: Boolean) = when {

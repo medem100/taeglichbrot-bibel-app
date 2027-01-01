@@ -92,6 +92,19 @@ class OnboardingTest {
         compose.waitForIdle()
     }
 
+    /** F11: Wer nur der alten Fassung zugestimmt hat, stimmt vor dem ersten Limit erneut zu. */
+    @Test
+    fun R27_limitConsentStoresNewVersionAndLimit() {
+        device.flow.update { it.copy(disclosureAcceptedAt = clock.instant, disclosureVersion = 1) }
+        assertThat(device.flow.value.needsLimitConsent).isTrue()
+        var done = false
+        LimitConsentViewModel(device, settings, clock).accept(minutes = 30) { done = true }
+        compose.waitForIdle()
+        assertThat(device.flow.value.needsLimitConsent).isFalse()
+        assertThat(settings.flow.value.limitMinutes).isEqualTo(30)
+        assertThat(done).isTrue()
+    }
+
     private fun capture(name: String) {
         compose.onRoot().captureRoboImage("src/test/snapshots/onboarding_$name.png")
         compose.onRoot().checkRoboAccessibility(A11yChecks)
@@ -223,10 +236,13 @@ class OnboardingTest {
             "Damit Täglich Brot gesperrte Apps erkennen kann, nutzt die App die Bedienungshilfe-Schnittstelle " +
                 "(AccessibilityService) von Android.",
             "Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt " +
-                "hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm.",
+                "hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm. " +
+                "Nur wenn du ein Tageslimit einstellst, misst sie auch, wie lange deine gesperrten Apps heute " +
+                "zusammen offen waren.",
             "Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten " +
-                "und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Es werden keine Daten an " +
-                "irgendjemanden gesendet – die App hat keinen Internetzugang.",
+                "und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Für ein Tageslimit merkt " +
+                "sie sich nur eine Summe für heute, ohne App-Namen. Es werden keine Daten an irgendjemanden " +
+                "gesendet – die App hat keinen Internetzugang.",
             "Du kannst die Bedienungshilfe jederzeit in den Android-Einstellungen wieder ausschalten.",
             "Zustimmen",
             "Nicht jetzt",

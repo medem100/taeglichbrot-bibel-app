@@ -29,8 +29,10 @@ import dev.soltau.taeglichbrot.feature.apps.appsScreen
 import dev.soltau.taeglichbrot.feature.home.HomeRoute
 import dev.soltau.taeglichbrot.feature.home.homeScreen
 import dev.soltau.taeglichbrot.feature.onboarding.EnableServiceRoute
+import dev.soltau.taeglichbrot.feature.onboarding.LimitConsentRoute
 import dev.soltau.taeglichbrot.feature.onboarding.OnboardingRoute
 import dev.soltau.taeglichbrot.feature.onboarding.enableServiceScreen
+import dev.soltau.taeglichbrot.feature.onboarding.limitConsentScreen
 import dev.soltau.taeglichbrot.feature.onboarding.onboardingScreen
 import dev.soltau.taeglichbrot.feature.reader.ReaderRoute
 import dev.soltau.taeglichbrot.feature.reader.readerScreen
@@ -80,6 +82,7 @@ internal fun TbNavHost(
             },
         )
         enableServiceScreen(onDone = { navController.popBackStack() })
+        limitConsentScreen(onDone = { navController.popBackStack() })
         homeScreen(
             onRead = { navController.navigate(ReaderRoute()) },
             onSettings = { navController.navigate(SettingsRoute) { launchSingleTop = true } },
@@ -93,6 +96,7 @@ internal fun TbNavHost(
             onEnableService = { navController.navigate(EnableServiceRoute) { launchSingleTop = true } },
             onPrivacy = { navController.navigate(PrivacyRoute) },
             onLicenses = { navController.navigate(LicensesRoute) },
+            onLimitConsent = { navController.navigate(LimitConsentRoute(it)) { launchSingleTop = true } },
         )
         readerScreen(onBack = { navController.popBackStack() })
         appsScreen(onBack = { navController.popBackStack() }, onContinue = { navController.popBackStack() })

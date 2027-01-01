@@ -326,7 +326,7 @@
                 "de": {
                     "stringUnit": {
                         "state": "translated",
-                        "value": "Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm."
+                        "value": "Was die App damit tut: Sie erfährt, welche App gerade geöffnet wird. Ist es eine App, die du gesperrt hast, und hast du heute noch nicht gelesen, zeigt Täglich Brot den Sperrbildschirm. Nur wenn du ein Tageslimit einstellst, misst sie auch, wie lange deine gesperrten Apps heute zusammen offen waren."
                     }
                 }
             }
@@ -337,7 +337,7 @@
                 "de": {
                     "stringUnit": {
                         "state": "translated",
-                        "value": "Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang."
+                        "value": "Was die App nicht tut: Sie liest keine Inhalte von Bildschirmen, keine Eingaben, keine Nachrichten und keine Passwörter. Sie speichert nicht, welche Apps du wann benutzt. Für ein Tageslimit merkt sie sich nur eine Summe für heute, ohne App-Namen. Es werden keine Daten an irgendjemanden gesendet – die App hat keinen Internetzugang."
                     }
                 }
             }
@@ -815,6 +815,28 @@
                 }
             }
         },
+        "limit_mode_read": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Nochmal lesen"
+                    }
+                }
+            }
+        },
+        "limit_mode_stay": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Gesperrt bleiben"
+                    }
+                }
+            }
+        },
         "lock_app_waiting": {
             "extractionState": "manual",
             "localizations": {
@@ -859,6 +881,50 @@
                 }
             }
         },
+        "lock_limit_read.one": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minute lesen, dann sind deine Apps wieder %2$lld Minuten frei."
+                    }
+                }
+            }
+        },
+        "lock_limit_read.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minuten lesen, dann sind deine Apps wieder %2$lld Minuten frei."
+                    }
+                }
+            }
+        },
+        "lock_limit_stay": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Morgen nach dem Lesen sind deine Apps wieder frei."
+                    }
+                }
+            }
+        },
+        "lock_limit_title": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Dein Limit für heute ist erreicht."
+                    }
+                }
+            }
+        },
         "lock_progress": {
             "extractionState": "manual",
             "localizations": {
@@ -899,6 +965,28 @@
                     "stringUnit": {
                         "state": "translated",
                         "value": "Noch %1$lld Minuten lesen, dann ist alles frei bis Mitternacht."
+                    }
+                }
+            }
+        },
+        "lock_remaining_limit.one": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minute lesen, dann sind deine Apps %2$lld Minuten frei."
+                    }
+                }
+            }
+        },
+        "lock_remaining_limit.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld Minuten lesen, dann sind deine Apps %2$lld Minuten frei."
                     }
                 }
             }
@@ -1222,6 +1310,28 @@
                 }
             }
         },
+        "reader_done_limit.one": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Deine Apps sind %1$lld Minute frei."
+                    }
+                }
+            }
+        },
+        "reader_done_limit.other": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Deine Apps sind %1$lld Minuten frei."
+                    }
+                }
+            }
+        },
         "reader_done_title": {
             "extractionState": "manual",
             "localizations": {
@@ -1431,6 +1541,50 @@
                 }
             }
         },
+        "set_limit": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Limit pro Tag (Minuten)"
+                    }
+                }
+            }
+        },
+        "set_limit_body": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "So lange sind deine Apps nach dem Lesen zusammen frei."
+                    }
+                }
+            }
+        },
+        "set_limit_mode": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Wenn das Limit erreicht ist"
+                    }
+                }
+            }
+        },
+        "set_limit_off": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Aus"
+                    }
+                }
+            }
+        },
         "set_lock_switch": {
             "extractionState": "manual",
             "localizations": {
@@ -1636,6 +1790,39 @@
                     "stringUnit": {
                         "state": "translated",
                         "value": "Heute %1$lld Minuten gelesen"
+                    }
+                }
+            }
+        },
+        "status_limit_left": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Noch %1$lld von %2$lld Minuten"
+                    }
+                }
+            }
+        },
+        "status_limit_reached": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Limit erreicht"
+                    }
+                }
+            }
+        },
+        "status_limit_tomorrow": {
+            "extractionState": "manual",
+            "localizations": {
+                "de": {
+                    "stringUnit": {
+                        "state": "translated",
+                        "value": "Morgen geht es weiter."
                     }
                 }
             }

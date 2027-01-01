@@ -24,6 +24,7 @@ import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.designsystem.theme.TaeglichBrotTheme
 import dev.soltau.taeglichbrot.core.model.Book
 import dev.soltau.taeglichbrot.core.model.DayRecord
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
 import dev.soltau.taeglichbrot.core.model.Settings
 import dev.soltau.taeglichbrot.core.model.Testament
@@ -221,5 +222,33 @@ class SettingsTest {
             LegalBlock.Bullet("Punkt"),
             LegalBlock.Heading(2, "Unter"),
         ).inOrder()
+    }
+
+    @Test
+    fun limitShowsModeOnlyWhenOn() {
+        val limited = active.settings.copy(limitMinutes = 30, limitMode = LimitMode.StayLocked)
+        show(active.copy(settings = limited), "limit")
+        compose.onNodeWithText("Limit pro Tag (Minuten)").assertExists()
+        compose.onNodeWithText("Gesperrt bleiben").assertExists()
+    }
+
+    @Test
+    fun R27_limitIsOffByDefaultAndWithoutConsent() {
+        assertThat(active.limitMinutes).isEqualTo(0)
+        val limited = active.copy(settings = active.settings.copy(limitMinutes = 30), limitNeedsConsent = true)
+        assertThat(limited.limitMinutes).isEqualTo(0)
+        show(active, "active")
+        compose.onNodeWithText("Wenn das Limit erreicht ist").assertDoesNotExist()
+    }
+
+    @Test
+    fun limitAppliesImmediately() {
+        val settings = FakeSettings(Settings(lockedPackages = setOf("a")))
+        val viewModel = viewModel(settings)
+        viewModel.setLimit(60)
+        viewModel.setLimitMode(LimitMode.StayLocked)
+        shadowOf(Looper.getMainLooper()).idle()
+        assertThat(settings.flow.value.limitMinutes).isEqualTo(60)
+        assertThat(settings.flow.value.limitMode).isEqualTo(LimitMode.StayLocked)
     }
 }

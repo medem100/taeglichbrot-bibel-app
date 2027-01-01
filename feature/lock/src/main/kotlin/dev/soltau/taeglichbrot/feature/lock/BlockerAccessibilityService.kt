@@ -16,8 +16,10 @@ import dev.soltau.taeglichbrot.core.data.ApplicationScope
 import dev.soltau.taeglichbrot.core.data.DeviceStateRepository
 import dev.soltau.taeglichbrot.core.data.LockStateHolder
 import dev.soltau.taeglichbrot.core.domain.AppSelection
+import dev.soltau.taeglichbrot.core.domain.DayRules
 import dev.soltau.taeglichbrot.core.domain.LockRules
 import dev.soltau.taeglichbrot.core.model.AppClock
+import dev.soltau.taeglichbrot.core.model.ElapsedTimeSource
 import dev.soltau.taeglichbrot.core.model.LockState
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
@@ -30,9 +32,11 @@ import kotlinx.coroutines.launch
 /**
  * Sperre über die Bedienungshilfe (F03). Liest nur `packageName` und `className` von
  * `TYPE_WINDOW_STATE_CHANGED`, nie Fensterinhalte. Die Entscheidung läuft auf dem Main-Thread ohne I/O
- * ([LockStateHolder.current] ist ein Wert im Speicher). Gespeichert wird nichts über App-Nutzung; das zuletzt
- * gesehene Paket lebt nur im Speicher.
+ * ([LockStateHolder.current] ist ein Wert im Speicher). Welche App wann offen war, wird nie gespeichert; das zuletzt
+ * gesehene Paket lebt nur im Speicher. Nur mit eingeschaltetem Tageslimit (F11) misst der Service die gemeinsame
+ * Nutzungszeit der gewählten Apps und speichert davon die Summe für heute.
  */
+@Suppress("TooManyFunctions") // ein Service, kleine Schritte
 @AndroidEntryPoint
 public class BlockerAccessibilityService : AccessibilityService() {
     @Inject
@@ -51,12 +55,18 @@ public class BlockerAccessibilityService : AccessibilityService() {
     @ApplicationScope
     internal lateinit var appScope: CoroutineScope
 
+    @Inject
+    internal lateinit var elapsed: ElapsedTimeSource
+
     private val handler = Handler(Looper.getMainLooper())
     private val scheduledCheck = Runnable { checkForeground() }
+    private val meterTick = Runnable { updateMeter() }
     private var stateJob: Job? = null
 
-    /** Zuletzt gesehenes Paket (nur Activities, keine Tastatur/Dialoge/Systemoberfläche). [HOME] = Startbildschirm. */
-    private var lastSeenPackage: String? = null
+    /** Nur Activities, keine Tastatur, Dialoge oder Systemoberfläche. */
+    private val foreground = Foreground()
+    private val meter by lazy { AppUseMeter(elapsed) }
+    private val screen = ScreenState(this) { updateMeter() }
     private var lastLockStart: Pair<String, Long>? = null
 
     // Werden im Hintergrund berechnet und auf dem Main-Thread gelesen: @Volatile für die Sichtbarkeit.
@@ -79,9 +89,10 @@ public class BlockerAccessibilityService : AccessibilityService() {
         appScope.launch(Dispatchers.IO) { device.setServiceWasEnabled(true) }
         refreshPackageSets()
         packageChanges.register()
+        screen.register()
         // R14/R14a: Nach jedem Zustandswechsel den nächsten Check neu planen.
         stateJob = appScope.launch(Dispatchers.Main) {
-            lockState.state.filterNotNull().collect { scheduleCheck(it) }
+            lockState.state.filterNotNull().collect(::onState)
         }
     }
 
@@ -89,7 +100,9 @@ public class BlockerAccessibilityService : AccessibilityService() {
         status.onServiceDisconnected()
         stateJob?.cancel()
         handler.removeCallbacks(scheduledCheck)
+        updateMeter(stop = true)
         packageChanges.unregister()
+        screen.unregister()
         return super.onUnbind(intent)
     }
 
@@ -108,15 +121,59 @@ public class BlockerAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
-        if (pkg == packageName || pkg in ignoredPackages()) return
-        if (pkg in launchers) {
-            lastSeenPackage = HOME
-            return
-        }
         val className = event.className?.toString()
-        if (className != null && !isActivity(pkg, className)) return
-        lastSeenPackage = pkg
-        lockIfBlocked(pkg)
+        when {
+            pkg == packageName -> foreground.onOwnWindow(className)
+
+            pkg in ignoredPackages() -> return
+
+            pkg in launchers -> foreground.onHome()
+
+            className != null && !isActivity(pkg, className) -> return
+
+            else -> {
+                foreground.onApp(pkg)
+                lockIfBlocked(pkg)
+            }
+        }
+        updateMeter()
+    }
+
+    private fun onState(state: LockState) {
+        if (LockRules.isUnlocked(state, clock.now(), clock.timeZone())) foreground.onUnlocked()
+        // F11: Das Limit ist gerade erreicht und die App noch offen → sperren, auch ohne App-Wechsel.
+        if (state.limit?.isExhausted == true) foreground.visiblePackage?.let(::lockIfBlocked)
+        scheduleCheck(state)
+        updateMeter()
+    }
+
+    /**
+     * F11, R29: Misst, solange eine gewählte App frei und vorne ist. Meldet den Stand alle 15 s, beim Ende des
+     * Abschnitts und genau zum Limit; gesperrt wird dann über [onState].
+     */
+    private fun updateMeter(stop: Boolean = false) {
+        handler.removeCallbacks(meterTick)
+        val state = lockState.current()
+        val limit = state?.limit
+        if (limit == null && !meter.isRunning) return
+        val now = clock.now()
+        val today = DayRules.dateOf(now, clock.timeZone())
+        val counting = !stop && state != null && limit != null &&
+            foreground.visiblePackage in state.lockedPackages &&
+            LockRules.isUnlocked(state, now, clock.timeZone()) && screen.isInUse
+        val stored = limit?.usedSeconds?.takeIf { state.today == today } ?: 0
+        val wasRunning = meter.isRunning
+        meter.update(today, stored, counting)
+        val used = meter.usedSeconds
+        if (wasRunning && used > stored) appScope.launch(Dispatchers.IO) { device.reportAppUse(today, used) }
+        if (counting) handler.postDelayed(meterTick, nextTickMs(limit.allowedSeconds - used))
+    }
+
+    /** In der Notfall-Pause nach dem Limit ist nichts mehr übrig; dann reicht der normale Takt. */
+    private fun nextTickMs(secondsLeft: Int): Long = if (secondsLeft > 0) {
+        (secondsLeft * MS_PER_SECOND + CHECK_GRACE_MS).coerceAtMost(METER_INTERVAL_MS)
+    } else {
+        METER_INTERVAL_MS
     }
 
     private fun ignoredPackages(): Set<String> = keyboards + AppSelection.ALWAYS_EXCLUDED
@@ -143,8 +200,9 @@ public class BlockerAccessibilityService : AccessibilityService() {
     private fun checkForeground() {
         lockState.refreshDate()
         lockState.state.value?.let(::scheduleCheck)
-        val pkg = lastSeenPackage ?: return
-        if (pkg != HOME) lockIfBlocked(pkg)
+        // Liest die Person gerade in Täglich Brot, bleibt die Lese-Ansicht offen (R14a).
+        if (!foreground.isOwnAppVisible) foreground.lastPackage?.let(::lockIfBlocked)
+        updateMeter()
     }
 
     /**
@@ -162,10 +220,13 @@ public class BlockerAccessibilityService : AccessibilityService() {
     }
 
     private companion object {
-        const val HOME = "home"
         const val DEBOUNCE_MS = 700L
 
         /** Kleiner Puffer, damit der Check sicher nach Pausenende bzw. Mitternacht läuft (≤ 5 s, D31). */
         const val CHECK_GRACE_MS = 500L
+
+        /** Höchstens so viel App-Zeit geht verloren, wenn das System den Service beendet (F11). */
+        const val METER_INTERVAL_MS = 15_000L
+        const val MS_PER_SECOND = 1_000L
     }
 }

@@ -23,6 +23,11 @@ FREUNDLICH, ABER BESTIMMT
 • Notfall-Pause: 5 Minuten frei, einmal am Tag
 • Sperre jederzeit ausschaltbar
 
+AUF WUNSCH: LIMIT PRO TAG
+• Lege fest, wie lange deine Apps nach dem Lesen zusammen frei sind: 15, 30, 60 oder 120 Minuten
+• Danach liest du noch einmal, oder die Apps bleiben bis morgen gesperrt
+• Ohne Limit bleibt alles frei bis Mitternacht
+
 RUHIG, PRIVAT, DEINS
 • Hell oder dunkel, vier Schriftgrößen
 • Kein Konto, kein Server, keine Werbung, kein Tracking
@@ -30,4 +35,4 @@ RUHIG, PRIVAT, DEINS
 • Open Source (MPL-2.0)
 
 BEDIENUNGSHILFE
-Damit die Sperre funktioniert, nutzt Täglich Brot die Bedienungshilfe-Schnittstelle (AccessibilityService) von Android. Die App erfährt damit nur, welche App gerade geöffnet wird, um bei gesperrten Apps den Sperrbildschirm zu zeigen. Sie liest keine Bildschirminhalte, speichert keine Nutzungsdaten und sendet nichts. Du kannst die Bedienungshilfe jederzeit ausschalten.
+Damit die Sperre funktioniert, nutzt Täglich Brot die Bedienungshilfe-Schnittstelle (AccessibilityService) von Android. Die App erfährt damit nur, welche App gerade geöffnet wird, um bei gesperrten Apps den Sperrbildschirm zu zeigen. Nur wenn du ein Tageslimit einstellst, misst sie auch, wie lange deine gesperrten Apps heute zusammen offen waren, und merkt sich diese eine Summe auf deinem Gerät. Sie liest keine Bildschirminhalte, speichert nicht, welche Apps du wann benutzt, und sendet nichts. Du kannst die Bedienungshilfe jederzeit ausschalten.

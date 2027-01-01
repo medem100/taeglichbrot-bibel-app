@@ -24,6 +24,8 @@ import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.Book
 import dev.soltau.taeglichbrot.core.model.DayRecord
+import dev.soltau.taeglichbrot.core.model.LimitMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
 import dev.soltau.taeglichbrot.core.model.Settings
 import dev.soltau.taeglichbrot.core.model.VerseRef
@@ -71,7 +73,12 @@ internal data class SettingsUiState(
     val books: List<Book> = emptyList(),
     /** Joh 3,16 für die Vorschau der Schriftgröße. */
     val previewVerse: String = "",
+    /** F11: Vor dem ersten Limit den Hinweis mit der Zeitmessung zeigen (bisher nur der alten Fassung zugestimmt). */
+    val limitNeedsConsent: Boolean = false,
 ) {
+    /** Ohne Zustimmung gilt kein Limit, auch nicht nach einem Import. */
+    val limitMinutes: Int get() = if (limitNeedsConsent) LimitMinutes.OFF else settings.limitMinutes
+
     val status: LockStatus
         get() = when {
             !serviceEnabled && advancedProtection -> LockStatus.AdvancedProtection
@@ -116,11 +123,11 @@ internal class SettingsViewModel @Inject constructor(
 
     val state: StateFlow<SettingsUiState> = combine(
         settings.settings,
-        combine(accessibility.isEnabled, advancedProtection, ::Pair),
+        combine(accessibility.isEnabled, advancedProtection, device.state, ::Triple),
         today,
         progress.position,
         static,
-    ) { s, (enabled, advanced), day, position, loaded ->
+    ) { s, (enabled, advanced, d), day, position, loaded ->
         SettingsUiState(
             loaded = loaded != null,
             settings = s,
@@ -130,6 +137,7 @@ internal class SettingsViewModel @Inject constructor(
             position = position,
             books = loaded?.first.orEmpty(),
             previewVerse = loaded?.second.orEmpty(),
+            limitNeedsConsent = d.needsLimitConsent,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), SettingsUiState())
 
@@ -159,6 +167,15 @@ internal class SettingsViewModel @Inject constructor(
             settings.setGoalMinutes(minutes)
             progress.changeGoal(lockState.currentDay.value, minutes)
         }
+    }
+
+    /** F11: gilt sofort (D94). */
+    fun setLimit(minutes: Int) {
+        viewModelScope.launch { settings.setLimitMinutes(minutes) }
+    }
+
+    fun setLimitMode(mode: LimitMode) {
+        viewModelScope.launch { settings.setLimitMode(mode) }
     }
 
     /** Auswahl setzt die Position auf Vers 1 (F07). */

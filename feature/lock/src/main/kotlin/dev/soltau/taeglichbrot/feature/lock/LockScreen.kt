@@ -95,7 +95,7 @@ internal fun LockScreen(
                 }
                 Spacer(Modifier.height(spacing.space12))
                 Text(
-                    stringResource(R.string.lock_title),
+                    stringResource(if (state.limitReached) R.string.lock_limit_title else R.string.lock_title),
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
@@ -128,13 +128,17 @@ internal fun LockScreen(
                     .padding(top = spacing.space4),
                 verticalArrangement = Arrangement.spacedBy(spacing.space2),
             ) {
-                TbButton(
-                    stringResource(R.string.lock_read_now),
-                    actions.onRead,
-                    Modifier.fillMaxWidth(),
-                    size = TbButtonSize.Medium,
-                    icon = TbIcons.menuBook,
-                )
+                if (state.canRead) {
+                    TbButton(
+                        stringResource(R.string.lock_read_now),
+                        actions.onRead,
+                        Modifier.fillMaxWidth(),
+                        size = TbButtonSize.Medium,
+                        icon = TbIcons.menuBook,
+                    )
+                } else {
+                    HomeButton(actions.onHome, filled = true)
+                }
                 TbButton(
                     stringResource(if (state.pauseAvailable) R.string.lock_emergency else R.string.lock_emergency_used),
                     { pauseDialog = true },
@@ -143,13 +147,7 @@ internal fun LockScreen(
                     icon = TbIcons.pauseCircle,
                     enabled = state.pauseAvailable,
                 )
-                TbButton(
-                    stringResource(R.string.lock_home),
-                    actions.onHome,
-                    Modifier.fillMaxWidth(),
-                    variant = TbButtonVariant.Quiet,
-                    icon = TbIcons.home,
-                )
+                if (state.canRead) HomeButton(actions.onHome, filled = false)
             }
         }
     }
@@ -164,11 +162,41 @@ internal fun LockScreen(
     }
 }
 
+/** »Zum Startbildschirm«: Hauptaktion, wenn Lesen heute nichts mehr öffnet (F11), sonst leise. */
 @Composable
-private fun remainingText(state: LockUiState): String = if (state.showProgress) {
-    stringResource(R.string.lock_progress, state.readMinutes, state.goalMinutes)
-} else {
-    pluralStringResource(R.plurals.lock_remaining, state.remainingMinutes, state.remainingMinutes)
+private fun HomeButton(onHome: () -> Unit, filled: Boolean) {
+    TbButton(
+        stringResource(R.string.lock_home),
+        onHome,
+        Modifier.fillMaxWidth(),
+        variant = if (filled) TbButtonVariant.Filled else TbButtonVariant.Quiet,
+        size = if (filled) TbButtonSize.Medium else TbButtonSize.Small,
+        icon = TbIcons.home,
+    )
+}
+
+@Composable
+private fun remainingText(state: LockUiState): String {
+    val round = state.roundMinutes
+    val limit = state.limit
+    return when {
+        limit != null && round != null ->
+            pluralStringResource(R.plurals.lock_limit_read, round, round, limit.minutes)
+
+        state.limitReached -> stringResource(R.string.lock_limit_stay)
+
+        state.showProgress -> stringResource(R.string.lock_progress, state.readMinutes, state.goalMinutes)
+
+        limit != null ->
+            pluralStringResource(
+                R.plurals.lock_remaining_limit,
+                state.remainingMinutes,
+                state.remainingMinutes,
+                limit.minutes,
+            )
+
+        else -> pluralStringResource(R.plurals.lock_remaining, state.remainingMinutes, state.remainingMinutes)
+    }
 }
 
 /** F08: Dialog vor dem Start, kein Schuldton. »Starten« text in `primary`, »Abbrechen« quiet. */
