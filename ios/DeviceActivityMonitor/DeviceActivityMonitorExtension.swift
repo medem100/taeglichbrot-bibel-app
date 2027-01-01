@@ -13,11 +13,20 @@ final class DeviceActivityMonitorExtension: DeviceActivityMonitor {
     override func intervalDidStart(for activity: DeviceActivityName) {
         super.intervalDidStart(for: activity)
         if activity.rawValue == LockShared.dayActivity { applyIfNeeded() }
+        if activity.rawValue == LimitProbeLog.activity { LimitProbeLog().append("Tag beginnt") }
+    }
+
+    /// Messtest L02: nur protokollieren, nichts sperren.
+    override func eventDidReachThreshold(_ event: DeviceActivityEvent.Name, activity: DeviceActivityName) {
+        super.eventDidReachThreshold(event, activity: activity)
+        guard activity.rawValue == LimitProbeLog.activity else { return }
+        LimitProbeLog().append("Schwelle \(event.rawValue) min gemeldet")
     }
 
     override func intervalDidEnd(for activity: DeviceActivityName) {
         super.intervalDidEnd(for: activity)
         if activity.rawValue == LockShared.pauseActivity { applyIfNeeded() }
+        if activity.rawValue == LimitProbeLog.activity { LimitProbeLog().append("Tag endet") }
     }
 
     private func applyIfNeeded() {

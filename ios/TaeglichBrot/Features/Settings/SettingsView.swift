@@ -85,6 +85,13 @@ struct SettingsView: View {
             )
             .tbListRow()
             AppPickerButton().tbListRow()
+            // Messtest L02, nur in diesem Testbuild.
+            NavigationLink {
+                LimitProbeView()
+            } label: {
+                TbListItem(headline: "Limit-Messtest", icon: .timer)
+            }
+            .tbListRow()
         }
         readingSection(snapshot)
         dataSection

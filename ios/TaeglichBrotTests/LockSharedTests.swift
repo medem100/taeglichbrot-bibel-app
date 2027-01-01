@@ -85,4 +85,13 @@ final class LockSharedTests: XCTestCase {
         XCTAssertEqual(LockStore(defaults: defaults).takeEvents(), legacy)
         XCTAssertNil(defaults.object(forKey: "events"))
     }
+
+    func testL02_probeLogKeepsEntriesInOrderAndClears() {
+        let log = LimitProbeLog(defaults: UserDefaults(suiteName: "test-\(UUID().uuidString)"))
+        log.append("zwei", at: date(1, 10))
+        log.append("eins", at: date(1, 9))
+        XCTAssertEqual(log.entries.map(\.text), ["eins", "zwei"])
+        log.clear()
+        XCTAssertTrue(log.entries.isEmpty)
+    }
 }
