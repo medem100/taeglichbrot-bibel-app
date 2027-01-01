@@ -12,6 +12,8 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.FontStep
 import dev.soltau.taeglichbrot.core.model.GoalMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.Settings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -33,6 +35,11 @@ public interface SettingsRepository {
 
     public suspend fun setTheme(theme: AppTheme)
 
+    /** Tageslimit in Minuten, `0` = aus (F11). */
+    public suspend fun setLimitMinutes(minutes: Int)
+
+    public suspend fun setLimitMode(mode: LimitMode)
+
     /** Alle Einstellungen auf einmal (Import, F09). */
     public suspend fun replace(settings: Settings)
 }
@@ -46,6 +53,8 @@ internal class DataStoreSettingsRepository(private val store: DataStore<Preferen
             goalMinutes = GoalMinutes.sanitize(prefs[GOAL_MINUTES] ?: GoalMinutes.DEFAULT),
             fontStep = FontStep.sanitize(prefs[FONT_STEP] ?: FontStep.DEFAULT),
             theme = AppTheme.fromKey(prefs[THEME_MODE]),
+            limitMinutes = LimitMinutes.sanitize(prefs[LIMIT_MINUTES] ?: LimitMinutes.OFF),
+            limitMode = LimitMode.fromKey(prefs[LIMIT_MODE]),
         )
     }
 
@@ -61,6 +70,10 @@ internal class DataStoreSettingsRepository(private val store: DataStore<Preferen
 
     override suspend fun setTheme(theme: AppTheme) = edit { it[THEME_MODE] = theme.key }
 
+    override suspend fun setLimitMinutes(minutes: Int) = edit { it[LIMIT_MINUTES] = LimitMinutes.sanitize(minutes) }
+
+    override suspend fun setLimitMode(mode: LimitMode) = edit { it[LIMIT_MODE] = mode.key }
+
     override suspend fun replace(settings: Settings) = edit {
         it[ONBOARDING_DONE] = settings.onboardingDone
         it[LOCK_ENABLED] = settings.lockEnabled
@@ -68,6 +81,8 @@ internal class DataStoreSettingsRepository(private val store: DataStore<Preferen
         it[GOAL_MINUTES] = GoalMinutes.sanitize(settings.goalMinutes)
         it[FONT_STEP] = FontStep.sanitize(settings.fontStep)
         it[THEME_MODE] = settings.theme.key
+        it[LIMIT_MINUTES] = LimitMinutes.sanitize(settings.limitMinutes)
+        it[LIMIT_MODE] = settings.limitMode.key
     }
 
     private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
@@ -84,5 +99,7 @@ internal class DataStoreSettingsRepository(private val store: DataStore<Preferen
         val GOAL_MINUTES = intPreferencesKey("goal_minutes")
         val FONT_STEP = intPreferencesKey("font_step")
         val THEME_MODE = stringPreferencesKey("theme_mode")
+        val LIMIT_MINUTES = intPreferencesKey("limit_minutes")
+        val LIMIT_MODE = stringPreferencesKey("limit_mode")
     }
 }

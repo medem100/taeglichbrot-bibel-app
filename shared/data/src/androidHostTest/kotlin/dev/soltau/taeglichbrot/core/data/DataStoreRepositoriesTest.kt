@@ -59,6 +59,7 @@ class DataStoreRepositoriesTest {
         assertThat(repository.state.first()).isEqualTo(
             DeviceState(
                 disclosureAcceptedAt = at(2026, 11, 28, 9),
+                disclosureVersion = DeviceState.DISCLOSURE_WITH_LIMIT,
                 serviceWasEnabled = true,
                 pauseUntil = at(2026, 11, 28, 12, 5),
                 pauseUsedOn = LocalDate(2026, 11, 28),

@@ -5,6 +5,7 @@ package dev.soltau.taeglichbrot.core.data
 import com.google.common.truth.Truth.assertThat
 import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.DayRecord
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
 import dev.soltau.taeglichbrot.core.model.Settings
 import kotlinx.coroutines.flow.first
@@ -46,6 +47,8 @@ class BackupTest {
                 goalMinutes = 10,
                 fontStep = 2,
                 theme = AppTheme.Dark,
+                limitMinutes = 30,
+                limitMode = LimitMode.StayLocked,
             ),
         )
         progress.addReading(nov27, 600, at(2026, 11, 27, 7, 41), goalMinutes = 10)
@@ -60,8 +63,22 @@ class BackupTest {
         assertThat(data.lockedPackages).containsExactly("com.instagram.android")
         assertThat(data.goalMinutes).isEqualTo(10)
         assertThat(data.theme).isEqualTo(AppTheme.Dark)
+        assertThat(data.limitMinutes).isEqualTo(30)
+        assertThat(data.limitMode).isEqualTo(LimitMode.StayLocked)
         assertThat(data.position).isEqualTo(ReadingPosition(43, 3))
         assertThat(data.days.single().completedAt).isEqualTo(at(2026, 11, 27, 7, 41))
+    }
+
+    @Test
+    fun importWithoutLimitFieldsKeepsTheLimit() = runTest {
+        val (repository, settings) = backup()
+        settings.replace(Settings(limitMinutes = 60, limitMode = LimitMode.StayLocked))
+        val old = """{"format":"dev.soltau.taeglichbrot.backup","version":1,"settings":{"goalMinutes":10}}"""
+        repository.import(repository.check(old))
+        assertThat(settings.settings.first().limitMinutes).isEqualTo(60)
+        assertThat(settings.settings.first().limitMode).isEqualTo(LimitMode.StayLocked)
+        val odd = """{"format":"dev.soltau.taeglichbrot.backup","version":1,"settings":{"limitMinutes":7}}"""
+        assertThat(repository.check(odd).limitMinutes).isEqualTo(0)
     }
 
     @Test

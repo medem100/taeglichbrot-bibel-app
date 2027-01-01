@@ -8,6 +8,8 @@ import dev.soltau.taeglichbrot.core.model.AppTheme
 import dev.soltau.taeglichbrot.core.model.DayRecord
 import dev.soltau.taeglichbrot.core.model.FontStep
 import dev.soltau.taeglichbrot.core.model.GoalMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMinutes
+import dev.soltau.taeglichbrot.core.model.LimitMode
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
 import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
@@ -43,6 +45,9 @@ public data class BackupData(
     val position: ReadingPosition?,
     val days: List<DayRecord>,
     val bestStreak: Int,
+    /** `null`: Feld fehlt (Sicherung vor F11), das Limit bleibt unverändert. */
+    val limitMinutes: Int? = null,
+    val limitMode: LimitMode? = null,
 )
 
 /** JSON-Format `dev.soltau.taeglichbrot.backup`, Version 1. Unbekannte Felder werden ignoriert. */
@@ -79,6 +84,8 @@ public object BackupCodec {
                 goalMinutes = data.goalMinutes,
                 fontStep = data.fontStep,
                 themeMode = data.theme.key,
+                limitMinutes = data.limitMinutes,
+                limitMode = data.limitMode?.key,
             ),
             position = data.position?.let { PositionJson(it.bookId, it.chapter, it.verse, it.completedBibleRounds) },
             days = data.days.sortedBy { it.date }.map {
@@ -132,6 +139,8 @@ public object BackupCodec {
                 require(list.distinctBy { it.date }.size == list.size) { "Datum doppelt" }
             },
             bestStreak = bestStreak.coerceAtLeast(0),
+            limitMinutes = s.limitMinutes?.let(LimitMinutes::sanitize),
+            limitMode = s.limitMode?.let(LimitMode::fromKey),
         )
     }
 
@@ -194,6 +203,8 @@ public class BackupRepository(
                 position = progress.position.first(),
                 days = progress.days.first(),
                 bestStreak = progress.bestStreak.first(),
+                limitMinutes = s.limitMinutes,
+                limitMode = s.limitMode,
             ),
             clock.timeZone(),
         )
@@ -216,6 +227,8 @@ public class BackupRepository(
                 goalMinutes = data.goalMinutes,
                 fontStep = data.fontStep,
                 theme = data.theme,
+                limitMinutes = data.limitMinutes ?: current.limitMinutes,
+                limitMode = data.limitMode ?: current.limitMode,
             ),
         )
         progress.importProgress(data.days, data.position, data.bestStreak, clock.now())
@@ -242,6 +255,8 @@ private data class SettingsJson(
     val goalMinutes: Int = GoalMinutes.DEFAULT,
     val fontStep: Int = FontStep.DEFAULT,
     val themeMode: String = "system",
+    val limitMinutes: Int? = null,
+    val limitMode: String? = null,
 )
 
 @Serializable

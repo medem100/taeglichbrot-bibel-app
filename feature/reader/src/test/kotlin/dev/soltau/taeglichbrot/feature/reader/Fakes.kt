@@ -8,6 +8,7 @@ import dev.soltau.taeglichbrot.core.data.ProgressRepository
 import dev.soltau.taeglichbrot.core.data.SettingsRepository
 import dev.soltau.taeglichbrot.core.domain.DayRules
 import dev.soltau.taeglichbrot.core.domain.GoalChange
+import dev.soltau.taeglichbrot.core.domain.LimitRules
 import dev.soltau.taeglichbrot.core.domain.StreakRules
 import dev.soltau.taeglichbrot.core.model.AppClock
 import dev.soltau.taeglichbrot.core.model.AppTheme
@@ -15,6 +16,8 @@ import dev.soltau.taeglichbrot.core.model.Book
 import dev.soltau.taeglichbrot.core.model.ChapterRef
 import dev.soltau.taeglichbrot.core.model.DayRecord
 import dev.soltau.taeglichbrot.core.model.DeviceState
+import dev.soltau.taeglichbrot.core.model.LimitMode
+import dev.soltau.taeglichbrot.core.model.LimitUsage
 import dev.soltau.taeglichbrot.core.model.ReadingPosition
 import dev.soltau.taeglichbrot.core.model.Settings
 import dev.soltau.taeglichbrot.core.model.StreakState
@@ -79,6 +82,10 @@ internal class FakeSettings(initial: Settings = Settings()) : SettingsRepository
 
     override suspend fun setTheme(theme: AppTheme) = flow.update { it.copy(theme = theme) }
 
+    override suspend fun setLimitMinutes(minutes: Int) = flow.update { it.copy(limitMinutes = minutes) }
+
+    override suspend fun setLimitMode(mode: LimitMode) = flow.update { it.copy(limitMode = mode) }
+
     override suspend fun replace(settings: Settings) {
         flow.value = settings
     }
@@ -88,14 +95,22 @@ internal class FakeDevice : DeviceStateRepository {
     val flow = MutableStateFlow(DeviceState())
     override val state: Flow<DeviceState> = flow
 
-    override suspend fun setDisclosureAccepted(at: Instant) = flow.update { it.copy(disclosureAcceptedAt = at) }
+    override suspend fun setDisclosureAccepted(at: Instant) =
+        flow.update { it.copy(disclosureAcceptedAt = at, disclosureVersion = DeviceState.DISCLOSURE_WITH_LIMIT) }
 
     override suspend fun setServiceWasEnabled(enabled: Boolean) = flow.update { it.copy(serviceWasEnabled = enabled) }
 
     override suspend fun startPause(until: Instant, usedOn: LocalDate) =
         flow.update { it.copy(pauseUntil = until, pauseUsedOn = usedOn) }
 
-    override suspend fun dismissDoneBanner(on: LocalDate) = flow.update { it.copy(doneBannerDismissedOn = on) }
+    override suspend fun dismissDoneBanner(on: LocalDate, round: Int) =
+        flow.update { it.copy(doneBannerDismissedOn = on, doneBannerDismissedRound = round) }
+
+    override suspend fun reportAppUse(day: LocalDate, usedSeconds: Int) =
+        updateLimitUsage(day) { it.copy(usedSeconds = maxOf(it.usedSeconds, usedSeconds)) }
+
+    override suspend fun updateLimitUsage(day: LocalDate, transform: (LimitUsage) -> LimitUsage) =
+        flow.update { it.copy(limitUsage = transform(LimitRules.usageFor(day, it.limitUsage))) }
 
     override suspend fun setOnboardingStep(step: Int) = flow.update { it.copy(onboardingStep = step) }
 }

@@ -31,6 +31,7 @@ Werte, die nur für dieses eine Gerät gelten. Nach einem Gerätewechsel beginne
 | `limit_used_seconds` | Int | 0 | Genutzte Zeit aller gewählten Apps zusammen, ohne App-Namen. iOS: zuletzt gemeldete Schwelle (RI08) |
 | `limit_extra_rounds` | Int | 0 | Zusätzliche Runden (R30) |
 | `limit_read_mark` | Int | -1 | Gelesene Sekunden beim Erreichen des Limits, -1 = nicht erreicht |
+| `done_banner_dismissed_round` | Int | 0 | Leserunde, in der der Banner an diesem Tag weggetippt wurde; die nächste Runde zeigt ihn wieder (F11) |
 | `disclosure_version` | Int | 1 | Zugestimmte Fassung des Hinweises; Fassung 2 nennt die Zeitmessung (F11) |
 
 Zugriff über `DeviceStateRepository`.
